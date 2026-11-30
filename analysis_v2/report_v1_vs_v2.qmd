@@ -1,0 +1,161 @@
+---
+title: "Análisis v1 (2024) frente a v2: cifra por cifra"
+subtitle: "SIS y mortalidad infantil, ENDES 2016-2022"
+lang: es
+format:
+  html:
+    toc: true
+    number-sections: true
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+source(here::here("analysis_v2", "R", "00_setup.R"))
+suppressPackageStartupMessages(library(knitr))
+rv1 <- function(f) read_csv(here("results", f), col_types = cols(.default = "c"), locale = locale(encoding = "UTF-8"))
+rv2 <- function(f) read_csv(file.path(RES_DIR, f), show_col_types = FALSE)
+pci <- function(x) { v <- str_match(x, "^\\s*(-?[0-9.]+)\\s*\\((-?[0-9.]+)\\s*a\\s*(-?[0-9.]+)\\)"); matrix(as.numeric(v[, 2:4]), ncol = 3) }
+s1v1 <- rv1("tableS1_effects.csv"); names(s1v1) <- c("time", "risk0", "risk1", "rr", "rd")
+s1v1 <- s1v1 %>% filter(time != "0") %>% mutate(time = as.integer(time), risk0 = as.numeric(risk0), risk1 = as.numeric(risk1))
+rr1 <- pci(s1v1$rr); rd1 <- pci(s1v1$rd)
+v1 <- s1v1 %>% mutate(rr = rr1[, 1], rr_lo = rr1[, 2], rr_hi = rr1[, 3], rd = rd1[, 1], rd_lo = rd1[, 2], rd_hi = rd1[, 3])
+v2 <- rv2("effects_v2_full.csv") %>% transmute(time, risk0 = 1000 * risk0, risk1 = 1000 * risk1, rr, rr_lo, rr_hi,
+                                                 rd = 1000 * rd, rd_lo = 1000 * rd_lo, rd_hi = 1000 * rd_hi)
+flow <- rv2("flow.csv"); dec <- rv2("decomposition_v1_to_v2.csv"); bi <- rv2("bootstrap_info.csv")
+pms <- rv2("person_month_summary.csv"); miss <- rv2("missing_by_year.csv")
+f <- function(x, k = 2) formatC(x, format = "f", digits = k, big.mark = ",")
+ci <- function(e, l, h, k = 2) sprintf("%s (%s a %s)", f(e, k), f(l, k), f(h, k))
+at <- function(df, m) df[df$time == m, ]
+g <- function(s, m, v) dec[[v]][startsWith(dec$step, s) & dec$time == m]
+crude <- read_csv(file.path(RES_DIR, "crude_outcomes.csv"), col_types = cols(.default = "c"))
+me <- rv2("effects_v2_mestimation.csv"); me1 <- at(me, 1); me12 <- at(me, 12)
+```
+
+# Resumen
+
+* **Cifras v2.** RR a 1 mes `r ci(at(v2, 1)$rr, at(v2, 1)$rr_lo, at(v2, 1)$rr_hi, 3)` y a 12 meses
+  `r ci(at(v2, 12)$rr, at(v2, 12)$rr_lo, at(v2, 12)$rr_hi, 3)`. En v1 eran `r f(at(v1, 1)$rr, 3)` y `r f(at(v1, 12)$rr, 3)`.
+  La dirección se mantiene, pero los riesgos absolutos son muy distintos: el riesgo neonatal sin seguro pasa de
+  `r f(at(v1, 1)$risk0)` a `r f(at(v2, 1)$risk0)` por 1000.
+* **Dos correcciones mueven casi todo, y en sentidos opuestos.**
+  - H1 y H8: v1 excluía las muertes del mes 0 y ajustaba el modelo de tiempo con 0-59 meses. Corregirlas, aún con
+    la ventana de 0-59 meses, lleva el RR a 12 meses de `r f(g("S0a", 12, "rr"), 3)` a `r f(g("S1", 12, "rr"), 3)`.
+  - F2-17: restringir a niños de 12 meses o menos en la entrevista lo devuelve a `r f(g("S5", 12, "rr"), 3)`. La ventana
+    de 5 años perdía muertes por fecundidad de reemplazo y medía el seguro hasta 59 meses después del nacimiento,
+    y ambos sesgos empujaban hacia un daño aparente del SIS.
+* **Precisión.** La muestra v2 tiene `r f(pms$children, 0)` niños y `r pms$deaths_0_11` muertes antes de los 12 meses,
+  pero el grupo sin seguro aporta muy pocos eventos (Sección 5): los IC son anchos.
+* **IC.** Cambian por H4 y H6: v1 los calculaba en otra submuestra (quintiles 1-2) y con un bootstrap que ignoraba
+  conglomerados y estratos. v2 usa un bootstrap de diseño Rao-Wu con `r f(bi$B, 0)` réplicas.
+* **Réplica exacta.** El flujo v1 se reconstruyó hasta n = 95 644, y su estimación puntual se reproduce al tercer
+  decimal (paso S0), así que las diferencias se deben a las correcciones y no a los datos.
+
+# Muestra
+
+```{r flow}
+fl <- flow %>% filter(year == "Total") %>% select(version, step, n)
+kable(fl, format.args = list(big.mark = ","), col.names = c("Versión", "Criterio", "n"),
+      caption = "Flujo de selección, total 2016-2022 (por año: results_v2/flow.csv)")
+```
+
+La muestra v2 (`r f(flow$n[flow$version == "v2" & flow$year == "Total" & flow$step_no == max(flow$step_no[flow$version == "v2"])], 0)`) difiere de
+la v1 (95 644) en tres cosas:
+
+1. **Edad (F2-17).** Solo entran los niños de 12 meses cumplidos o menos al momento de la entrevista; v1 analizaba
+   0-59 meses. El texto de 2024 ya decía «12 meses o menos», pero el código no lo aplicaba (H2).
+2. **Lengua extranjera (H3).** Se excluyen las madres con lengua materna extranjera de 2017-2022 (códigos 11-12).
+   v1 las contaba en «Aymara/otras»: eran 129 en la muestra de 0-59 meses.
+3. **Casos completos.** Se excluyen las madres sin dato de lengua o trabajo, casi todas de 2020. v1 también lo hacía,
+   pero en silencio, por el filtro `etnia != "Extranjero"`; en v2 es explícito (F2-09).
+
+# Cifras principales, cifra por cifra
+
+```{r tab2}
+cmp <- function(m) {
+  a <- at(v1, m); b <- at(v2, m)
+  tibble(Mes = m,
+         `Riesgo sin seguro v1` = f(a$risk0), `v2` = f(b$risk0),
+         `Riesgo SIS v1` = f(a$risk1), `v2 ` = f(b$risk1),
+         `RR v1` = ci(a$rr, a$rr_lo, a$rr_hi, 3), `RR v2` = ci(b$rr, b$rr_lo, b$rr_hi, 3),
+         `DR v1 (por 1000)` = ci(a$rd, a$rd_lo, a$rd_hi), `DR v2 (por 1000)` = ci(b$rd, b$rd_lo, b$rd_hi))
+}
+kable(bind_rows(lapply(1:12, cmp)), caption = "Riesgos acumulados por 1000, RR y DR (IC 95 %): v1 (Tabla S1 publicada) frente a v2")
+```
+
+# De v1 a v2, una corrección a la vez
+
+Cada paso añade un grupo de correcciones al anterior; solo estimaciones puntuales. La atribución depende
+del orden (las correcciones interactúan), que sigue el del pipeline.
+
+```{r dec}
+dec %>% filter(time %in% c(1, 12)) %>%
+  mutate(across(c(risk0_1000, risk1_1000, rd_1000), ~ f(.x)), rr = f(rr, 3)) %>%
+  select(Paso = step, Mes = time, n, `Riesgo sin seguro` = risk0_1000, `Riesgo SIS` = risk1_1000, RR = rr,
+         `DR por 1000` = rd_1000, `Muertes en el modelo` = deaths_in_model) %>%
+  kable(format.args = list(big.mark = ","), caption = "Descomposición de la diferencia v1 → v2")
+```
+
+
+Lectura, por hallazgo:
+
+* **S0 (réplica de v1).** Reproduce las cifras publicadas: riesgo sin seguro a 1 y 12 meses de
+  `r f(g("S0a", 1, "risk0_1000"))` y `r f(g("S0a", 12, "risk0_1000"))` por 1000; RR de
+  `r f(g("S0a", 1, "rr"), 3)` y `r f(g("S0a", 12, "rr"), 3)`. Usa casos completos en vez de SAEM, porque WeightIt
+  2.1.0 no admite SAEM con pesos de encuesta. **H18:** con o sin pesos de encuesta en el puntaje, el RR a 12 meses
+  es `r f(g("S0a", 12, "rr"), 3)` frente a `r f(g("S0b", 12, "rr"), 3)`, así que este hallazgo no movía las cifras.
+* **S1: H1 y H8 (R1-07, F2-10, F2-11).** Entran las muertes del mes 0, el evento se fecha en su mes real,
+  se censura a los 12 meses y el modelo gana un término para el mes 0. Las muertes en el modelo pasan de
+  `r g("S0a", 1, "deaths_in_model")` a `r g("S1", 1, "deaths_in_model")`. El RR a 1 mes pasa de
+  `r f(g("S0a", 1, "rr"), 3)` a `r f(g("S1", 1, "rr"), 3)`, y a 12 meses de `r f(g("S0a", 12, "rr"), 3)` a
+  `r f(g("S1", 12, "rr"), 3)`. Es el cambio que invierte la conclusión: en el mes 0 la mortalidad del grupo SIS es mayor.
+* **S2: H3 y H12 (F2-14).** La lengua materna bien codificada y la paridad real apenas mueven el RR a 12 meses
+  (`r f(g("S2", 12, "rr"), 3)`). Incluye la exclusión de 129 madres con lengua extranjera.
+* **S3: H9 (F2-13).** Riqueza como percentil dentro de cada ronda: RR a 12 meses `r f(g("S3", 12, "rr"), 3)`.
+  La mezcla de escalas de v1 dejaba algo de confusión residual por riqueza; corregirla baja levemente el RR.
+* **S4: H10 (F2-12).** Pesos V005 de cada ronda en vez de la desnormalización de v1: RR a 12 meses
+  `r f(g("S4", 12, "rr"), 3)`. Cambia el peso relativo de los años (2020-2022 pesaban más en v1).
+* **S5 = v2: población de 12 meses o menos (F2-17).** RR a 1 mes `r f(g("S5", 1, "rr"), 3)` y a 12 meses
+  `r f(g("S5", 12, "rr"), 3)`. El riesgo neonatal sin seguro sube de `r f(g("S4", 1, "risk0_1000"))` a
+  `r f(g("S5", 1, "risk0_1000"))` por 1000, lo que sugiere que la ventana de 5 años perdía muertes.
+
+# Intervalos de confianza (H4, H6, H7)
+
+* **v1.** La estimación puntual usaba toda la muestra y los IC solo los quintiles de riqueza 1-2 (H4), con
+  `srs.bootstrap.sample`, que remuestrea niños e ignora conglomerados y estratos (H6). Por eso sus IC no
+  correspondían a la estimación y, por la conglomeración, probablemente eran demasiado estrechos para esa
+  submuestra.
+* **v2.** Bootstrap de diseño Rao-Wu reescalado (`surveybootstrap::rescaled.bootstrap.sample`, F2-16):
+  `r f(bi$B, 0)` réplicas (`r f(bi$successful, 0)` convergieron, `r bi$minutes` min con `r bi$cores` núcleos),
+  conglomerados año-V001 dentro de estratos año × departamento × área. En cada réplica se reestiman el puntaje
+  y el modelo, sobre la misma muestra que la estimación puntual.
+* **H7, resuelto al leer el código del paquete.** `bootstrap.estimates` sí pasa al estimador los pesos de cada
+  réplica en el argumento `weights`.
+* **Pocos eventos en el grupo sin seguro.** Muertes antes de los 12 meses, n sin ponderar (% ponderado): sin seguro
+  `r crude[[2]][1]`; con SIS `r crude[[3]][1]` (results_v2/crude_outcomes.csv). Con tan pocos eventos en el grupo de
+  comparación, los IC son anchos y el bootstrap percentil puede tener colas inestables.
+* **Comparación con M-estimación (sándwich, IC de Wald).** RR a 1 mes `r ci(exp(me1$logrr), exp(me1$logrr - 1.96 * me1$se_logrr), exp(me1$logrr + 1.96 * me1$se_logrr), 3)`
+  y a 12 meses `r ci(exp(me12$logrr), exp(me12$logrr - 1.96 * me12$se_logrr), exp(me12$logrr + 1.96 * me12$se_logrr), 3)`.
+
+# Tabla 1: lo que cambia
+
+* **Etnicidad (H3).** En v1, el 54-56 % era «Aymara/otras» y solo el 36-44 % castellano. En v2, con los
+  códigos de cada ronda, castellano es la gran mayoría y «aimara u otra originaria» un grupo pequeño
+  (results_v2/table1.csv).
+* **Riqueza (H9).** v1 calculaba quintiles agrupados de un puntaje con escalas mezcladas (×100 000 en
+  2016-2017). v2 reporta los quintiles oficiales por ronda (V190) y un percentil dentro de la ronda.
+* **Paridad (H12).** v1 reportaba el orden dentro de un parto múltiple como «número de nacimiento». v2
+  reporta el orden de nacimiento (1, 2, 3, 4+).
+* **Edad del niño.** v1: media de unos 28 meses (0-59). v2: 0-12 meses.
+* **Desenlace crudo.** v1 contaba las muertes de 0 a 59 meses. v2 cuenta las muertes antes de los 12 meses,
+  con el tiempo censurado a 12 (results_v2/crude_outcomes.csv).
+
+# Verificaciones de la programación
+
+* Flujo v1 reconstruido exacto (95 644) y estimación v1 reproducida (paso S0).
+* Modelo de riesgo agregado en 24 celdas idéntico al ajuste persona-mes (results_v2/validation_aggregation.csv).
+* M-estimación propia idéntica a `WeightIt::glm_weightit` con desenlaces simulados (results_v2/validation_mest.csv).
+* Microdatos idénticos byte a byte a los del INEI, salvo RE516171, que no se pudo contrastar.
