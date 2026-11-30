@@ -1,0 +1,288 @@
+---
+title: "Supplementary methods"
+subtitle: "SIS affiliation and infant mortality in Peru (ENDES 2016–2022) — analysis v2"
+format:
+  html:
+    toc: true
+    number-sections: true
+    embed-resources: true
+  docx:
+    toc: true
+    number-sections: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+source(here::here("analysis_v2", "R", "00_setup.R"))
+suppressPackageStartupMessages({ library(knitr); library(WeightIt); library(cobalt) })
+rd <- function(f) read_csv(file.path(RES_DIR, f), show_col_types = FALSE)
+flow <- rd("flow.csv"); miss <- rd("missing_by_year.csv"); pms <- rd("person_month_summary.csv")
+ev <- rd("events_by_month_pooled.csv"); eff <- rd("effects_v2_full.csv"); mest <- rd("effects_v2_mestimation.csv")
+km <- rd("km_weighted_v2.csv"); bi <- rd("bootstrap_info.csv"); vm <- rd("validation_mest.csv")
+va <- rd("validation_aggregation.csv"); dec <- rd("decomposition_v1_to_v2.csv")
+d <- readRDS(file.path(DATA_DIR, "analytic_v2.rds")); W <- readRDS(file.path(DATA_DIR, "weightit_v2.rds"))
+fmt <- function(x, k = 0) formatC(x, format = "f", digits = k, big.mark = ",")
+n_total <- flow$n[flow$version == "v2" & flow$year == "Total" & flow$step_no == max(flow$step_no[flow$version == "v2"])]
+lock <- jsonlite::fromJSON(here("analysis_v2", "renv.lock"))
+pv <- function(p) lock$Packages[[p]]$Version
+```
+
+This supplement documents every step of the corrected analysis (version 2). All numbers are
+read from the files that the pipeline writes (`results_v2/`), so the text cannot drift from the
+code. The code is public at <https://github.com/psotob91/sis-infant-mortality-peru>
+(tag `v2.0.0`, folder `analysis_v2/`); the 2024 code is kept unchanged under tag `v1.0.0`.
+
+# Data source and sampling design
+
+The *Encuesta Demográfica y de Salud Familiar* (ENDES) is the Peruvian Demographic and Health
+Survey run yearly by the Instituto Nacional de Estadística e Informática (INEI). We pooled the
+rounds 2016–2022. Each round is a two-stage, stratified, cluster sample: clusters
+(*conglomerados*, primary sampling units, PSU) are selected within strata defined by department
+and area, and dwellings are selected within each cluster. The design variables, as indicated in
+the INEI technical sheets (*Ficha Técnica ENDES*, one per year), are the cluster (`V001`, equal to
+`V021` in every round of our data), the stratum (`V022`) and the woman's weight
+(`V005`/1,000,000).
+
+* **Strata.** From 2018 `V022` identifies 240–248 strata per round. In 2016 and 2017 `V022` takes
+  only 3–4 values and is not the sampling stratum; as in the 2024 analysis we used
+  year × department × area there. For the bootstrap (Section 7) the strata are year ×
+  department × area in all rounds: every 2018–2022 `V022` stratum lies inside a single
+  department-area, so this is an exact grouping that removes the 70 strata with a single
+  sampled PSU in the analytic sample. PSUs are year-specific (`year-V001`).
+* **Weights.** We used `V005`/10^6 of each round as published (decision F2-12), without
+  de-normalising or re-normalising across rounds. Each round therefore contributes in
+  proportion to its sample of women (34,000–39,700 per year).
+* **2020.** Because of the COVID-19 pandemic most 2020 interviews were done by telephone with a
+  shortened questionnaire (Ficha Técnica 2020, section V). The women's weight is still `V005`;
+  `V005A` is the weight for anthropometric measurements and was not used. The shortened
+  questionnaire omitted, among others, the mother-tongue and employment questions, which is the
+  only source of missing covariate data in this study (Section 7).
+* **Rotation.** The ENDES keeps part of its clusters from one year to the next (a 50 % rotating
+  panel of clusters with different dwellings each year; Ficha Técnica 2020, section IV). No
+  identifier links a cluster across rounds, so clusters of different years are treated as
+  independent; if outcomes are correlated within the same physical cluster across years, the
+  confidence intervals are slightly too narrow.
+
+Microdata: the files used are byte-identical to the official INEI downloads (checked by sha256
+for the modules RECH0, RECH1, RECH4, REC0111, REC91, REC21, REC41 and REC42; RE516171 could not
+be checked against an independent copy).
+
+```{r tab-design}
+d %>% group_by(Year = year) %>%
+  summarise(`Children (analytic)` = n(), PSU = n_distinct(psu), `Strata (bootstrap)` = n_distinct(paste(region, urban)),
+            `Sum of weights` = round(sum(wt_v005))) %>%
+  kable(caption = "Analytic sample and design units by survey round", format.args = list(big.mark = ","))
+```
+
+# Variables
+
+```{r tab-dict}
+tribble(
+  ~Variable, ~Definition, ~`ENDES source`, ~`Coding (by round where it differs)`,
+  "Exposure", "Mother affiliated only to SIS vs. no health insurance, at interview", "REC42: V481, V481G; other insurance V481D, E, F, H, X",
+  "SIS only = V481 = yes, V481G = yes and no other type; none = V481 = no. Other insurance or missing: excluded. V481A-C are empty in ENDES.",
+  "Outcome", "Death before 12 completed months", "REC21: B5 (alive), B7 (age at death, months), B3 (date of birth, CMC); REC0111: V008 (interview date, CMC)",
+  "Death if B5 = 0 and B7 <= 11; follow-up = B7 or V008 - B3 (Section 3)",
+  "Maternal age", "Years", "REC0111: V012", "Continuous, restricted cubic spline (5 knots)",
+  "Region", "Department of residence", "REC0111: V024", "25 categories",
+  "Area", "Urban/rural", "REC0111: V025", "1 urban, 2 rural",
+  "Education", "Highest level", "REC0111: V106", "0 none, 1 primary, 2 secondary, 3 higher",
+  "Employment", "Mother worked in the last 12 months", "RE516171: V731", "0 no; 1-3 yes. Not asked in the 2020-2021 telephone questionnaire",
+  "Mother tongue", "Language learned in childhood", "REC0111: V131",
+  "2016: 1 Spanish, 2 Quechua, 3 Aymara, 4 other native, 5 foreign. 2017-2022: 1 Quechua, 2 Aymara, 3-9 Amazonian/other native, 10 Spanish, 11 Portuguese, 12 other foreign. Grouped: Spanish / Quechua / Aymara or other native; foreign excluded (decision F2-14)",
+  "Wealth", "Household wealth index", "REC0111: V191 (score), V190 (quintile)",
+  "V191 is on a x100,000 scale in 2016-2017 and a unit scale from 2018 and is re-estimated in each round; we used the weighted percentile rank of V191 within each round (spline, 5 knots) in the propensity score and the INEI quintile V190 in Table 1 (F2-13)",
+  "Marital status", "Current union status", "RE516171: V502", "1 in union, 2 formerly, 0 never",
+  "Survey year", "Round", "file", "Categorical",
+  "Multiple birth", "Twin or higher order", "REC21: B0", "0 singleton, >0 multiple",
+  "Parity", "Birth order", "REC21: BORD", "1, 2, 3, 4+ (F2-14)",
+  "Child's sex", "", "REC21: B4", "1 male, 2 female"
+) %>% kable(caption = "Variable dictionary")
+```
+
+The recoding uses the numeric codes of each round, not the value labels: labels change in
+spelling and language between rounds (for example "CASTELLANO", "Castellano", "Spanish
+speaker"), which in the 2024 code sent every Spanish speaker of 2019–2022 to the
+"Aymara/other" group (finding H3).
+
+# Time to death and administrative censoring
+
+The study population is the last live birth (`MIDX` = 1) of women aged 15–49 with a completed
+interview, restricted to children aged 12 completed months or less at the interview
+(`V008` − `B3` ≤ 12), alive or dead, that is, born in the year before the interview (decision
+F2-17). The restriction limits two biases of the "last birth in the five years before the
+survey" design used in 2024: (i) selection by replacement fertility — a child who died and was
+followed by another birth is no longer the last birth and leaves the sample, more often the
+longer the window; and (ii) the gap between birth and the measurement of insurance at the
+interview (up to 59 months in 2024, at most 12 months here). With the 0–59-month window and all
+other corrections, the point estimates were RR `r sprintf("%.2f", dec$rr[startsWith(dec$step, "S4") & dec$time == 1])` at 1 month and
+`r sprintf("%.2f", dec$rr[startsWith(dec$step, "S4") & dec$time == 12])` at 12 months (Section 9). Time is measured in completed months:
+
+* a child who died (`B5` = 0) at `B7` = *k* months, *k* ≤ 11, contributes person-months 0, …, *k*
+  with the death in month *k*; deaths in month 0 (`B7` = 0, neonatal deaths) are included
+  (decision R1-07; the 2024 code dropped them, finding H1);
+* deaths at `B7` ≥ 12 (including the heaped reports at exactly 12 months) are censored at 12
+  months (F2-11);
+* a living child aged *a* = `V008` − `B3` completed months contributes the complete months 0, …,
+  min(*a*, 12) − 1 (F2-11); `r fmt(pms$children_no_rows)` living children aged 0 months contribute
+  no person-month.
+
+The analytic sample has `r fmt(pms$children)` children, `r fmt(pms$person_months)` person-months and
+`r fmt(pms$deaths_0_11)` deaths before 12 months, `r fmt(pms$neonatal_deaths)` of them in month 0.
+
+```{r tab-events}
+ev %>% transmute(Month = t, `At risk` = at_risk, Deaths = deaths) %>%
+  kable(caption = "Person-months at risk and deaths by month of age (both groups pooled)", format.args = list(big.mark = ","))
+```
+
+# Estimand and identification
+
+The target is the average treatment effect in the treated (ATT): among children whose mothers
+were affiliated only to SIS, the cumulative risk of death by month *m* (*m* = 1, …, 12) under
+their observed SIS affiliation compared with the risk had their mothers had no insurance,
+expressed as a risk ratio (RR) and a risk difference (RD). Identification requires (i)
+conditional exchangeability given the covariates of Section 2, (ii) positivity (every SIS-only
+mother has a positive probability of being uninsured given her covariates), (iii) consistency
+(a well-defined exposure "SIS only vs. none"), and (iv) no interference between mother-child
+pairs.
+
+Limitations of the design for these assumptions: insurance and the time-varying covariates
+(employment, marital status, wealth) are measured at the interview, up to 12 months after the
+birth, so a mother could have enrolled in SIS after an adverse event (reverse causation, which
+would bias towards apparent harm of SIS) and adjustment for post-exposure covariates may bias in
+either direction. Unmeasured confounders (for example distance to health facilities or
+antenatal care use, which may be a mediator) cannot be excluded. Only children of surviving,
+interviewed mothers are observed.
+
+# Propensity score, weights, balance and positivity
+
+The probability of SIS-only affiliation was estimated with a survey-weighted logistic model
+(`WeightIt::weightit`, `method = "glm"`, `s.weights` = `V005`/10^6) with the covariates of
+Section 2 (continuous maternal age and wealth rank as restricted cubic splines with 5 knots).
+ATT weights are 1 for SIS-only children and *e*/(1 − *e*) for uninsured children. The analysis
+weight is the survey weight × the ATT weight. Stabilisation was not applied: with a hazard model
+fully interacted with treatment, multiplying the control weights by a constant does not change
+any estimate.
+
+```{r tab-balance}
+bt <- bal.tab(W, stats = c("mean.diffs", "ks.statistics"), binary = "std", un = TRUE)
+b <- bt$Balance
+tibble(Covariate = rownames(b), `SMD unweighted` = round(b$Diff.Un, 3), `SMD weighted` = round(b$Diff.Adj, 3),
+       `KS weighted` = round(b$KS.Adj, 3)) %>%
+  filter(!grepl("prop.score", Covariate)) %>%
+  kable(caption = "Covariate balance before and after weighting (standardised mean differences; KS statistics)")
+```
+
+```{r tab-positivity}
+ps <- W$ps; wc <- W$weights[d$tto == 0]
+ess <- function(w) sum(w)^2 / sum(w^2)
+tibble(Group = c("SIS only", "No insurance"),
+       `PS min` = round(c(min(ps[d$tto == 1]), min(ps[d$tto == 0])), 3),
+       `PS max` = round(c(max(ps[d$tto == 1]), max(ps[d$tto == 0])), 3),
+       `Max ATT weight` = round(c(1, max(wc)), 1),
+       `Effective n (ATT x survey weights)` = round(c(ess(d$wt_v005[d$tto == 1]), ess((d$wt_v005 * W$weights)[d$tto == 0])))) %>%
+  kable(caption = "Positivity diagnostics")
+```
+
+Figures: `analysis_v2/figures/plot_common_support.png`, `love_plot.png`,
+`plot_balance_age.png`, `plot_balance_wealth_rank.png`.
+
+# Pooled logistic model and effect measures
+
+The discrete-time hazard *h*~a~(*t*) in month *t* = 0, …, 11 was modelled with a weighted pooled
+logistic regression fully interacted with treatment *a*:
+
+logit *h*~a~(*t*) = β~0~ + β~1~*a* + β~2~1{*t* = 0} + β~3~*t* + β~4~*t*^2^ + *a*(β~5~1{*t* = 0} + β~6~*t* + β~7~*t*^2^)
+
+(decision F2-10; the 2024 model had no month-0 term and was fitted to months 0–59). Because the
+model only contains treatment and time, it was fitted to the 24 (treatment × month) cells with
+the weighted person-months and weighted deaths, which gives exactly the same estimates as the
+person-month fit (maximum absolute difference `r signif(va$value, 2)`). The cumulative risk is
+*R*~a~(*m*) = 1 − ∏~t<m~ [1 − *h*~a~(*t*)]; RR(*m*) = *R*~1~(*m*)/*R*~0~(*m*) and
+RD(*m*) = *R*~1~(*m*) − *R*~0~(*m*). Because the model is a marginal structural model, these
+predictions are the standardised (g-computation) risks in the ATT population.
+
+Pre-specified diagnostic of the functional form: the cumulative risks were also computed
+without any functional form (weighted life table, month-specific weighted hazards).
+
+```{r tab-km}
+eff %>% select(time, risk0, risk1) %>% left_join(km, by = "time") %>%
+  transmute(Month = time, `Model: none` = round(1000 * risk0, 2), `Life table: none` = round(1000 * km_risk0, 2),
+            `Model: SIS` = round(1000 * risk1, 2), `Life table: SIS` = round(1000 * km_risk1, 2)) %>%
+  kable(caption = "Cumulative risk per 1000: pooled logistic model vs weighted life table")
+```
+
+# Variance and missing data
+
+**Confidence intervals.** We used a design bootstrap with `r fmt(bi$B)` replicates (decision
+F2-16): the Rao–Wu rescaled bootstrap (`surveybootstrap::rescaled.bootstrap.sample`,
+version `r pv("surveybootstrap")`), which draws *n*~h~ − 1 PSUs with replacement within each
+stratum *h* and multiplies the weight of every child by *n*~h~/(*n*~h~ − 1) × (number of times its
+PSU was drawn). In every replicate the propensity score, the weights and the hazard model were
+re-estimated, so the intervals include the uncertainty of the estimated propensity score.
+95 % intervals are bootstrap percentiles (the RR on the log scale). `r fmt(bi$successful)` of
+`r fmt(bi$B)` replicates converged; seed `r bi$seed`. The 2024 analysis used
+`srs.bootstrap.sample`, which resamples children ignoring clusters and strata (finding H6), and
+computed the intervals in a different sub-sample from the point estimate (H4).
+
+Events are few in the comparison group: `r fmt(sum(d$tto == 0))` children of uninsured mothers,
+with `r fmt(sum(d$tto == 0 & d$dead == 1 & d$age_death_m <= 11, na.rm = TRUE))` deaths before 12 months
+(`r fmt(sum(d$tto == 0 & d$dead == 1 & d$age_death_m == 0, na.rm = TRUE))` in month 0), against
+`r fmt(sum(d$tto == 1 & d$dead == 1 & d$age_death_m <= 11, na.rm = TRUE))` deaths among
+`r fmt(sum(d$tto == 1))` SIS-only children. The intervals are therefore wide, and the bootstrap
+percentile and Wald (M-estimation) intervals are shown side by side as a check.
+
+As a comparison we also computed sandwich (M-estimation) standard errors that account for the
+estimation of the propensity score, clustered by PSU (strata ignored), with the delta method.
+The code was checked against `WeightIt::glm_weightit` (identical coefficients and variance on
+one-row-per-child data; ratio of variances `r round(vm$value[2], 6)`).
+
+```{r tab-var}
+eff %>% filter(time %in% c(1, 6, 12)) %>% select(time, logrr, logrr_lo, logrr_hi, rd, rd_lo, rd_hi) %>%
+  left_join(mest %>% select(time, se_logrr, se_rd), by = "time") %>%
+  transmute(Month = time,
+            `RR (bootstrap 95% CI)` = sprintf("%.3f (%.3f to %.3f)", exp(logrr), exp(logrr_lo), exp(logrr_hi)),
+            `RR (M-estimation 95% CI)` = sprintf("%.3f (%.3f to %.3f)", exp(logrr), exp(logrr - 1.96 * se_logrr), exp(logrr + 1.96 * se_logrr)),
+            `RD/1000 (bootstrap)` = sprintf("%.2f (%.2f to %.2f)", 1000 * rd, 1000 * rd_lo, 1000 * rd_hi),
+            `RD/1000 (M-estimation)` = sprintf("%.2f (%.2f to %.2f)", 1000 * rd, 1000 * (rd - 1.96 * se_rd), 1000 * (rd + 1.96 * se_rd))) %>%
+  kable(caption = "Design bootstrap vs M-estimation confidence intervals")
+```
+
+**Missing data.** Before any effect was estimated, `r sprintf("%.2f", 100 * sum(miss$n_any_missing) / sum(miss$n))` %
+of the `r fmt(sum(miss$n))` eligible children had a missing propensity-score covariate, all of them
+mother tongue and employment in 2020 (`r sprintf("%.1f", 100 * miss$n_any_missing[miss$year == 2020] / miss$n[miss$year == 2020])` %) and 2021
+(`r sprintf("%.1f", 100 * miss$n_any_missing[miss$year == 2021] / miss$n[miss$year == 2021])` %), the questions omitted by the telephone
+questionnaire. The analysis uses complete cases (decision F2-09; the 2024 analysis also excluded
+these children, through its mother-tongue filter). Complete-case estimates are unbiased if,
+given the covariates and the exposure, missingness (essentially, being interviewed by telephone)
+is unrelated to mortality.
+
+# Software
+
+R `r lock$R$Version`; WeightIt `r pv("WeightIt")`, cobalt `r pv("cobalt")`, rms `r pv("rms")`,
+survey `r pv("survey")`, surveybootstrap `r pv("surveybootstrap")`, haven `r pv("haven")`,
+dplyr `r pv("dplyr")`, ggplot2 `r pv("ggplot2")`. All versions are recorded in
+`analysis_v2/renv.lock` (`renv::restore(lockfile = "analysis_v2/renv.lock")`). The whole
+pipeline runs with `Rscript analysis_v2/run_all.R`; seed `r SEED`. Code:
+<https://github.com/psotob91/sis-infant-mortality-peru/tree/v2.0.0/analysis_v2>.
+
+# Differences with the 2024 analysis
+
+The 2024 selection flow was rebuilt exactly (n = 95,644). The table applies the corrections one
+group at a time to the point estimates (`analysis_v2/R/05_decomposition.R`); the change between
+consecutive rows is attributable to that group of corrections, given the order.
+
+```{r tab-dec}
+dec %>% filter(time %in% c(1, 12)) %>%
+  transmute(Step = step, Month = time, N = n, `Risk none /1000` = round(risk0_1000, 2),
+            `Risk SIS /1000` = round(risk1_1000, 2), RR = round(rr, 3), `RD /1000` = round(rd_1000, 2)) %>%
+  kable(caption = "From the 2024 estimates to version 2, one correction at a time", format.args = list(big.mark = ","))
+```
+
+Findings and decisions: H1 month-0 deaths; H3 mother tongue; H4 intervals and point estimate on
+different samples; H6 bootstrap ignoring the design; H8 time model fitted to 0–59 months;
+H9 wealth score scales; H10 weights; H12 parity; H18 SAEM with survey weights. Decision records:
+`docs/decisions/` of the manuscript repository (gate `fase2-analisis`).
