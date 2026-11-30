@@ -1,3 +1,3 @@
-pct_any_missing=6.103
-F2-02_rule_result=multiple imputation (mice, m = 20)
+pct_any_missing=4.448
+F2-02_rule_result=complete cases
 decision_applied=complete cases (F2-09 replaces the F2-02 rule; decided 2026-11-30 after this figure was reported)

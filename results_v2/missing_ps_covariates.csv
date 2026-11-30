@@ -1,21 +1,21 @@
 scope,variable,year,n,n_missing,pct_missing
-variable,age,Total,101723,0,0
-variable,region,Total,101723,0,0
-variable,urban,Total,101723,0,0
-variable,educ,Total,101723,0,0
-variable,working,Total,101723,6208,6.1
-variable,tongue,Total,101723,6208,6.1
-variable,wealth_rank,Total,101723,0,0
-variable,marital,Total,101723,0,0
-variable,year,Total,101723,0,0
-variable,multiple,Total,101723,0,0
-variable,parity_cat,Total,101723,0,0
-variable,male,Total,101723,0,0
-any covariate,any,2016,13950,0,0
-any covariate,any,2017,14332,0,0
-any covariate,any,2018,15251,0,0
-any covariate,any,2019,14390,0,0
-any covariate,any,2020,12276,5061,41.23
-any covariate,any,2021,15817,1147,7.25
-any covariate,any,2022,15707,0,0
-any covariate,any,Total,101723,6208,6.1
+variable,age,Total,23268,0,0
+variable,region,Total,23268,0,0
+variable,urban,Total,23268,0,0
+variable,educ,Total,23268,0,0
+variable,working,Total,23268,1035,4.45
+variable,tongue,Total,23268,1035,4.45
+variable,wealth_rank,Total,23268,0,0
+variable,marital,Total,23268,0,0
+variable,year,Total,23268,0,0
+variable,multiple,Total,23268,0,0
+variable,parity_cat,Total,23268,0,0
+variable,male,Total,23268,0,0
+any covariate,any,2016,3144,0,0
+any covariate,any,2017,3533,0,0
+any covariate,any,2018,3414,0,0
+any covariate,any,2019,3322,0,0
+any covariate,any,2020,2455,797,32.46
+any covariate,any,2021,3684,238,6.46
+any covariate,any,2022,3716,0,0
+any covariate,any,Total,23268,1035,4.45

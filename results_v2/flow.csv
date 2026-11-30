@@ -15,62 +15,70 @@ v2,2,2 Last live birth (midx = 1),2020,15122
 v2,2,2 Last live birth (midx = 1),2021,19181
 v2,2,2 Last live birth (midx = 1),2022,18899
 v2,2,2 Last live birth (midx = 1),Total,128027
-v2,3,3 Completed women's interview (v015 = 1),2016,18087
-v2,3,3 Completed women's interview (v015 = 1),2017,18513
-v2,3,3 Completed women's interview (v015 = 1),2018,19824
-v2,3,3 Completed women's interview (v015 = 1),2019,18401
-v2,3,3 Completed women's interview (v015 = 1),2020,15122
-v2,3,3 Completed women's interview (v015 = 1),2021,19181
-v2,3,3 Completed women's interview (v015 = 1),2022,18899
-v2,3,3 Completed women's interview (v015 = 1),Total,128027
-v2,4,4 Mother aged 15 or older (v012 >= 15),2016,18087
-v2,4,4 Mother aged 15 or older (v012 >= 15),2017,18513
-v2,4,4 Mother aged 15 or older (v012 >= 15),2018,19813
-v2,4,4 Mother aged 15 or older (v012 >= 15),2019,18386
-v2,4,4 Mother aged 15 or older (v012 >= 15),2020,15112
-v2,4,4 Mother aged 15 or older (v012 >= 15),2021,19168
-v2,4,4 Mother aged 15 or older (v012 >= 15),2022,18889
-v2,4,4 Mother aged 15 or older (v012 >= 15),Total,127968
-v2,5,5 Mother tongue not foreign (missing kept),2016,18079
-v2,5,5 Mother tongue not foreign (missing kept),2017,18487
-v2,5,5 Mother tongue not foreign (missing kept),2018,19779
-v2,5,5 Mother tongue not foreign (missing kept),2019,18365
-v2,5,5 Mother tongue not foreign (missing kept),2020,15102
-v2,5,5 Mother tongue not foreign (missing kept),2021,19134
-v2,5,5 Mother tongue not foreign (missing kept),2022,18854
-v2,5,5 Mother tongue not foreign (missing kept),Total,127800
-v2,6,6 SIS only or no insurance,2016,13950
-v2,6,6 SIS only or no insurance,2017,14332
-v2,6,6 SIS only or no insurance,2018,15251
-v2,6,6 SIS only or no insurance,2019,14390
-v2,6,6 SIS only or no insurance,2020,12276
-v2,6,6 SIS only or no insurance,2021,15817
-v2,6,6 SIS only or no insurance,2022,15707
-v2,6,6 SIS only or no insurance,Total,101723
-v2,7,"7 Complete design variables (PSU, stratum, weight)",2016,13950
-v2,7,"7 Complete design variables (PSU, stratum, weight)",2017,14332
-v2,7,"7 Complete design variables (PSU, stratum, weight)",2018,15251
-v2,7,"7 Complete design variables (PSU, stratum, weight)",2019,14390
-v2,7,"7 Complete design variables (PSU, stratum, weight)",2020,12276
-v2,7,"7 Complete design variables (PSU, stratum, weight)",2021,15817
-v2,7,"7 Complete design variables (PSU, stratum, weight)",2022,15707
-v2,7,"7 Complete design variables (PSU, stratum, weight)",Total,101723
-v2,8,8 Complete outcome and follow-up time,2016,13950
-v2,8,8 Complete outcome and follow-up time,2017,14332
-v2,8,8 Complete outcome and follow-up time,2018,15251
-v2,8,8 Complete outcome and follow-up time,2019,14390
-v2,8,8 Complete outcome and follow-up time,2020,12276
-v2,8,8 Complete outcome and follow-up time,2021,15817
-v2,8,8 Complete outcome and follow-up time,2022,15707
-v2,8,8 Complete outcome and follow-up time,Total,101723
-v2,9,9 Complete propensity-score covariates (F2-02),2016,13950
-v2,9,9 Complete propensity-score covariates (F2-02),2017,14332
-v2,9,9 Complete propensity-score covariates (F2-02),2018,15251
-v2,9,9 Complete propensity-score covariates (F2-02),2019,14390
-v2,9,9 Complete propensity-score covariates (F2-02),2020,7215
-v2,9,9 Complete propensity-score covariates (F2-02),2021,14670
-v2,9,9 Complete propensity-score covariates (F2-02),2022,15707
-v2,9,9 Complete propensity-score covariates (F2-02),Total,95515
+v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2016,3945
+v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2017,4393
+v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2018,4303
+v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2019,4142
+v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2020,2902
+v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2021,4371
+v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2022,4333
+v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),Total,28389
+v2,4,4 Completed women's interview (v015 = 1),2016,3945
+v2,4,4 Completed women's interview (v015 = 1),2017,4393
+v2,4,4 Completed women's interview (v015 = 1),2018,4303
+v2,4,4 Completed women's interview (v015 = 1),2019,4142
+v2,4,4 Completed women's interview (v015 = 1),2020,2902
+v2,4,4 Completed women's interview (v015 = 1),2021,4371
+v2,4,4 Completed women's interview (v015 = 1),2022,4333
+v2,4,4 Completed women's interview (v015 = 1),Total,28389
+v2,5,5 Mother aged 15 or older (v012 >= 15),2016,3945
+v2,5,5 Mother aged 15 or older (v012 >= 15),2017,4393
+v2,5,5 Mother aged 15 or older (v012 >= 15),2018,4294
+v2,5,5 Mother aged 15 or older (v012 >= 15),2019,4130
+v2,5,5 Mother aged 15 or older (v012 >= 15),2020,2894
+v2,5,5 Mother aged 15 or older (v012 >= 15),2021,4360
+v2,5,5 Mother aged 15 or older (v012 >= 15),2022,4324
+v2,5,5 Mother aged 15 or older (v012 >= 15),Total,28340
+v2,6,6 Mother tongue not foreign (missing kept),2016,3942
+v2,6,6 Mother tongue not foreign (missing kept),2017,4387
+v2,6,6 Mother tongue not foreign (missing kept),2018,4285
+v2,6,6 Mother tongue not foreign (missing kept),2019,4122
+v2,6,6 Mother tongue not foreign (missing kept),2020,2891
+v2,6,6 Mother tongue not foreign (missing kept),2021,4352
+v2,6,6 Mother tongue not foreign (missing kept),2022,4317
+v2,6,6 Mother tongue not foreign (missing kept),Total,28296
+v2,7,7 SIS only or no insurance,2016,3144
+v2,7,7 SIS only or no insurance,2017,3533
+v2,7,7 SIS only or no insurance,2018,3414
+v2,7,7 SIS only or no insurance,2019,3322
+v2,7,7 SIS only or no insurance,2020,2455
+v2,7,7 SIS only or no insurance,2021,3684
+v2,7,7 SIS only or no insurance,2022,3716
+v2,7,7 SIS only or no insurance,Total,23268
+v2,8,"8 Complete design variables (PSU, stratum, weight)",2016,3144
+v2,8,"8 Complete design variables (PSU, stratum, weight)",2017,3533
+v2,8,"8 Complete design variables (PSU, stratum, weight)",2018,3414
+v2,8,"8 Complete design variables (PSU, stratum, weight)",2019,3322
+v2,8,"8 Complete design variables (PSU, stratum, weight)",2020,2455
+v2,8,"8 Complete design variables (PSU, stratum, weight)",2021,3684
+v2,8,"8 Complete design variables (PSU, stratum, weight)",2022,3716
+v2,8,"8 Complete design variables (PSU, stratum, weight)",Total,23268
+v2,9,9 Complete outcome and follow-up time,2016,3144
+v2,9,9 Complete outcome and follow-up time,2017,3533
+v2,9,9 Complete outcome and follow-up time,2018,3414
+v2,9,9 Complete outcome and follow-up time,2019,3322
+v2,9,9 Complete outcome and follow-up time,2020,2455
+v2,9,9 Complete outcome and follow-up time,2021,3684
+v2,9,9 Complete outcome and follow-up time,2022,3716
+v2,9,9 Complete outcome and follow-up time,Total,23268
+v2,10,10 Complete propensity-score covariates (F2-09 complete cases),2016,3144
+v2,10,10 Complete propensity-score covariates (F2-09 complete cases),2017,3533
+v2,10,10 Complete propensity-score covariates (F2-09 complete cases),2018,3414
+v2,10,10 Complete propensity-score covariates (F2-09 complete cases),2019,3322
+v2,10,10 Complete propensity-score covariates (F2-09 complete cases),2020,1658
+v2,10,10 Complete propensity-score covariates (F2-09 complete cases),2021,3446
+v2,10,10 Complete propensity-score covariates (F2-09 complete cases),2022,3716
+v2,10,10 Complete propensity-score covariates (F2-09 complete cases),Total,22233
 v1 replication,1,1 Births in the 5 years before the interview (REC41),2016,21175
 v1 replication,1,1 Births in the 5 years before the interview (REC41),2017,21528
 v1 replication,1,1 Births in the 5 years before the interview (REC41),2018,23089

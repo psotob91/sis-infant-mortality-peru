@@ -1,0 +1,2 @@
+B,successful,minutes,cores,type,strata,psu,seed
+1000,1000,7.6,7,"Rao-Wu rescaled, surveybootstrap::rescaled.bootstrap.sample",year x department x area,year-V001,20261130
