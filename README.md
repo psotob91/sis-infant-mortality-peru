@@ -21,7 +21,7 @@ review.**
 You can either download a zip file containing the directory, or you can clone it by using
 
 ```
-git clone https://github.com/psotob91/sis-mortalidad-infantil
+git clone https://github.com/psotob91/sis-infant-mortality-peru
 ```
 
 In either case, you can then use the `dhs_impact_insur_infant_mortal.Rproj` file to open an
@@ -44,7 +44,7 @@ The analysis uses the public microdata of the *Encuesta Demográfica y de Salud 
 
 ## Versions
 
-[`v1.0.0`](https://github.com/psotob91/sis-mortalidad-infantil/releases/tag/v1.0.0) contains the
+[`v1.0.0`](https://github.com/psotob91/sis-infant-mortality-peru/releases/tag/v1.0.0) contains the
 code used for the submitted manuscript. Any later corrections will be published as new versions.
 
 ## Contributions

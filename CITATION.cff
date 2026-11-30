@@ -21,7 +21,7 @@ authors:
   - family-names: Ugarte Ubilluz
     given-names: Oscar
     affiliation: "Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú"
-repository-code: "https://github.com/psotob91/sis-mortalidad-infantil"
+repository-code: "https://github.com/psotob91/sis-infant-mortality-peru"
 license: MIT
 date-released: 2026-11-30
 keywords:
