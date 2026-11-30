@@ -1,0 +1,8 @@
+# Copy to paths.local.yaml (git-ignored) and edit. All keys are optional.
+# vault: local read-only folder with the original INEI zips (e.g. pe-inei-vault).
+vault: "C:/path/to/pe-inei-vault"
+# work_dir: where the .SAV files are extracted (outside the vault).
+#   Use "Data/Raw" to feed Source/process_data_*.R directly.
+work_dir: "Data/Raw"
+# download_dir: where zips fetched with --download are stored (outside the vault).
+download_dir: "endes_zips"
