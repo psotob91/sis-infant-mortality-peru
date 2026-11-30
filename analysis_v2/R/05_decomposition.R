@@ -1,21 +1,20 @@
-# analysis_v2 — step 5: from v1 to v2, one correction at a time (point estimates only).
-# Each step adds one group of corrections to the previous step, so the change in the risks
-# and RRs between consecutive steps is attributed to that finding. The attribution depends on
-# the order (corrections interact); the order follows the pipeline (sample -> outcome/time ->
-# covariates -> weights).
+# analysis_v2 — step 5: from v1 to v2, one correction at a time (point estimates only), within
+# the study population of v2: children aged 12 completed months or less at the interview
+# (F2-17; investigator's chat decisions 8-9: everything is reported for this population only).
+# Traceability for report_v1_vs_v2.qmd; not part of the manuscript.
+# Each step adds one group of corrections to the previous one; the attribution depends on the
+# order (corrections interact), which follows the pipeline (outcome/time -> covariates -> weights).
 #
-# S0  v1 rebuilt: v1 sample (n = 95 644), v1 variables (label-matched mother tongue, wealth
-#     score with mixed scales, order within multiple birth), v1 weights (wgn_fin), v1
-#     person-month data (b7 = 0 deaths dropped, event at muerte_t - 1, 0-59 months), quadratic
-#     time. SAEM is not available with survey weights in WeightIt 2.1.0 (H18), so S0 uses
-#     complete cases; two variants: PS with and without survey weights (H18 check).
-# S1  + outcome/time (H1, H8; R1-07, F2-10, F2-11)
-# S2  + mother tongue and parity (H3, H12; F2-14)
-# S3  + wealth (H9; F2-13)
-# S4  + weights V005 (H10; F2-12)
-# S5  + restriction to children aged 12 completed months or less at the interview (F2-17) =
-#     v2 analytic file. (The other sample difference, 129 mothers with a foreign language coded
-#     11-12 in 2017-2022 that v1 kept as "Aymara/other", already enters in S2.)
+# A   v1 code applied to the v1 sample restricted to age <= 12 months: label-matched mother
+#     tongue, wealth score with mixed scales, order within multiple birth, v1 weights (wgn_fin),
+#     v1 person-month data (b7 = 0 deaths dropped, event at muerte_t - 1), quadratic time.
+#     SAEM is not available with survey weights in WeightIt 2.1.0 (H18): complete cases.
+#     A0 is the same without survey weights in the PS model (H18 check).
+# B   + month-0 deaths, censoring at 12 months, month-0 term (H1, H8; R1-07, F2-10, F2-11)
+# C   + mother tongue and parity (H3, H12; F2-14); drops foreign-language mothers kept by v1
+# D   + wealth within-round rank (H9; F2-13)
+# E   + weights V005 per round (H10; F2-12) = v2 complete cases (checked against the analytic
+#     file). The primary analysis then adds multiple imputation (06_mi.R).
 
 source(here::here("analysis_v2", "R", "00_setup.R"))
 source(here("analysis_v2", "R", "mest.R"))
@@ -93,22 +92,25 @@ n_v1 <- floor(v1_time); ev_v1 <- if_else(d1$dead == 1 & n_v1 >= 1, n_v1 - 1, NA_
 n_v2f <- function(dd) with(dd, case_when(dead == 1 & age_death_m <= 11 ~ age_death_m + 1, dead == 1 ~ 12, TRUE ~ pmin(age_m, 12)))
 ev_v2f <- function(dd) with(dd, if_else(dead == 1 & age_death_m <= 11, age_death_m, NA_real_))
 
+keep12 <- d1$age_m <= 12
+d1 <- d1[keep12, ]; n_v1 <- n_v1[keep12]; ev_v1 <- ev_v1[keep12]
+
 steps <- list()
-steps[["S0a v1 rebuilt (PS with survey weights)"]] <-
+steps[["A v1 code (PS with survey weights)"]] <-
   fit_point(d1, F_V1, d1$wgn_fin, TRUE, n_v1, ev_v1, quad, 60)
-steps[["S0b v1 rebuilt (PS without survey weights)"]] <-
+steps[["A0 v1 code (PS without survey weights; H18 check)"]] <-
   fit_point(d1, F_V1, d1$wgn_fin, FALSE, n_v1, ev_v1, quad, 60)
-steps[["S1 + month-0 deaths, censoring at 12, month-0 term (H1, H8)"]] <-
+steps[["B + month-0 deaths, censoring at 12, month-0 term (H1, H8)"]] <-
   fit_point(d1, F_V1, d1$wgn_fin, TRUE, n_v2f(d1), ev_v2f(d1), quad_m0, 12)
-steps[["S2 + mother tongue and parity (H3, H12); drops 129 foreign-language mothers kept by v1"]] <-
+steps[["C + mother tongue and parity (H3, H12)"]] <-
   fit_point(d1, F_S2, d1$wgn_fin, TRUE, n_v2f(d1), ev_v2f(d1), quad_m0, 12)
-steps[["S3 + wealth within-round rank (H9)"]] <-
+steps[["D + wealth within-round rank (H9)"]] <-
   fit_point(d1, F_V2, d1$wgn_fin, TRUE, n_v2f(d1), ev_v2f(d1), quad_m0, 12)
-steps[["S4 + weights V005 per round (H10)"]] <-
+steps[["E + weights V005 per round (H10) = v2 complete cases"]] <-
   fit_point(d1, F_V2, d1$wt_v005, TRUE, n_v2f(d1), ev_v2f(d1), quad_m0, 12)
 d2 <- readRDS(file.path(DATA_DIR, "analytic_v2.rds"))
-steps[["S5 + children aged 12 months or less at interview (F2-17) = v2"]] <-
-  fit_point(d2, F_V2, d2$wt_v005, TRUE, n_v2f(d2), ev_v2f(d2), quad_m0, 12)
+check <- fit_point(d2, F_V2, d2$wt_v005, TRUE, n_v2f(d2), ev_v2f(d2), quad_m0, 12)
+stopifnot(max(abs(check$rr - steps[[length(steps)]]$rr)) < 1e-8)   # E reproduces v2 complete cases
 
 dec <- bind_rows(steps, .id = "step")
 write_csv(dec, file.path(RES_DIR, "decomposition_v1_to_v2.csv"))
