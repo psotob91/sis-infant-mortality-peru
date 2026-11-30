@@ -9,8 +9,8 @@
 #   H9  / R1-08  wealth: v191 is on a x1e5 scale in 2016-2017 and on a unit scale from 2018;
 #                both the INEI per-round quintile (v190) and a within-round rank are kept.
 #   H14          modules are read with a case-insensitive helper; no stray code.
-#   H2  / R1-06  population kept as in the submitted text (last live birth in the 5 years
-#                before the interview, 0-59 months).
+#   H2  / F2-17  population: last live birth aged 12 completed months or less at the interview
+#                (F2-17 replaces R1-06, which had kept 0-59 months).
 
 source(here::here("analysis_v2", "R", "00_setup.R"))
 
@@ -136,13 +136,18 @@ PS_COVS <- c("age", "region", "urban", "educ", "working", "tongue", "wealth_rank
 steps_v2 <- list(
   "1 Births in the 5 years before the interview (REC41)" = function(d) d,
   "2 Last live birth (midx = 1)" = function(d) filter(d, midx == 1),
-  "3 Completed women's interview (v015 = 1)" = function(d) filter(d, v015 == 1),
-  "4 Mother aged 15 or older (v012 >= 15)" = function(d) filter(d, v012 >= 15),
-  "5 Mother tongue not foreign (missing kept)" = function(d) filter(d, is.na(tongue_detail) | tongue_detail != "Foreign"),
-  "6 SIS only or no insurance" = function(d) filter(d, !is.na(tto)),
-  "7 Complete design variables (PSU, stratum, weight)" = function(d) filter(d, !is.na(v021), !is.na(strata), !is.na(wt_v005), wt_v005 > 0),
-  "8 Complete outcome and follow-up time" = function(d) filter(d, !is.na(dead), !is.na(age_m), dead == 0 | !is.na(age_death_m)),
-  "9 Complete propensity-score covariates (F2-02)" = function(d) filter(d, if_all(all_of(PS_COVS), ~ !is.na(.x)))
+  # F2-17 (investigator, 2026-11-30, replaces R1-06): children aged 12 completed months or less at
+  # the interview (v008 - b3 <= 12), alive or dead, i.e. born in the last year. Reduces the
+  # selection by replacement fertility of the last-birth design and the gap between birth and
+  # the measurement of insurance at the interview (H2, H5).
+  "3 Child aged 12 months or less at the interview (v008 - b3 <= 12)" = function(d) filter(d, !is.na(age_m), age_m <= 12),
+  "4 Completed women's interview (v015 = 1)" = function(d) filter(d, v015 == 1),
+  "5 Mother aged 15 or older (v012 >= 15)" = function(d) filter(d, v012 >= 15),
+  "6 Mother tongue not foreign (missing kept)" = function(d) filter(d, is.na(tongue_detail) | tongue_detail != "Foreign"),
+  "7 SIS only or no insurance" = function(d) filter(d, !is.na(tto)),
+  "8 Complete design variables (PSU, stratum, weight)" = function(d) filter(d, !is.na(v021), !is.na(strata), !is.na(wt_v005), wt_v005 > 0),
+  "9 Complete outcome and follow-up time" = function(d) filter(d, !is.na(dead), dead == 0 | !is.na(age_death_m)),
+  "10 Complete propensity-score covariates (F2-09 complete cases)" = function(d) filter(d, if_all(all_of(PS_COVS), ~ !is.na(.x)))
 )
 
 run_flow <- function(d, steps, version) {
@@ -160,7 +165,7 @@ run_flow <- function(d, steps, version) {
 }
 
 flow_v2 <- run_flow(births, steps_v2, "v2")
-sample_v2_all <- reduce(steps_v2[1:8], function(d, f) f(d), .init = births)   # before step 9
+sample_v2_all <- reduce(steps_v2[1:9], function(d, f) f(d), .init = births)   # before step 10 (complete covariates)
 
 # ---- 4. Replication of the v1 flow (target n = 95 644) ----------------------------------
 v1_yes <- c("Si", "Sí", "Yes")
