@@ -13,12 +13,30 @@ risk of death during the first 12 months of life, using inverse probability of t
 (IPTW, average treatment effect on the treated) and a weighted pooled logistic (discrete-time
 hazard) model, with the ENDES complex survey design.
 
+**The journal version of the manuscript is not available yet because the manuscript is under
+peer review.** This page will be updated with the reference once it is published.
+
 ## Status
 
 The scripts in this repository are published **exactly as they were run for the 2024 version of
-the manuscript, without modification** (see `CHECKSUMS.sha256`). A full computational replication
-and code review are in progress; corrections, if any, will be released as new tagged versions of
-this repository rather than by editing the files in place.
+the manuscript, without modification** (see `CHECKSUMS.sha256`); release
+[`v1.0.0`](https://github.com/psotob91/sis-mortalidad-infantil/releases/tag/v1.0.0) freezes the
+code that supports the submitted manuscript. A full computational replication and code review are
+in progress; corrections, if any, will be released as new tagged versions of this repository rather
+than by editing the files in place.
+
+## Usage
+
+You can either download a zip file containing the directory, or you can clone it by using
+
+```
+git clone https://github.com/psotob91/sis-mortalidad-infantil
+```
+
+In either case, you can then use the `dhs_impact_insur_infant_mortal.Rproj` file to open an
+RStudio session in the directory you have just downloaded. Place the ENDES microdata in
+`Data/Raw/<year>/` (see [Data](#data)) and render the Quarto files in the order given below, or
+run them chunk by chunk.
 
 ## Repository contents
 
@@ -61,6 +79,12 @@ environment will accompany the replication release.
 Scripts in the original project folder that belong to other studies (maternal health service
 use, anemia) or to earlier, superseded versions of this analysis are not part of this repository.
 
-## License
+## Contributions
+
+| Name | Affiliation | Role |
+|---|---|---|
+| [Percy Soto Becerra](https://github.com/psotob91) | Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú | Author/maintainer and creator of R code |
+
+## Licence
 
 Code: MIT. Tables and figures: CC BY 4.0. ENDES microdata: terms of use of INEI.
