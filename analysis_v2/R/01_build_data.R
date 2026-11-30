@@ -147,7 +147,10 @@ steps_v2 <- list(
   "7 SIS only or no insurance" = function(d) filter(d, !is.na(tto)),
   "8 Complete design variables (PSU, stratum, weight)" = function(d) filter(d, !is.na(v021), !is.na(strata), !is.na(wt_v005), wt_v005 > 0),
   "9 Complete outcome and follow-up time" = function(d) filter(d, !is.na(dead), dead == 0 | !is.na(age_death_m)),
-  "10 Complete propensity-score covariates (F2-09 complete cases)" = function(d) filter(d, if_all(all_of(PS_COVS), ~ !is.na(.x)))
+  # Investigator's chat decision 10 (2026-11-30): multiple imputation is the primary analysis,
+  # so nobody is excluded for missing PS covariates; complete cases are a sensitivity analysis.
+  "10 Analytic sample (missing mother tongue or work status multiply imputed)" = function(d) d,
+  "11 Sensitivity analysis: complete propensity-score covariates" = function(d) filter(d, if_all(all_of(PS_COVS), ~ !is.na(.x)))
 )
 
 run_flow <- function(d, steps, version) {
