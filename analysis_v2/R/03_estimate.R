@@ -108,9 +108,16 @@ if (B_REPS > 0) {
   # replicate weights are built exactly as surveybootstrap::bootstrap.estimates() does
   # (weights[index] * weight.scale); the estimator is then run in parallel. Strata for the
   # bootstrap: year x department x area (an exact grouping of the V022 strata; no stratum with a
-  # single PSU, which would give n_h/(n_h - 1) = 1/0).
+  # single PSU in the 0-59-month sample, which would give n_h/(n_h - 1) = 1/0; see below).
   suppressPackageStartupMessages(library(surveybootstrap))
   d$strata_boot <- paste(d$year, d$region, d$urban, sep = "-")
+  # A stratum with a single PSU (n_h = 1) is merged with the other-area stratum of the same year
+  # and department (standard collapsing); in the analytic sample this affects 1 stratum (1 child).
+  npsu <- tapply(d$psu, d$strata_boot, function(x) length(unique(x)))
+  single <- d$strata_boot %in% names(npsu)[npsu == 1]
+  d$strata_boot[single] <- paste(d$year, d$region, 1 - d$urban, sep = "-")[single]
+  write_csv(tibble(singleton_strata_merged = sum(npsu == 1), children_affected = sum(single)),
+            file.path(RES_DIR, "bootstrap_strata_collapse.csv"))
   stopifnot(min(tapply(d$psu, d$strata_boot, function(x) length(unique(x)))) >= 2)
   CHUNK <- 50
   cl <- parallel::makeCluster(N_CORES)
