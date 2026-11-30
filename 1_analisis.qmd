@@ -1,0 +1,230 @@
+---
+title: "Codigo reproducible en R de Resultados"
+subtitle: "Impacto de la cobertura de aseguramiento en salud en la mortalidad de niños menores de 5 años: Un análisis de la Encuesta Nacional de Demografía y Salud Familiar del Perú 2016-2022"
+author: Percy Soto Becerra
+format: 
+  html:
+    toc: true
+    number-sections: true
+    embed-resources: true
+    code-tools: true
+    code-copy: true
+    code-fold: false
+    theme: litera
+    lang: es
+execute: 
+  message: false
+  warning: false
+  echo: true
+  eval: false
+---
+
+## Cargar paquetes
+
+```{r}
+# rm(list = ls())
+
+if (!require(pacman)) install.packages("pacman")
+
+library(devtools)
+devtools::install_github("RobinDenz1/adjustedCurves")
+
+pacman::p_load(tidyverse, 
+               here, 
+               rio, 
+               janitor, 
+               labelled, 
+               gt, 
+               gtsummary,
+               flextable, 
+               survey, 
+               srvyr, 
+               cobalt, 
+               WeightIt, 
+               splines, 
+               marginaleffects, 
+               sandwich, 
+               tictoc, 
+               adjustedCurves)
+```
+
+## Importar datos
+
+```{r}
+datos <- import(here("Data", "Tidy", "datos_final.rds"))  |> 
+  mutate(id = 1:n()) 
+```
+
+## Reducir base de datos
+
+```{r}
+datos <- datos |> 
+  select(edad, 
+         edadg, 
+         region, 
+         area, 
+         area_tipo, 
+         educ, 
+         etnia,
+         wealth,
+         rique, 
+         marital, 
+         year, 
+         seguro_tto, 
+         suppsu, 
+         supstrata, 
+         wgn_fin, 
+         midx, 
+         v015, 
+         ocup, 
+         ch_edad_actual_mes, 
+         ch_tipo_nac, 
+         ch_num_nac, 
+         ch_sex, 
+         muerte_d,
+         muerte_t
+         )
+```
+
+## Setear base de datos
+
+```{r}
+# Seting complex survey data: Total sample for estimates of total population
+options(survey.lonely.psu="adjust")
+
+datos <- datos |> 
+  drop_na(suppsu, supstrata, wgn_fin)
+
+datoswf <- datos |> 
+  drop_na(suppsu, supstrata, wgn_fin) |> 
+  filter(midx == 1 & v015 %in% c("Completed", "Completa") & !is.na(seguro_tto) & 
+           edadg != "12-14" & etnia != "Extranjero")
+## seguro_tto != NA (si es el seguro de interés Sis vs ningun seguro)
+      
+```
+
+```{r}
+svydes <- svydesign(id = ~suppsu, 
+                    strata = ~supstrata, 
+                    weights = ~wgn_fin, 
+                    data = datosw)
+
+svydes_study <- subset(svydes, 
+                       midx == 1 & 
+                         v015 %in% c("Completed", "Completa") & 
+                         !is.na(seguro_tto) & 
+                         edadg != "12-14" & 
+                         etnia != "Extranjero")
+
+orig <- svydes$variables
+final <- svydes_study$variables
+final <- final %>% 
+  copy_labels_from(orig)
+svydes_study$variables <- final # Recuperando labels
+
+export(svydes_study, here("Data", "Tidy", "svydes_study_12m.RData"))
+```
+
+## Tendencias
+
+### Cobertura de aseguramiento
+
+```{r}
+tic()
+datos |> 
+  group_by(year) |> 
+  count(seguro_tto, wt = wgn_fin) |> 
+  drop_na(seguro_tto) |> 
+  mutate(perc = round(100 * n / sum(n), 2), 
+         grupo = 1) |> 
+  ungroup() |> 
+  filter(seguro_tto == "Solo Seguro SIS") |> 
+  ggplot(aes(x = year, y = perc, group = grupo)) + 
+  geom_line() + 
+  ylim(0, 100) + 
+  geom_point() + 
+  labs(y = "Porcentaje (%)", x = "Año", 
+       title = "Cobertura de aseguramiento ") +
+  theme_bw()
+toc()
+```
+
+
+## Tabla 1: Características según seguro
+
+```{r}
+tic()
+svydes_study |>
+  tbl_svysummary(include = c(edad, 
+                             edadg, 
+                             region, 
+                             area, 
+                             area_tipo, 
+                             educ, 
+                             ocup, 
+                             etnia, 
+                             wealth,
+                             rique, 
+                             marital, 
+                             year, 
+                             seguro_tto, 
+                             ch_edad_actual_mes, 
+                             ch_tipo_nac, 
+                             ch_num_nac, 
+                             ch_sex), 
+              by = seguro_tto, 
+              missing_text = "Datos perdidos", 
+              percent = "col", 
+              statistic = list(all_categorical() ~ "{n_unweighted} ({p})", 
+                               all_continuous() ~ "{mean} ± {sd}"),
+              digits = list(all_continuous() ~ c(1), 
+                            all_categorical() ~ c(0, 2))) |> 
+  bold_labels() |> 
+  modify_header(all_stat_cols() ~ "**{level}**\n**n = {n_unweighted} ({style_percent(p, digits = 1)}%)**") |>  
+  modify_footnote(everything() ~ NA) -> tabla1
+
+tabla1
+toc()
+```
+
+```{r}
+tabla1 |>
+  as_flex_table() |>
+  save_as_docx(path = here("Tables", "Tabla1.docx"))
+```
+
+
+## Tabla Outcomes Crudos: COmparacion cruda de outcomes
+
+```{r}
+svydes_study |>
+  tbl_svysummary(include = c(muerte_d,
+                             muerte_t, 
+                             seguro_tto), 
+              by = seguro_tto, 
+              missing_text = "Datos perdidos", 
+              percent = "col", 
+              type = list(muerte_t ~ "continuous2"), 
+              statistic = list(all_categorical() ~ "{n_unweighted} ({p})", 
+                               all_continuous2() ~ c("{mean} ± {sd}", 
+                                                     "{median} ({p25}, {p75})", 
+                                                     "{min}, {max}")),
+              digits = list(all_continuous() ~ c(1), 
+                            all_categorical() ~ c(0, 2))) |> 
+  bold_labels() |> 
+  modify_header(all_stat_cols() ~ "**{level}**\n**n = {n_unweighted} ({style_percent(p, digits = 1)}%)**") |>  
+  modify_footnote(everything() ~ NA) -> tabla_out_crudo
+
+tabla_out_crudo |> 
+  as_flex_table() |> 
+  save_as_docx(path = here("Tables", "Tabla_outcomes_crudos.docx"))
+
+tabla_out_crudo
+```
+
+## Ticket de reproducibilidad
+
+```{r}
+sessionInfo()
+```
+

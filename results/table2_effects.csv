@@ -1,0 +1,7 @@
+"Desenlaces","Riesgo estimado por 1000","RR (IC95%)","RD (IC95%) por 1000"
+"Mortalidad neonatal (1 mes)",,,
+"Ningún seguro","1.18","1.0 (referencia)","0 (referencia)"
+"Solo SIS","0.86","0.724 (0.202 a 1.681)","-0.33 (-2.52 a 0.33)"
+"Mortalidad infantil a 12 meses",,,
+"Ningún seguro","6.28","1.0 (referencia)","0 (referencia)"
+"Solo SIS","5.68","0.905 (0.426 a 1.645)","-0.6 (-6.49 a 2.32)"

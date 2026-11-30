@@ -1,0 +1,545 @@
+---
+title: "Codigo reproducible en R de limpieza de datos"
+subtitle: "Impacto de la cobertura de aseguramiento en salud en la mortalidad de niños menores de 5 años: Un análisis de la Encuesta Nacional de Demografía y Salud Familiar del Perú 2016-2022"
+author: Percy Soto Becerra
+format: 
+  html:
+    toc: true
+    number-sections: true
+    embed-resources: true
+    code-tools: true
+    code-copy: true
+    code-fold: false
+    theme: litera
+    lang: es
+execute: 
+  message: false
+  warning: false
+  echo: true
+  eval: false
+---
+
+## Cargar paquetes
+
+```{r}
+if (!require(pacman)) install.packages("pacman")
+
+pacman::p_load(tidyverse, 
+               here, 
+               rio, 
+               janitor, 
+               labelled, 
+               furrr, 
+               survey)
+```
+
+## RECH0
+
+```{r}
+# Cargar user-written function
+source(here("Source", "process_data_rech0.r"))
+
+# Configuración para paralelización con furrr
+plan(multisession)
+
+# Años para iterar
+years <- 2016:2022
+
+# Usar future_map para procesar en paralelo y recoger los resultados en una lista
+data_list <- furrr::future_map(years, process_data_rech0)
+
+# Combinar todos los dataframes de la lista en uno solo
+all_data <- bind_rows(data_list)
+
+# Guardar el dataframe combinado
+export(all_data, here("Data", "Tidy", "all_rech0_sel.rds"))
+```
+
+## RECH1
+
+```{r}
+# Cargar user-written function
+source(here("Source", "process_data_rech1.r"))
+
+# Configuración para paralelización con furrr
+plan(multisession)
+
+# Años para iterar
+years <- 2016:2022
+
+# Usar future_map para procesar en paralelo y recoger los resultados en una lista
+data_list <- furrr::future_map(years, process_data_rech1)
+
+# Combinar todos los dataframes de la lista en uno solo
+all_data <- bind_rows(data_list)
+
+# Guardar el dataframe combinado
+export(all_data, here("Data", "Tidy", "all_rech1_sel.rds"))
+```
+
+## RECH4
+
+```{r}
+# Cargar user-written function
+source(here("Source", "process_data_rech4.r"))
+
+# Configuración para paralelización con furrr
+plan(multisession)
+
+# Años para iterar
+years <- 2016:2022
+
+# Usar future_map para procesar en paralelo y recoger los resultados en una lista
+data_list <- furrr::future_map(years, process_data_rech4)
+
+# Combinar todos los dataframes de la lista en uno solo
+all_data <- bind_rows(data_list)
+
+# Guardar el dataframe combinado
+export(all_data, here("Data", "Tidy", "all_rech4_sel.rds"))
+```
+
+## REC0111
+
+```{r}
+# Cargar user-written function
+source(here("Source", "process_data_rec0111.r"))
+
+# Configuración para paralelización con furrr
+plan(multisession)
+
+# Años para iterar
+years <- 2016:2022
+
+# Usar future_map para procesar en paralelo y recoger los resultados en una lista
+data_list <- furrr::future_map(years, process_data_rec0111)
+
+# Combinar todos los dataframes de la lista en uno solo
+all_data <- bind_rows(data_list)
+
+# Guardar el dataframe combinado
+export(all_data, here("Data", "Tidy", "all_rec011_sel.rds"))
+```
+
+## REC41
+
+```{r}
+# Cargar user-written function
+source(here("Source", "process_data_rec41.r"))
+
+# Configuración para paralelización con furrr
+plan(multisession)
+
+# Años para iterar
+years <- 2016:2022
+
+# Usar future_map para procesar en paralelo y recoger los resultados en una lista
+data_list <- furrr::future_map(years, process_data_rec41)
+
+# Combinar todos los dataframes de la lista en uno solo
+all_data <- bind_rows(data_list)
+
+# Guardar el dataframe combinado
+export(all_data, here("Data", "Tidy", "all_rec41_sel.rds"))
+```
+
+## RE516171
+
+```{r}
+# Cargar user-written function
+source(here("Source", "process_data_re516171.r"))
+
+# Configuración para paralelización con furrr
+plan(multisession)
+
+# Años para iterar
+years <- 2016:2022
+
+# Usar future_map para procesar en paralelo y recoger los resultados en una lista
+data_list <- furrr::future_map(years, process_data_re516171)
+
+# Combinar todos los dataframes de la lista en uno solo
+all_data <- bind_rows(data_list)
+
+# Guardar el dataframe combinado
+export(all_data, here("Data", "Tidy", "all_re516171_sel.rds"))
+```
+
+## REC42
+
+```{r}
+# Cargar user-written function
+source(here("Source", "process_data_rec42.r"))
+
+# Configuración para paralelización con furrr
+plan(multisession)
+
+# Años para iterar
+years <- 2016:2022
+
+# Usar future_map para procesar en paralelo y recoger los resultados en una lista
+data_list <- furrr::future_map(years, process_data_rec42)
+
+# Combinar todos los dataframes de la lista en uno solo
+all_data <- bind_rows(data_list)
+
+# Guardar el dataframe combinado
+export(all_data, here("Data", "Tidy", "all_rec42_sel.rds"))
+```
+
+## REC21
+
+```{r}
+# Cargar user-written function
+source(here("Source", "process_data_rec21.r"))
+
+# Configuración para paralelización con furrr
+plan(multisession)
+
+# Años para iterar
+years <- 2016:2022
+
+# Usar future_map para procesar en paralelo y recoger los resultados en una lista
+data_list <- furrr::future_map(years, process_data_rec21)
+
+# Combinar todos los dataframes de la lista en uno solo
+all_data <- bind_rows(data_list)
+
+# Guardar el dataframe combinado
+export(all_data, here("Data", "Tidy", "all_rec21_sel.rds"))
+```
+
+## Importar datos
+
+```{r}
+rec0111_sel <- import(here("Data", "Tidy", "all_rec011_sel.rds"))
+rech1_sel <- import(here("Data", "Tidy", "all_rech1_sel.rds"))
+rech4_sel <- import(here("Data", "Tidy", "all_rech4_sel.rds"))
+rec41_sel <- import(here("Data", "Tidy", "all_rec41_sel.rds"))
+re516171_sel <- import(here("Data", "Tidy", "all_re516171_sel.rds"))
+rec42_sel <- import(here("Data", "Tidy", "all_rec42_sel.rds"))
+rec21_sel <- import(here("Data", "Tidy", "all_rec21_sel.rds"))
+```
+
+
+## Preparar datos
+
+```{r}
+rech1_sel <- rech1_sel |> 
+  mutate(caseid = paste0(hhid, " ", hvidx))
+
+rech4_sel <- rech4_sel |> 
+ mutate(caseid = paste0(hhid, " ", idxh4))
+```
+
+## Fusionar datos
+
+```{r}
+# datos <- rec0111_sel |> 
+#   left_join(rech1_sel, by = c("year", "caseid")) |> 
+#   left_join(rech4_sel, by = c("year","caseid")) |> 
+#   left_join(rec41_sel, by = c("year","caseid")) |> 
+#   left_join(re516171_sel, by = c("year","caseid")) |> 
+#   left_join(rec42_sel, by = c("year", "caseid")) |> 
+#   left_join(rec21_sel, by = c("year", "caseid", "midx" = "bidx"))
+```
+
+```{r}
+datos <- rec41_sel |> 
+  left_join(rec21_sel, by = c("year", "caseid", "midx" = "bidx")) |> 
+  left_join(rec0111_sel, by = c("year", "caseid")) |> 
+  left_join(rech1_sel, by = c("year", "caseid")) |> 
+  left_join(rech4_sel, by = c("year","caseid")) |> 
+  left_join(re516171_sel, by = c("year","caseid")) |> 
+  left_join(rec42_sel, by = c("year", "caseid"))
+  
+
+datos |> 
+  count(b5)
+```
+
+## Crear variables 
+
+```{r}
+datos2 <- datos |> 
+  rename(
+    edad = v012, 
+    edadg = v013, 
+    region = v024, 
+    area = v025,
+    area_tipo = v026,
+    educ = v106, 
+    etnia = v131, 
+    marital = v502, 
+    seguro = v481,
+    alfabet = v155, 
+    ch_edad_muerte = b6, 
+    ch_edad_muerte_imp = b7,
+    ch_edad_actual_yr = b8, 
+    ch_hhid = b16
+    ) |> 
+  mutate(
+    # Tiempo a muerte
+    muerte_d = case_when(
+      b5 %in% c("Si", "Sí", "Yes") ~ 0, 
+      b5 == "No" ~ 1,
+      TRUE ~ as.numeric(NA)
+      ), 
+    muerte_t = case_when(
+      muerte_d == 1 ~ ch_edad_muerte_imp, 
+      muerte_d == 0 ~ v008 - b3, 
+      TRUE ~ as.numeric(NA)
+    )
+    ) |> 
+    mutate(wgn = v005 / 1000000, 
+           edadg = case_match(edadg, 
+                              c("De 12 a 14 años de edad", "12-14") ~ "12-14", 
+                              c("De 15 a 19 años de edad", "15-19") ~ "15-19", 
+                              c("De 20 a 24 años de edad", "20-24") ~ "20-24", 
+                              c("De 25 a 29 años de edad", "25-29") ~ "25-29", 
+                              c("De 30 a 34 años de edad", "30-34") ~ "30-34", 
+                              c("De 35 a 39 años de edad", "35-39") ~ "35-39", 
+                              c("De 40 a 44 años de edad", "40-44") ~ "40-44", 
+                              c("De 45 a 49 años de edad", "45-49") ~ "45-49"),
+         seguro = case_match(seguro,  
+                             c("No") ~ "No tiene Seguro", 
+                             c("Si", "Sí", "Yes") ~ "Tiene Seguro"), 
+         seguro_sis = case_when(seguro == "No tiene Seguro" ~ "Ningún seguro", 
+                                v481g %in% c("Si", "Sí", "Yes") ~ "Seguro SIS",
+                                TRUE ~ as.character(NA)), 
+         seguro_otro = case_when(v481d %in% c("Si", "Sí", "Yes") | 
+                                   v481e %in% c("Si", "Sí", "Yes") | 
+                                   v481f %in% c("Si", "Sí", "Yes") | 
+                                   v481h %in% c("Si", "Sí", "Yes") | 
+                                   v481x %in% c("Si", "Sí", "Yes") ~ "Otro seguro dif SIS",
+                                 v481d == "No" & v481e == "No" & v481f == "No" & 
+                                   v481h == "No" & v481x == "No" ~ "Ningun Otro Seguro", 
+                                 TRUE ~ NA), 
+         seguro_tto = case_when(seguro_sis == "Seguro SIS" & 
+                                  seguro_otro == "Ningun Otro Seguro" ~ "Solo Seguro SIS",
+                                seguro_sis == "Ningún seguro" & 
+                                  seguro_otro == "Ningun Otro Seguro" ~ "Ningún seguro", 
+                                TRUE ~ NA),
+         area = case_match(area, 
+                           "Rural" ~ "Rural", 
+                           c("Urban", "Urbana", "Urbano") ~ "Urbano"), 
+         area_tipo = case_match(area_tipo, 
+                           c("Capital, large city", "Capital, ciudad grande", "Capital, gran ciudad") ~ "Capital o ciudad grande", 
+                           c("Countryside", "Campo") ~ "Campo", 
+                           c("Small city", "Ciudad pequeña", "Pequeña ciudad") ~ "Ciudad pequeña", 
+                           c("Town", "Pueblo") ~ "Pueblo"), 
+         educ = case_match(educ, 
+                           c("Higher", "Superior", "Mayor") ~ "Superior", 
+                           c("No education", "Sin educación") ~ "No educación", 
+                           c("Primary", "Primario", "Primaria") ~ "Primaria", 
+                           c("Secondary", "Secundaria", "Secundario") ~ "Secundaria"), 
+         educ = factor(educ, levels = c("No educación", 
+                                        "Primaria", 
+                                        "Secundaria", 
+                                        "Superior")), 
+         etnia = case_when(etnia %in% c("CASTELLANO", "Spanish speaker") ~ "Castellano", 
+                            etnia == "Foreign language" ~ "Extranjero", 
+                            etnia %in% c("Quechua",  "QUECHUA") ~ "Quechua", 
+                            is.na(etnia) ~ as.character(NA), 
+                            TRUE ~ "Aymara/Otras lenguas originarias"), 
+         marital = case_match(marital, 
+                              c("Actualmente casada", "Currently married") ~ "Actualmente casada/conviviente", 
+                              c("Anteriormente casada", "Formerly married") ~ "Anteriormente casada/conviviente", 
+                              c("Never married", "Nunca casada") ~ "Nunca casada/conviviente"), 
+         year = factor(year), 
+         ocup = case_when(v731 == "No" ~ "No trabaja", 
+                          is.na(v731) ~ as.character(NA), 
+                          TRUE ~ "Trabaja"), 
+         ocup = fct(ocup), 
+         ocuppar = case_when(v705 %in% c("Did not work", 
+                                         "No trabaja") ~ "No trabaja", 
+                             is.na(v705) ~ as.character(NA), 
+                             TRUE ~ "Trabaja"), 
+         ocuppar = fct(ocuppar),
+         educpar = case_when(
+           v701 %in% c("No education", "Sin educación", 
+                       "Sin nivel") ~ "No educación", 
+           v701 %in% c("Primaria", "Primario", "Primary") ~ "Primaria", 
+           v701 %in% c("Secondary", "Secundaria", "Secundario") ~ "Secundaria", 
+           v701 %in% c("Higher", "Superior") ~ "Superior", 
+           v701 %in% c("Don't know", "No sabe") ~ as.character(NA), 
+           TRUE ~ as.character(NA)
+         ),
+         educpar = fct(educpar, c("No educación", "Primaria", "Secundaria", 
+                                  "Superior")), 
+         region = str_trim(region) %>% 
+           str_replace_all("[áàäâÁÀÄÂ]", "a") %>%
+           str_replace_all("[éèëêÉÈËÊ]", "e") %>%
+           str_replace_all("[íìïîÍÌÏÎ]", "i") %>%
+           str_replace_all("[óòöôÓÒÖÔ]", "o") %>%
+           str_replace_all("[úùüûÚÙÜÛ]", "u") %>%
+           str_replace_all(" +", " ") %>%
+           str_to_title(), 
+         v023 = str_trim(v023) %>% 
+           str_replace_all("[áàäâÁÀÄÂ]", "a") %>%
+           str_replace_all("[éèëêÉÈËÊ]", "e") %>%
+           str_replace_all("[íìïîÍÌÏÎ]", "i") %>%
+           str_replace_all("[óòöôÓÒÖÔ]", "o") %>%
+           str_replace_all("[úùüûÚÙÜÛ]", "u") %>%
+           str_replace_all(" +", " ") %>%
+           str_to_title()) |> 
+  mutate(
+    ch_tipo_nac = case_when(
+      b0 %in% c("Nacimiento único", "Single birth", "Único de nacimiento") ~
+        "Nacimiento único", 
+      is.na(b0) ~ as.character(NA), 
+      TRUE ~ "Nacimiento múltiple"
+    ), 
+    ch_num_nac = case_when(
+      ch_tipo_nac == "Nacimiento único" ~ "Solo 1", 
+      b0 %in% c("1ero. de nacimiento múltiple", 
+                "1ro de múltiple", 
+                "1st of multiple") ~ "Solo 1", 
+      b0 %in% c("2do de múltiple", 
+                "2do. de nacimineto múltipe", 
+                "2nd of multiple", 
+                "3ero. de nacimiento múltiple", 
+                "3rd of multiple", 
+                "3ro de múltiple") ~ "2 o más",   
+      TRUE ~ as.character(NA)
+    ), 
+    ch_num_nac = fct(ch_num_nac, c("Solo 1", "2 o más")), 
+    ch_sex = case_when(
+      b4 %in% c("Female", "Femenino", "Mujer") ~ "Mujer", 
+      b4 %in% c("Hombre", "Male", "Masculino") ~ "Varón", 
+      TRUE ~ as.character(NA)
+    ), 
+    ch_vivo = case_when(
+      b5 %in% c("Si", "Sí", "Yes") ~ "Sí", 
+      is.na(b5) ~ as.character(NA), 
+      TRUE ~ "No"
+    ), 
+    ch_edad_actual_mes = v008 - b3
+  ) |> 
+  group_by(year) |> 
+  mutate(total_sample = sum(wgn, na.rm = TRUE)) |> 
+  ungroup() |> 
+  mutate(
+    total_pob_peru = case_when(
+      year == 2016 ~ 8310107L, 
+      year == 2017 ~ 8310107L,
+      year == 2018 ~ 8476682L,
+      year == 2019 ~ 8476682L,
+      year == 2020 ~ 9436445L,
+      year == 2021 ~ 9436445L,
+      year == 2022 ~ 9436445L
+    ), 
+    wgdn = wgn * total_pob_peru / total_sample, 
+    suppsu = paste0(year, "-", v021), 
+    strata = case_when(
+      year %in% c(2016, 2017) ~ paste0(region, "-", area), 
+      year %in% 2018:2022 ~ v022,
+      TRUE ~ as.character(NA)
+    ), 
+    supstrata = paste0(year, "-", strata)
+  ) |> 
+  drop_na(wgdn)
+
+# Renormalizacion de los pesos
+total_samp <- datos2 |> 
+  count(total_sample) |> 
+  pull(total_sample) |> 
+  sum()
+
+vec_pob_peru <- datos2 |> 
+  count(total_pob_peru) * c(2, 2, 3) 
+
+total_peru <- vec_pob_peru |> 
+  pull(total_pob_peru) |> 
+  sum()
+
+datos2 <- datos2 |> 
+  mutate(wgn_fin = wgdn * total_samp / total_peru)
+
+# Creacion de quintiles de wealth index armonizado entre todas las ENDES
+options(survey.lonely.psu = "adjust")
+svydes <- svydesign(id = ~suppsu, 
+                    strata = ~supstrata, 
+                    weights = ~wgn_fin, 
+                    data = datos2, 
+                    check.strata = TRUE)
+
+nquantiles <- svyquantile(~v191, svydes, seq(0, 1, 0.2))
+
+datos2 <- datos2 |> 
+  mutate(
+    rique = case_when(
+      v191 >= nquantiles[["v191"]][1, 1] & v191 < nquantiles[["v191"]][2, 1] ~ "Muy pobre (quintil 1)",
+      v191 >= nquantiles[["v191"]][2, 1] & v191 < nquantiles[["v191"]][3, 1] ~ "Pobre",
+      v191 >= nquantiles[["v191"]][3, 1] & v191 < nquantiles[["v191"]][4, 1] ~  "Medio",
+      v191 >= nquantiles[["v191"]][4, 1] & v191 < nquantiles[["v191"]][5, 1] ~  "Rico",
+      v191 >= nquantiles[["v191"]][5, 1] & v191 < nquantiles[["v191"]][6, 1] ~  "Muy rico (quintil 5)"
+    ), 
+    rique = factor(rique, levels = c("Muy pobre (quintil 1)",
+                                     "Pobre",
+                                     "Medio",
+                                     "Rico",
+                                     "Muy rico (quintil 5)")),
+  ) |> 
+  rename(wealth = v191) |> 
+  set_variable_labels(
+    v021 = "PSU - cluster number", 
+    v002 = "Household number", 
+    v003 = "Respondent's line number", 
+    v004 = "Ultimate area unit", 
+    v005 = "Sample weight", 
+    edad = "Edad", 
+    edadg = "Grupo etario", 
+    v015 = "Encuesta completada", 
+    v023 = "Dominio muestral", 
+    region = "Region politica", 
+    area = "Área de residencia", 
+    area_tipo = "Tipo de área de residencia", 
+    educ = "Nivel educativo alcanzado", 
+    etnia = "Etnicidad", 
+    wealth = "Índice de bienestar (armonizado para todas las ENDES)",
+    rique = "Quintil de riqueza (recalculado para todas las ENDES)", 
+    midx = "Índice de embarazo (último = 1)", 
+    marital = "Estado marital", 
+    seguro = "Cobertura de aseguramiento", 
+    year = "Año de estudio", 
+    seguro_sis = "Cobertura de aseguramiento SIS", 
+    seguro_otro = "Cuenta con otro tipo de seguro diferente a SIS",
+    seguro_tto = "Cobertura de afiliación al SIS", 
+    alfabet = "Alfabetismo", 
+    ocup = "Trabaja",
+    ocuppar = "Pareja trabaja", 
+    educpar = "Nivel educativo de pareja", 
+    ch_edad_actual_yr = "Edad del niño en años cumplidos", 
+    ch_edad_actual_mes = "Edad del niño en meses cumplidos (b19)", 
+    ch_tipo_nac = "Tipo de nacimiento del niño", 
+    ch_num_nac = "Número de nacimiento", 
+    ch_sex = "Sexo del niño", 
+    ch_vivo = "Estatus de nacimiento del niño",  
+    wgn = "Factor de ponderacion normalizado / 10^6", 
+    wgdn = "Factor de ponderacion denormalizado / 10^6",
+    wgn_fin = "Factor de ponderacion renormnalizado / 10^6", 
+    strata = "Estrato para analisis de ENDES año a año",
+    supstrata = "Estrato para analisis pooled de ENDES",
+    suppsu = "PSU para analisis pooled de ENDES", 
+    # Outcomes: 
+    muerte_d = "Fallecido", 
+    muerte_t = "Tiempo de observación"
+  )
+```
+
+## Notas
+
+- Crear b19 = v008 - b3 (fecha de entrevista menos fecha de nac del niño)
+## Guardar datos
+
+```{r}
+export(datos2, here("Data", "Tidy", "datos_final.rds"))
+```
+
+## Ticket de reproducibilidad
+
+```{r}
+sessionInfo()
+```
+

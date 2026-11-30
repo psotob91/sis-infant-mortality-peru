@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Analysis code: Comprehensive Health Insurance (SIS) affiliation and infant mortality in Peru, ENDES 2016-2022"
+type: software
+authors:
+  - family-names: Soto Becerra
+    given-names: Percy
+    affiliation: "Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú"
+  - family-names: Espinola Sánchez
+    given-names: Marcos
+    affiliation: "Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú"
+  - family-names: Jumpa Santamaría
+    given-names: Manuel
+    affiliation: "Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú"
+  - family-names: Maguiña Quispe
+    given-names: Jorge Luis
+    affiliation: "Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú"
+  - family-names: Segundo Paredes
+    given-names: Jorge
+    affiliation: "Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú"
+  - family-names: Ugarte Ubilluz
+    given-names: Oscar
+    affiliation: "Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú"
+repository-code: "https://github.com/psotob91/sis-mortalidad-infantil"
+license: MIT
+date-released: 2026-11-30
+keywords:
+  - infant mortality
+  - health insurance
+  - Seguro Integral de Salud
+  - Peru
+  - ENDES
+  - inverse probability weighting

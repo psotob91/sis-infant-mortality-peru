@@ -1,0 +1,853 @@
+---
+title: "Resultados de Impacto Causal"
+subtitle: "Impacto de la cobertura de aseguramiento en salud en la mortalidad de niños menores de 5 años: Un análisis de la Encuesta Nacional de Demografía y Salud Familiar del Perú 2016-2022"
+author: Percy Soto Becerra
+format: 
+  html:
+    toc: true
+    number-sections: true
+    embed-resources: true
+    code-tools: true
+    code-copy: true
+    code-fold: false
+    theme: litera
+    lang: es
+execute: 
+  message: false
+  warning: false  
+  echo: true
+  eval: true
+---
+
+## Cargar paquetes
+
+```{r}
+rm(list = ls())
+
+if (!require(pacman)) install.packages("pacman")
+
+pacman::p_load(tidyverse, 
+               here, 
+               rio, 
+               janitor, 
+               labelled, 
+               gt, 
+               gtsummary,
+               flextable, 
+               survey, 
+               srvyr, 
+               cobalt, 
+               WeightIt, 
+               splines, 
+               marginaleffects, 
+               sandwich, 
+               tictoc, 
+               summarytools, 
+               Hmisc, 
+               splines, 
+               rms, 
+               boot, 
+               splitstackshape)
+```
+
+## Importar datos
+
+```{r}
+datos <- import(here("Data", "Tidy", "datos_final.rds"))  |> 
+  mutate(id = 1:n()) 
+```
+
+## Reducir base de datos
+
+```{r}
+datos <- datos |> 
+  select(id, 
+         edad, 
+         edadg, 
+         region, 
+         area, 
+         area_tipo, 
+         educ, 
+         etnia,
+         wealth,
+         rique, 
+         marital, 
+         year, 
+         seguro_tto, 
+         suppsu, 
+         supstrata, 
+         wgn_fin, 
+         midx, 
+         v015, 
+         ocup, 
+         ch_edad_actual_mes, 
+         ch_tipo_nac, 
+         ch_num_nac, 
+         ch_sex, 
+         muerte_d,
+         muerte_t
+         ) |> 
+  drop_na(seguro_tto) |> 
+  mutate(tto = case_match(seguro_tto, 
+                          "Ningún seguro" ~ 0,
+                          "Solo Seguro SIS" ~ 1),   
+         muerte_t = if_else(muerte_t == 0, 0.5, muerte_t))
+```
+
+## Setear base de datos
+
+```{r}
+# Filtrar datos para estimar propensity
+datos <- datos |> 
+  drop_na(suppsu, supstrata, wgn_fin) 
+
+
+# Seting complex survey data: Total sample for estimates of total population
+options(survey.lonely.psu="adjust")
+datoswf <- datos |> 
+  filter(midx == 1 & 
+           v015 %in% c("Completed", "Completa") & 
+           !is.na(seguro_tto) & 
+           edadg != "12-14" & 
+           etnia != "Extranjero")
+## seguro_tto != NA (si es el seguro de interés Sis vs ningun seguro)
+```
+
+
+## Estimación de puntajes de propensión
+
+```{r}
+w.out1 <- weightit(seguro_tto ~ 
+                     1 + 
+                     rcs(edad, 5) + 
+                     region + 
+                     area + 
+                     educ + 
+                     ocup + 
+                     etnia + 
+                     rcs(wealth, 5) + 
+                     marital + 
+                     year + 
+                     ch_tipo_nac + 
+                     ch_num_nac + 
+                     ch_sex, 
+                   data = datoswf, 
+                   method = "glm", 
+                   link = "logit", 
+                   estimand = "ATT", 
+                   stabilize = TRUE, 
+                   s.weights = "wgn_fin", 
+                   include.obj = TRUE,
+                   verbose = TRUE, 
+                   missing = "saem")
+```
+
+```{r}
+data.frame(ps = w.out1$ps) |> 
+  summarytools::descr(ps)
+```
+
+
+```{r}
+data.frame(ps = w.out1$ps) |> 
+  ggplot(aes(x = ps)) + 
+  geom_histogram() + 
+  theme_minimal()
+```
+
+```{r}
+data.frame(ps = w.out1$ps) |> 
+  ggplot(aes(x = ps)) + 
+  geom_boxplot() + 
+  theme_minimal()
+```
+
+## Evaluacion de area de soporte comun
+
+```{r}
+bal.plot(w.out1, 
+         var.name = "prop.score",
+         which = "both",
+         type = "histogram",
+         mirror = TRUE) + 
+  labs(x = "Puntaje de propensión", 
+       y = "Proporción", 
+       title = "Área de soporte comón") -> plot_soporte_comun
+
+ggsave(filename = "plot_soporte_comun.png", 
+       plot = plot_soporte_comun, 
+       device = "png", 
+       path = here("Figures"), 
+       scale = 2, 
+       width = 12, 
+       height = 6, 
+       units = "cm", 
+       dpi = 600, 
+       bg = "white")
+```
+
+
+```{r}
+knitr::include_graphics(here("Figures", "plot_soporte_comun.png"))
+```
+
+## Evaluación de balance de covariables antes y después de ponderar
+
+```{r}
+new.names <- c(edad = "Edad (años)",
+               region_Amazonas = "Región: Amazonas", 
+               region_Ancash = "Región: Ancash", 
+               region_Apurimac = "Región: Apurimac", 
+               region_Arequipa = "Región: Arequipa", 
+               region_Ayacucho = "Región: Ayacucho", 
+               region_Cajamarca = "Región: Cajamarca", 
+               region_Callao = "Región: Callao",
+               region_Cusco = "Región: Cusco",
+               region_Huancavelica = "Región: Huancavelica",   
+               region_Huanuco = "Región: Huanuco", 
+               region_Ica = "Región: Ica",          
+               region_Junin = "Región: Junin",        
+               `region_La Libertad` = "Región: La Libertad",  
+               region_Lambayeque = "Región: Lambayeque",   
+               region_Lima = "Región: Lima", 
+               region_Loreto = "Región: Loreto",      
+               `region_Madre De Dios` = "Región: Madre de Dios", 
+               region_Moquegua = "Región: Moquegua",     
+               region_Pasco = "Región: Pasco",        
+               region_Piura = "Región: Piura", 
+               region_Puno = "Región: Puno",         
+               `region_San Martin` = "Región: San Martin",   
+               region_Tacna = "Región: Tacna",        
+               region_Tumbes =  "Región: Tumbes",     
+               region_Ucayali = "Región: Ucayali", 
+               area_Urbano =  "Area: Urbano",
+               `educ_No educación` = "Educación: Sin educacion",
+               educ_Primaria =  "Educación: Primaria", 
+               educ_Secundaria = "Educación: Secundaria", 
+               educ_Superior = "Educación: Superior",   
+               `etnia_Aymara/Otras lenguas originarias` = "Etnicidad: Aymara & otras lenguas",
+               etnia_Castellano = "Etnicidad: Castellano", 
+               etnia_Extranjero =  "Etnicidad: Extranjero",
+               etnia_Quechua =  "Etnicidad: Quechua",
+               `rique_Muy pobre (quintil 1)` = "Riqueza: Más pobre (quintil 1)", 
+               `rique_Muy rico (quintil 5)` = "Riqueza: Más rico (quintil 5)", 
+               rique_Rico = "Riqueza: Rico",
+               rique_Medio = "Riqueza: Medio", 
+               rique_Pobre = "Riqueza: Pobre",
+               `marital_Actualmente casada/conviviente` = "Est. civ.: Actualmente casada/conviviente",
+               `marital_Anteriormente casada/conviviente` = "Est. civ.: Anteriormente casada/conviviente",
+               `marital_Nunca casada/conviviente` = "Est. civ.: Nunca casada/conviviente", 
+               year_2016 = "Año: 2016", 
+               year_2017 = "Año: 2017", 
+               year_2018 = "Año: 2018", 
+               year_2019 = "Año: 2019", 
+               year_2020 = "Año: 2020", 
+               year_2021 = "Año: 2021", 
+               year_2022 = "Año: 2022", 
+               ocup_Trabaja = "Estado laboral: Trabaja", 
+               `ch_tipo_nac_Nacimiento único`  = "Tipo de nacimiento: Único", 
+               `ch_num_nac_2 o más` = "Tipo de nacimiento: 2 o más", 
+               `ch_sex_Varón` = "Sexo del niño: Varón", 
+               `edad'` = "Edad de la madre (spline 1)", 
+               `edad''` = "Edad de la madre (spline 2)", 
+               `edad'''` = "Edad de la madre (spline 3)", 
+               `wealth` = "Índice de riqueza", 
+               `wealth'` = "Índice de riqueza (spline 1)", 
+               `wealth''` = "Índice de riqueza (spline 2)", 
+               `wealth'''` = "Índice de riqueza (spline 3)")
+
+
+# Establece las dimensiones en centímetros
+ancho_cm <- 15
+alto_cm <- 10
+
+# Establece la escala
+escala <- 12
+
+# Define la ruta del archivo usando here
+ruta_archivo <- here("Figures", "love_plot.png")
+
+# Abre el dispositivo PNG, estableciendo la resolución y las dimensiones del archivo
+png(ruta_archivo, 
+    res = 600, 
+    width = ancho_cm * escala * 0.39 * 100, 
+    height = alto_cm * escala * 0.39 * 100, 
+    units = "px")
+
+love.plot(w.out1, 
+          stats = c("mean.diffs", "ks.statistics"), 
+          binary = "raw",
+          stars = "raw",
+          drop.distance = TRUE,
+          thresholds = c(m = .05, ks = .05), 
+          shapes = c("triangle filled", "circle filled"), 
+          colors = c("red", "blue"),
+          sample.names = c("No ponderado", "Ponderado por IPW"), 
+          position = "top", 
+          var.names = new.names,
+          title = "Balance de covariables", 
+          themes = theme(legend.title = element_blank()))
+
+# Cierra el dispositivo
+dev.off()
+```
+
+```{r}
+knitr::include_graphics(here("Figures", "love_plot.png"))
+```
+
+```{r}
+# Evaluacion de balance en variable numerica. Debe haber balance en 
+# todos los momentos de la distribucion.
+# Primer momento = Media
+# Segundo momento = Varianza
+# Tercer momento = Skewness
+# Cuarto momento = Curtosis
+# Se usa Funcion de distiucion acumulada empirica por propiedad de que para una funcion de densidad/masa dada cualesquiera solo hay una función de dist acumulada que la caracteriza. SIn embargo, estimar funciones de densidad es complejo y sujeto a resolucion, estimar funciones acumuladas es mas simple con menos supuestos.
+bal.plot(w.out1, 
+         var.name = "edad",
+         which = "both",
+         type = "ecdf") + 
+  labs(x = "Edad", 
+       y = "Proporción acumulada", 
+       title = "Balance de distribución de edad") -> plot_balance_edad
+
+ggsave(filename = "plot_balance_edad.png", 
+       plot = plot_balance_edad, 
+       device = "png", 
+       path = here("Figures"), 
+       scale = 2, 
+       width = 12, 
+       height = 6, 
+       units = "cm", 
+       dpi = 600, 
+       bg = "white")
+```
+
+
+```{r}
+knitr::include_graphics(here("Figures", "plot_balance_edad.png"))
+```
+
+```{r}
+# Evaluacion de balance en variable numerica. Debe haber balance en 
+# todos los momentos de la distribucion.
+# Primer momento = Media
+# Segundo momento = Varianza
+# Tercer momento = Skewness
+# Cuarto momento = Curtosis
+# Se usa Funcion de distiucion acumulada empirica por propiedad de que para una funcion de densidad/masa dada cualesquiera solo hay una función de dist acumulada que la caracteriza. SIn embargo, estimar funciones de densidad es complejo y sujeto a resolucion, estimar funciones acumuladas es mas simple con menos supuestos.
+w.out1$covs$wealth <- datoswf$wealth
+
+bal.plot(w.out1, 
+         var.name = "wealth",
+         which = "both",
+         type = "ecdf") + 
+  labs(x = "Índice de bienestar", 
+       y = "Proporción acumulada", 
+       title = "Balance de distribución de índice de bienestar") -> plot_balance_wealth
+
+ggsave(filename = "plot_balance_wealth.png", 
+       plot = plot_balance_wealth, 
+       device = "png", 
+       path = here("Figures"), 
+       scale = 2, 
+       width = 12, 
+       height = 6, 
+       units = "cm", 
+       dpi = 600, 
+       bg = "white")
+```
+
+
+```{r}
+knitr::include_graphics(here("Figures", "plot_balance_wealth.png"))
+```
+
+## Estimación del efecto
+
+```{r}
+summary(w.out1)
+```
+
+```{r}
+datoswf$pswg <- w.out1$weights
+
+datoswf2 <- datoswf |> 
+  mutate(weights = wgn_fin * pswg) |> 
+  drop_na(weights)
+```
+
+
+### Modelo de cox para estimar HR marginal
+
+
+```{r}
+svydes <- svydesign(id = ~suppsu, 
+                    strata = ~supstrata, 
+                    weights = ~weights, 
+                    data = datoswf2)
+```
+
+
+```{r}
+svycoxph(Surv(muerte_t, muerte_d == 1) ~ tto, 
+         design = svydes)
+```
+
+```{r}
+treatment_model <- coxph(Surv(muerte_t, muerte_d == 1) ~ tto, 
+         data = datoswf2, weights = weights)
+```
+
+```{r}
+adjsurv <- adjustedsurv(data=data_1,
+                        variable="group",
+                        ev_time="time",
+                        event="event",
+                        method="iptw_km",
+                        treatment_model=treatment_model,
+                        conf_int=TRUE)
+
+```
+
+### Modelo via IP weighted hazards models
+
+```{r}
+
+# Creacion de datos persona-mes:
+library("splitstackshape")
+datoswf.ipw <- expandRows(datoswf2, "muerte_t", drop = F) 
+datoswf.ipw$time <- sequence(rle(datoswf.ipw$id)$lengths) - 1
+datoswf.ipw$event <- ifelse(datoswf.ipw$time == datoswf.ipw$muerte_t - 1 & 
+                            datoswf.ipw$muerte_d == 1, 1, 0)
+datoswf.ipw$timesqr <- datoswf.ipw$time^2
+```
+
+```{r}
+#  IPW model
+
+ipw.model <- glm(event == 0 ~ tto + 
+                   I(tto * time) + 
+                   I(tto * timesqr) + 
+                   time + 
+                   timesqr, family = quasibinomial(link = "logit"), 
+                 weight = weights, 
+                 data = datoswf.ipw)
+```
+
+```{r}
+summary(ipw.model)
+```
+
+```{r}
+# creation of survival curves
+ipw.tto0 <- data.frame(cbind(seq(0, 11),0,(seq(0, 11))^2))
+ipw.tto1 <- data.frame(cbind(seq(0, 11),1,(seq(0, 11))^2))
+
+colnames(ipw.tto0) <- c("time", "tto", "timesqr")
+colnames(ipw.tto1) <- c("time", "tto", "timesqr")
+
+# assignment of estimated (1-hazard) to each person-month */
+ipw.tto0$p.noevent0 <- predict(ipw.model, ipw.tto0, type = "response")
+ipw.tto1$p.noevent1 <- predict(ipw.model, ipw.tto1, type = "response")
+
+# computation of survival for each person-month
+ipw.tto0$surv0 <- cumprod(ipw.tto0$p.noevent0)
+ipw.tto1$surv1 <- cumprod(ipw.tto1$p.noevent1)
+
+# Convert from survival to risks
+# Risk = 1 - S(t)
+ipw.tto0$risk0 <- 1 - ipw.tto0$surv0
+ipw.tto1$risk1 <- 1 - ipw.tto1$surv1
+ipw.tto1$rd <- ipw.tto1$risk1 - ipw.tto0$risk0
+ipw.tto1$rr <- ipw.tto1$risk1 / ipw.tto0$risk0
+
+# some data management to plot estimated survival curves
+ipw.result <- merge(ipw.tto0, ipw.tto1, by = c("time", "timesqr"))
+```
+
+
+```{r}
+first.row <- data.frame(time = 0, timesqr = 0, 
+                        tto.x = 0, p.event0 = 0, surv0 = 1, risk0 = 0, 
+                        tto.y = 1, p.event1 = 0, surv1 = 1, risk1 = 0, 
+                        rd = 0, rr = 1)
+
+ipw.result <- ipw.result |> 
+  mutate(time = time + 1) |> 
+  bind_rows(first.row) |> 
+  arrange(time)
+```
+
+
+```{r}
+# plot
+ipw.result |> 
+  ggplot(aes(x = time)) + 
+  geom_line(aes(y = 1000 * risk0, colour = "Ningun tipo de Seguro")) + 
+  geom_line(aes(y = 1000 * risk1, colour = "Solo SIS")) + 
+  xlab("Meses") + 
+  scale_x_continuous(limits = c(0, 12), 
+                     breaks = seq(0,12,1)) +
+  scale_y_continuous(limits = c(0, 7), 
+                     breaks = seq(0, 7, 1)) +
+  labs(y = "Incidencia Acumulada de Mortalidad \n (por 1000)", 
+       colour = "Seguro Integral de Salud (SIS):", 
+       x = "Tiempo en meses") +
+  theme_classic() + 
+  theme(legend.position = "bottom") -> plot_surv
+
+plot_surv
+```
+
+
+
+```{r}
+# Lista todos los objetos en el entorno global
+all_objects <- ls()
+
+# El objeto que deseas mantener
+keep_object <- c("datoswf.ipw", "datos", "ipw.result", "plot_surv")
+
+# Utiliza setdiff para encontrar todos los objetos que no quieres mantener
+objects_to_remove <- setdiff(all_objects, keep_object)
+
+# Elimina todos los objetos excepto el que quieres mantener
+rm(list = objects_to_remove)
+
+gc()
+```
+
+### Estimacion del error estandar
+
+```{r}
+# Seting complex survey data: Total sample for estimates of total population
+options(survey.lonely.psu = "adjust")
+
+K <- 12
+
+datoswf <- datos |> 
+  filter(midx == 1 & 
+           v015 %in% c("Completed", "Completa") & 
+           !is.na(seguro_tto) & 
+           edadg != "12-14" & 
+           etnia != "Extranjero" & 
+           rique %in% c("Muy pobre (quintil 1)", "Pobre"))
+  
+estimator <- function(survey.data, weights) {
+
+  # Estimar propensity
+  w.out1 <- weightit(seguro_tto ~ 
+                       1 + 
+                       rcs(edad, 5) + 
+                       region + 
+                       area + 
+                       educ + 
+                       ocup + 
+                       etnia + 
+                       rcs(wealth, 5) + 
+                       marital + 
+                       year + 
+                       ch_tipo_nac + 
+                       ch_num_nac + 
+                       ch_sex, 
+                     data = survey.data, 
+                     method = "glm", 
+                     link = "logit", 
+                     estimand = "ATT", 
+                     stabilize = TRUE,
+                     s.weights = "wgn_fin", 
+                     focal = "Solo Seguro SIS", 
+                     include.obj = FALSE, 
+                     verbose = FALSE, 
+                     missing = "saem")
+  
+  survey.data$pswg <- w.out1$weights 
+  
+  survey.data <- survey.data |> 
+    mutate(weights2 = weights * pswg)
+  
+  # Creacion de datos persona-mes:
+  datoswf.ipw <- expandRows(survey.data, "muerte_t", drop = F) 
+  datoswf.ipw$time <- sequence(rle(datoswf.ipw$id)$lengths) - 1
+  datoswf.ipw$event <- ifelse(datoswf.ipw$time == datoswf.ipw$muerte_t - 1 & 
+                                datoswf.ipw$muerte_d == 1, 1, 0)
+  datoswf.ipw$timesqr <- datoswf.ipw$time^2
+  
+  #  IPW model
+  ipw.model <- glm(event == 0 ~ tto + 
+                     I(tto * time) + 
+                     I(tto * timesqr) + 
+                     time + 
+                     timesqr, 
+                   family = quasibinomial(link = "logit"), 
+                   weight = weights2, 
+                   data = datoswf.ipw)
+  
+  # Create a dataset to store results
+  # Include all time points under each treatment level
+  random0 <- data.frame(cbind(seq(0, K - 1), 0, (seq(0, K - 1))^2))
+  random1 <- data.frame(cbind(seq(0, K - 1), 1, (seq(0, K - 1))^2))
+
+  # Set column names
+  colnames(random0) <- c("time", "tto", "timesqr")
+  colnames(random1) <- c("time", "tto", "timesqr")
+
+  # Extract predicted values from pooled logistic regression model
+  # Predicted values correspond to discrete-time hazards
+  random0$p.noevent0 <- predict(ipw.model, random0, type = "response")
+  random1$p.noevent1 <- predict(ipw.model, random1, type = "response")
+
+  # Convert from discrete-time hazards to survival probabilities
+  # S(t) = cumulative product of (1 - h(t))
+  random0$surv0 <- cumprod(random0$p.noevent0)
+  random1$surv1 <- cumprod(random1$p.noevent1)
+
+  # Convert from survival to risks
+  # Risk = 1 - S(t)
+  random0$risk0 <- 1 - random0$surv0
+  random1$risk1 <- 1 - random1$surv1
+  rd <- random1$risk1 - random0$risk0
+  rr <- random1$risk1 / random0$risk0
+  
+  # return()
+  data.frame(time = 0:(K-1),
+             risk0 = random0$risk0,
+             risk1 = random1$risk1,
+             rd = rd,
+             rr = rr)
+  }
+```
+
+```{r}
+library(parallel)
+numCores <- detectCores() - 1  # Deja uno libre para el sistema
+cl <- makeCluster(numCores)
+
+# Registrar el cluster para que boot() lo use
+clusterExport(cl, varlist = c("datos", "K")) # Exportar variables necesarias
+clusterEvalQ(cl, { 
+  library(boot)
+  library(tidyverse)
+  library(WeightIt)
+  library(splitstackshape)
+  })  # Cargar librerías necesarias en cada núcleo
+
+```
+
+```{r}
+library(surveybootstrap)
+tic()
+set.seed(2014)
+results.boot <- bootstrap.estimates(
+  survey.design = ~suppsu + strata(supstrata),
+  num.reps = 500,
+  estimator.fn = estimator,
+  weights = 'wgn_fin',
+  bootstrap.fn = 'srs.bootstrap.sample',
+  survey.data = datoswf)
+toc()
+
+# Detener el cluster una vez finalizado el bootstrap
+stopCluster(cl)
+```
+```{r}
+# Suponiendo que tu lista se llama results.boot
+# Añadir una columna para identificar cada muestra bootstrap
+results <- bind_rows(results.boot, .id = "sample_id")
+
+# Calcular los intervalos de confianza para cada tiempo y cada variable
+ci_results <- results %>% 
+  summarise(
+    rd_lower    = quantile(rd, probs = 0.025),
+    rd_upper    = quantile(rd, probs = 0.975),
+    rr_lower    = quantile(rr, probs = 0.025),
+    rr_upper    = quantile(rr, probs = 0.975), 
+    .by = time
+  )
+
+first.row <- data.frame(time = 0, 
+                        rd_lower = 0, rd_upper = 0, 
+                        rr_lower = 1, rr_upper = 1)
+
+ci_results <- ci_results |> 
+  mutate(time = time + 1) |> 
+  bind_rows(first.row) |> 
+  arrange(time)
+```
+
+
+```{r}
+res <- ipw.result |> 
+  left_join(ci_results, by = "time")
+
+export(res, here("Data", "Tidy", "resultados_efectos_wealth1y2.rds"))
+```
+
+```{r}
+res <- import(here("Data", "Tidy", "resultados_efectos_wealth1y2.rds"))
+```
+
+
+```{r}
+res2 <- res |> 
+  mutate(rr_est = str_glue("{round(rr, 3)} ({round(rr_lower, 3)} a {round(rr_upper, 3)})"), 
+         rd_est = str_glue("{round(1000 * rd, 2)} ({round(1000 * rd_lower, 2)} a {round(1000 * rd_upper, 2)})"), 
+         risk0 = round(risk0 * 1000, 2), 
+         risk1 = round(risk1 * 1000, 2)) |> 
+  select(time, risk0, risk1, rr_est, rd_est)
+```
+
+
+```{r}
+res 
+  
+```
+
+```{r}
+res |> 
+  filter(time != 0) |> 
+  ggplot(aes(x = time)) + 
+  geom_ribbon(aes(ymin = rr_lower, ymax = rr_upper), fill = "gray", alpha = 0.2) + 
+  geom_line(aes(y = rr)) + 
+  geom_hline(yintercept = 1, linetype = 2, color = "red") + 
+  scale_x_continuous(limits = c(1, 12),
+                     breaks = seq(1,12,1)) +
+  scale_y_continuous(limits = c(0., 2),
+                     breaks = seq(0, 2, 0.5),
+                     labels = c(paste0(seq(0, 2, 0.5)))) +
+  labs(y = "Riesgo Relativo (RR)", 
+       x = "Tiempo en meses") +
+  theme_classic() + 
+  theme(legend.position = "bottom") -> plot_rr
+```
+
+```{r}
+res |> 
+  filter(time != 0) |> 
+  ggplot(aes(x = time)) + 
+  geom_ribbon(aes(ymin = 1000 * rd_lower, ymax = 1000 * rd_upper), fill = "gray", alpha = 0.2) + 
+  geom_line(aes(y = 1000 * rd)) + 
+  geom_hline(yintercept = 0, linetype = 2, color = "red") + 
+  scale_x_continuous(limits = c(1, 12),
+                     breaks = seq(1,12,1)) +
+  # scale_y_continuous(limits = c(0., 1.5),
+  #                    breaks = seq(0, 1.5, 0.5),
+  #                    labels = c(paste0(seq(0, 1.5, 0.5)))) +
+  labs(y = "Diferencia de Riesgos (DR) \n por 1000 nacidos vivos", 
+       x = "Tiempo en meses") +
+  theme_classic() + 
+  theme(legend.position = "bottom") -> plot_rd
+```
+
+```{r}
+library(patchwork)
+(plot_surv / (plot_rr | plot_rd)) + 
+  plot_annotation(tag_levels = "A") -> plot_efectos
+```
+
+```{r}
+ggsave(filename = "plot_efectos.png", 
+       plot = plot_efectos, 
+       device = "png", 
+       path = here("Figures"), 
+       scale = 2, 
+       width = 12, 
+       height = 12, 
+       units = "cm", 
+       dpi = 600, 
+       bg = "white")
+```
+
+```{r}
+knitr::include_graphics(here("Figures", "plot_efectos.png"))
+```
+
+
+```{r}
+# Cargar la biblioteca gt
+library(gt)
+
+# Crear la tabla con gt
+tabla <- res2 %>%
+  gt() %>%
+  cols_label(
+    time = "Tiempo (meses)", 
+    risk0 = md("Riesgo (Tto = 0) \n (por 1000 nacidos vivos)"),
+    risk1 = md("Riesgo (Tto = 1) \n (por 1000 nacidos vivos)"),
+    rr_est = "RR (IC95%)",
+    rd_est = md("DR (IC95%) \n (por 1000 nacidos vivos)")
+  ) |> 
+  tab_style(
+    style = cell_text(weight = "bold"),
+    locations = cells_column_labels()
+  )
+
+# Imprimir la tabla
+tabla
+```
+
+```{r}
+tabla |> 
+  gtsave("Tabla_Effectos_Sup1.docx", path = here("Tables"))
+```
+
+
+```{r}
+res2 |> 
+  filter(time %in% c(1, 12)) |> 
+  select(time, risk0, risk1) |> 
+  pivot_longer(cols = risk0:risk1, 
+               names_to = "tto", 
+               values_to = "risk") |> 
+  mutate(tto = case_match(tto, 
+                          "risk0" ~ "Ningún seguro", 
+                          "risk1" ~ "Solo SIS")) -> po
+
+po
+```
+
+
+```{r}
+res2 |> 
+  filter(time %in% c(1, 12)) |> 
+  select(time, rr_est, rd_est) |> 
+  add_row(time = 1, rr_est = "1.0 (referencia)", rd_est = "0 (referencia)", .before = 1) |> 
+  add_row(time = 12, rr_est = "1.0 (referencia)", rd_est = "0 (referencia)", .before = 3) |> 
+  mutate(tto = rep(c("Ningún seguro", "Solo SIS"), 2)) |> 
+  select(time, tto, rr_est, rd_est) -> effect
+
+effect
+```
+
+```{r}
+po |> 
+  left_join(effect, by = c("time", "tto")) |> 
+  mutate(time = case_match(time, 
+                           1 ~ "Mortalidad neonatal (1 mes)", 
+                           12 ~ "Mortalidad infantil a 12 meses")) |> 
+  gt(groupname_col = "time") |> 
+  cols_label(tto = "Desenlaces", 
+             risk = md("Riesgo estimado \n por 1000"), 
+             rr_est = "RR (IC95%)", 
+             rd_est = md("RD (IC95%) \n por 1000")) |> 
+  tab_style(
+    style = cell_text(weight = "bold"),
+    locations = cells_column_labels()
+  ) -> tabla_efectos_principal
+
+tabla_efectos_principal
+```
+
+```{r}
+tabla_efectos_principal |> 
+  gtsave("Tabla_Effectos_Principal.docx", path = here("Tables"))
+```
+
+## Ticket de reproducibilidad
+
+```{r}
+sessionInfo()
+```
+

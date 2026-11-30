@@ -1,0 +1,23 @@
+# private: originals vault and unpublished manuscript (separate private repo)
+boveda/
+manuscript/
+ForJournal/
+
+# survey microdata and derived individual-level files are never versioned
+Data/
+*.sav
+*.SAV
+*.dta
+*.rds
+*.RData
+*.rdata
+*.RDataTmp
+*.zip
+
+# rendered output and R session files
+*.html
+*_files/
+.Rproj.user/
+.Rhistory
+.Ruserdata
+.quarto/
