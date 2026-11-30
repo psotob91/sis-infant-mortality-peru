@@ -12,6 +12,7 @@ suppressPackageStartupMessages({
   library(survey); library(ggplot2); library(patchwork); library(WeightIt); library(cobalt)
   library(DiagrammeR); library(DiagrammeRsvg); library(rsvg)
 })
+pdf(NULL)   # cobalt draws on the default device; avoid a stray Rplots.pdf
 
 d <- readRDS(file.path(DATA_DIR, "analytic_v2.rds"))
 W <- readRDS(file.path(DATA_DIR, "weightit_v2.rds"))
@@ -171,7 +172,7 @@ nodes <- paste0("m", seq_along(lab_step), " [label = ", q(paste0(lab_step, "\\nn
 ex <- which(diff(fv2$n) != 0) + 1
 enodes <- paste0("e", ex, " [label = ", q(paste0(excl_lab[ex], "\\nn = ", fmt(-diff(fv2$n)[ex - 1]))),
                  ", fillcolor = \"#f2f2f2\"]", collapse = "\n")
-edges <- paste0("m", 1:8, " -> m", 2:9, collapse = "\n")
+edges <- paste0("m", seq_len(length(lab_step) - 1), " -> m", seq_along(lab_step)[-1], collapse = "\n")
 eedges <- paste0("m", ex - 1, " -> e", ex, collapse = "\n")
 ranks <- paste0("{rank = same; m", ex - 1, "; e", ex, "}", collapse = "\n")
 gv <- paste0("digraph flow { graph [rankdir = TB, nodesep = 0.4, ranksep = 0.25, fontname = Helvetica]\n",
