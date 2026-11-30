@@ -14,9 +14,16 @@ suppressPackageStartupMessages({
 })
 pdf(NULL)   # cobalt draws on the default device; avoid a stray Rplots.pdf
 
-d <- readRDS(file.path(DATA_DIR, "analytic_v2.rds"))
-W <- readRDS(file.path(DATA_DIR, "weightit_v2.rds"))
-res <- read_csv(file.path(RES_DIR, "effects_v2_full.csv"), show_col_types = FALSE)
+# Primary analysis = multiple imputation (investigator's chat decision 10): effects from
+# effects_v2_mi.csv (Rubin's rules, bootstrap variance within each imputation); Table 1 describes
+# the whole analytic sample with missing values shown; balance and common-support figures use the
+# first imputed data set. The complete-case estimates (effects_v2_full.csv) are a sensitivity
+# analysis (table S2).
+d <- readRDS(file.path(DATA_DIR, "sample_v2_before_cc.rds")) %>% mutate(year = factor(year))
+W <- readRDS(file.path(DATA_DIR, "weightit_v2_mi1.rds"))
+d_imp1 <- readRDS(file.path(DATA_DIR, "analytic_v2_mi1.rds"))
+res <- read_csv(file.path(RES_DIR, "effects_v2_mi.csv"), show_col_types = FALSE)
+res_cc <- read_csv(file.path(RES_DIR, "effects_v2_full.csv"), show_col_types = FALSE)
 flow <- read_csv(file.path(RES_DIR, "flow.csv"), show_col_types = FALSE)
 
 r2 <- function(x, k = 2) formatC(round(x, k), format = "f", digits = k)
@@ -44,15 +51,24 @@ t2_block <- function(m, title) {
 t2 <- bind_rows(t2_block(1, "Mortalidad neonatal (1 mes)"), t2_block(12, "Mortalidad infantil a 12 meses"))
 write.csv(t2, file.path(RES_DIR, "table2_effects.csv"), row.names = FALSE, na = "", fileEncoding = "UTF-8")
 
+# Table S2: complete-case sensitivity analysis, same layout as Table S1
+s2 <- res_cc %>% transmute(
+  `Tiempo (meses)` = as.character(time),
+  `Riesgo (Tto = 0) (por 1000 nacidos vivos)` = r2(1000 * risk0),
+  `Riesgo (Tto = 1) (por 1000 nacidos vivos)` = r2(1000 * risk1),
+  `RR (IC95%)` = ci_txt(rr, rr_lo, rr_hi, 3),
+  `DR (IC95%) (por 1000 nacidos vivos)` = ci_txt(1000 * rd, 1000 * rd_lo, 1000 * rd_hi, 2))
+write.csv(s2, file.path(RES_DIR, "tableS2_effects_complete_cases.csv"), row.names = FALSE, na = "", fileEncoding = "UTF-8")
+
 # ---- Table 1 and crude outcomes (survey-weighted, by exposure) -----------------------------
 d <- d %>% mutate(
   group = factor(tto, levels = 0:1, labels = c("Ningún seguro", "Solo Seguro SIS")),
   edadg = cut(age, c(14, 19, 24, 29, 34, 39, 44, 49), labels = c("15-19", "20-24", "25-29", "30-34", "35-39", "40-44", "45-49")),
   area = factor(urban, 0:1, c("Rural", "Urbano")),
   educ_es = factor(educ, c("None", "Primary", "Secondary", "Higher"), c("No educación", "Primaria", "Secundaria", "Superior")),
-  ocup = factor(working, 0:1, c("No trabaja", "Trabaja")),
-  etnia = factor(tongue, c("Spanish", "Quechua", "Aymara/other native"),
-                 c("Castellano", "Quechua", "Aymara/Otras lenguas originarias")),
+  ocup = forcats::fct_na_value_to_level(factor(working, 0:1, c("No trabaja", "Trabaja")), "Dato perdido (imputado)"),
+  etnia = forcats::fct_na_value_to_level(factor(tongue, c("Spanish", "Quechua", "Aymara/other native"),
+                 c("Castellano", "Quechua", "Aymara/Otras lenguas originarias")), "Dato perdido (imputado)"),
   rique = factor(wealth_q, levels(wealth_q), c("Muy pobre (quintil 1)", "Pobre", "Medio", "Rico", "Muy rico (quintil 5)")),
   marital_es = factor(marital, levels(marital), c("Actualmente casada/conviviente", "Anteriormente casada/conviviente", "Nunca casada/conviviente")),
   tipo_nac = factor(multiple, 0:1, c("Nacimiento único", "Nacimiento múltiple")),
@@ -130,7 +146,7 @@ p_love <- love.plot(W, stats = c("mean.diffs", "ks.statistics"), binary = "std",
                     title = "Covariate balance", position = "bottom")
 save_fig(p_love, "love_plot.png", w = 15, h = 14)
 
-W$covs$wealth_rank <- d$wealth_rank
+W$covs$wealth_rank <- d_imp1$wealth_rank
 for (v in c("age", "wealth_rank")) {
   p <- bal.plot(W, var.name = v, which = "both", type = "ecdf",
                 sample.names = c("Unweighted", "Weighted (ATT)")) +
@@ -158,14 +174,16 @@ p_eff <- (p_risk / (p_rr | p_rd)) + plot_annotation(tag_levels = "A")
 save_fig(p_eff, "plot_effects.png", w = 12, h = 12)
 
 # ---- Figure 1: STROBE flow (F2-05) ------------------------------------------------------
-fv2 <- flow %>% filter(version == "v2", year == "Total") %>% arrange(step_no)
+fv2 <- flow %>% filter(version == "v2", year == "Total", step_no <= 10) %>% arrange(step_no)
+n_imp <- sum(is.na(d$working) | is.na(d$tongue))
 lab_step <- c("Births in the 5 years before the interview", "Last live birth (midx = 1)",
               "Child aged 12 months or less at the interview", "Completed interview of the mother", "Mother aged 15 years or older", "Mother tongue not foreign",
               "Mother with SIS only or no health insurance", "Complete survey design variables",
-              "Complete outcome and follow-up", "Complete covariates (analytic sample)")
+              "Complete outcome and follow-up",
+              paste0("Analytic sample\\n(mother tongue or work status missing and\\nmultiply imputed: n = ", format(n_imp, big.mark = ","), ")"))
 excl_lab <- c(NA, "Not the last birth", "Child older than 12 months", "Incomplete interview", "Mother aged 12-14", "Foreign mother tongue",
               "Other insurance or missing insurance", "Missing design variables", "Missing outcome",
-              "Missing mother tongue or work status\\n(2020-2021 telephone questionnaire)")
+              NA)   # step 10 excludes nobody: missing covariates are imputed (decision 10)
 fmt <- function(x) format(x, big.mark = ",", trim = TRUE)
 q <- function(x) paste0("\"", x, "\"")          # Graphviz double-quoted labels (labels contain ')
 nodes <- paste0("m", seq_along(lab_step), " [label = ", q(paste0(lab_step, "\\nn = ", fmt(fv2$n))), "]", collapse = "\n")
