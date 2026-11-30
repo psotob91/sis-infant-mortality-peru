@@ -35,8 +35,9 @@ mest_fit <- function(ps_fit, pp_id, y, Z, cluster, beta_start = NULL) {
 
   # person-level scores
   psi_a <- X * (s * (A - e))                                       # n x p
-  psi_b <- rowsum(Z * (wr * (y - h)), pp_id, reorder = TRUE)       # n x q (ids 1..n)
-  if (nrow(psi_b) != n) stop("Every person must contribute at least one person-period row")
+  psi_b_obs <- rowsum(Z * (wr * (y - h)), pp_id, reorder = TRUE)   # persons with >= 1 row
+  psi_b <- matrix(0, n, q, dimnames = list(NULL, colnames(Z)))      # persons with 0 rows: 0
+  psi_b[as.integer(rownames(psi_b_obs)), ] <- psi_b_obs
   psi <- cbind(psi_a, psi_b)
 
   # bread
