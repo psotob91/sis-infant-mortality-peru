@@ -1,0 +1,2 @@
+pct_any_missing=6.103
+rule_result=multiple imputation (mice, m = 20)
