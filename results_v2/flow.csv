@@ -71,14 +71,22 @@ v2,9,9 Complete outcome and follow-up time,2020,2455
 v2,9,9 Complete outcome and follow-up time,2021,3684
 v2,9,9 Complete outcome and follow-up time,2022,3716
 v2,9,9 Complete outcome and follow-up time,Total,23268
-v2,10,10 Complete propensity-score covariates (F2-09 complete cases),2016,3144
-v2,10,10 Complete propensity-score covariates (F2-09 complete cases),2017,3533
-v2,10,10 Complete propensity-score covariates (F2-09 complete cases),2018,3414
-v2,10,10 Complete propensity-score covariates (F2-09 complete cases),2019,3322
-v2,10,10 Complete propensity-score covariates (F2-09 complete cases),2020,1658
-v2,10,10 Complete propensity-score covariates (F2-09 complete cases),2021,3446
-v2,10,10 Complete propensity-score covariates (F2-09 complete cases),2022,3716
-v2,10,10 Complete propensity-score covariates (F2-09 complete cases),Total,22233
+v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2016,3144
+v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2017,3533
+v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2018,3414
+v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2019,3322
+v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2020,2455
+v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2021,3684
+v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2022,3716
+v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),Total,23268
+v2,11,11 Sensitivity analysis: complete propensity-score covariates,2016,3144
+v2,11,11 Sensitivity analysis: complete propensity-score covariates,2017,3533
+v2,11,11 Sensitivity analysis: complete propensity-score covariates,2018,3414
+v2,11,11 Sensitivity analysis: complete propensity-score covariates,2019,3322
+v2,11,11 Sensitivity analysis: complete propensity-score covariates,2020,1658
+v2,11,11 Sensitivity analysis: complete propensity-score covariates,2021,3446
+v2,11,11 Sensitivity analysis: complete propensity-score covariates,2022,3716
+v2,11,11 Sensitivity analysis: complete propensity-score covariates,Total,22233
 v1 replication,1,1 Births in the 5 years before the interview (REC41),2016,21175
 v1 replication,1,1 Births in the 5 years before the interview (REC41),2017,21528
 v1 replication,1,1 Births in the 5 years before the interview (REC41),2018,23089

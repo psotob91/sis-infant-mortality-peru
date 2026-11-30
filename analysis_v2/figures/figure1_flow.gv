@@ -9,13 +9,12 @@ m6 [label = "Mother tongue not foreign\nn = 28,296"]
 m7 [label = "Mother with SIS only or no health insurance\nn = 23,268"]
 m8 [label = "Complete survey design variables\nn = 23,268"]
 m9 [label = "Complete outcome and follow-up\nn = 23,268"]
-m10 [label = "Complete covariates (analytic sample)\nn = 22,233"]
+m10 [label = "Analytic sample\n(mother tongue or work status missing and\nmultiply imputed: n = 1,035)\nn = 23,268"]
 e2 [label = "Not the last birth\nn = 19,872", fillcolor = "#f2f2f2"]
 e3 [label = "Child older than 12 months\nn = 99,638", fillcolor = "#f2f2f2"]
 e5 [label = "Mother aged 12-14\nn = 49", fillcolor = "#f2f2f2"]
 e6 [label = "Foreign mother tongue\nn = 44", fillcolor = "#f2f2f2"]
 e7 [label = "Other insurance or missing insurance\nn = 5,028", fillcolor = "#f2f2f2"]
-e10 [label = "Missing mother tongue or work status\n(2020-2021 telephone questionnaire)\nn = 1,035", fillcolor = "#f2f2f2"]
 m1 -> m2
 m2 -> m3
 m3 -> m4
@@ -30,11 +29,9 @@ m2 -> e3
 m4 -> e5
 m5 -> e6
 m6 -> e7
-m9 -> e10
 {rank = same; m1; e2}
 {rank = same; m2; e3}
 {rank = same; m4; e5}
 {rank = same; m5; e6}
 {rank = same; m6; e7}
-{rank = same; m9; e10}
 }
