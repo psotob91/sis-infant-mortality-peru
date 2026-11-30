@@ -98,61 +98,67 @@ write_csv(tibble(check = "hazard model: 24-cell aggregated vs person-month fit (
                  value = agg_check), file.path(RES_DIR, "validation_aggregation.csv"))
 saveRDS(point$W, file.path(DATA_DIR, "weightit_v2.rds"))
 
-# ---- design bootstrap (F2-16) ------------------------------------------------------------
-# surveybootstrap::rescaled.bootstrap.sample: Rao-Wu rescaled bootstrap, m_h = n_h - 1 PSUs
-# drawn with replacement within each stratum; weight x n_h/(n_h - 1) x times drawn. The
-# replicate weights are built exactly as surveybootstrap::bootstrap.estimates() does
-# (weights[index] * weight.scale); the estimator is then run in parallel. Strata for the
-# bootstrap: year x department x area (an exact grouping of the V022 strata; no stratum with a
-# single PSU, which would give n_h/(n_h - 1) = 1/0).
-suppressPackageStartupMessages(library(surveybootstrap))
-d$strata_boot <- paste(d$year, d$region, d$urban, sep = "-")
-stopifnot(min(tapply(d$psu, d$strata_boot, function(x) length(unique(x)))) >= 2)
-CHUNK <- 50
-cl <- parallel::makeCluster(N_CORES)
-parallel::clusterExport(cl, c("d", "pm", "Z", "Zc", "cell", "zfun", "pm_design", "fit_once",
-                              "fit_hazard", "PS_FORMULA", "risk_delta", "expit", "K"))
-invisible(parallel::clusterEvalQ(cl, suppressPackageStartupMessages({
-  library(WeightIt); library(rms); library(dplyr) })))
-set.seed(SEED)
-t0 <- Sys.time()
-boot <- list()
-for (start in seq(1, B_REPS, by = CHUNK)) {
-  nb <- min(CHUNK, B_REPS - start + 1)
-  reps <- rescaled.bootstrap.sample(survey.data = d, survey.design = ~ psu + strata(strata_boot),
-                                    num.reps = nb)
-  sw_mat <- sapply(reps, function(r) {
-    sw <- numeric(nrow(d))
-    sw[r$index] <- d$wt_v005[r$index] * r$weight.scale
-    sw
-  })
-  res_chunk <- parallel::parLapply(cl, seq_len(nb), function(j, sw_mat, start) {
-    out <- tryCatch(fit_once(sw_mat[, j])$est, error = function(e) NULL)
-    if (!is.null(out)) out$rep <- start + j - 1
-    out
-  }, sw_mat = sw_mat, start = start)
-  boot <- c(boot, res_chunk)
-  message("bootstrap: ", start + nb - 1, "/", B_REPS, " (",
-          round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 1), " min)")
+# point estimate alone (always written; B_REPS = 0 stops here, before any resampling)
+write_csv(point$est %>% mutate(rr = exp(logrr)), file.path(RES_DIR, "effects_v2_point.csv"))
+
+if (B_REPS > 0) {
+  # ---- design bootstrap (F2-16) ------------------------------------------------------------
+  # surveybootstrap::rescaled.bootstrap.sample: Rao-Wu rescaled bootstrap, m_h = n_h - 1 PSUs
+  # drawn with replacement within each stratum; weight x n_h/(n_h - 1) x times drawn. The
+  # replicate weights are built exactly as surveybootstrap::bootstrap.estimates() does
+  # (weights[index] * weight.scale); the estimator is then run in parallel. Strata for the
+  # bootstrap: year x department x area (an exact grouping of the V022 strata; no stratum with a
+  # single PSU, which would give n_h/(n_h - 1) = 1/0).
+  suppressPackageStartupMessages(library(surveybootstrap))
+  d$strata_boot <- paste(d$year, d$region, d$urban, sep = "-")
+  stopifnot(min(tapply(d$psu, d$strata_boot, function(x) length(unique(x)))) >= 2)
+  CHUNK <- 50
+  cl <- parallel::makeCluster(N_CORES)
+  parallel::clusterExport(cl, c("d", "pm", "Z", "Zc", "cell", "zfun", "pm_design", "fit_once",
+                                "fit_hazard", "PS_FORMULA", "risk_delta", "expit", "K"))
+  invisible(parallel::clusterEvalQ(cl, suppressPackageStartupMessages({
+    library(WeightIt); library(rms); library(dplyr) })))
+  set.seed(SEED)
+  t0 <- Sys.time()
+  boot <- list()
+  for (start in seq(1, B_REPS, by = CHUNK)) {
+    nb <- min(CHUNK, B_REPS - start + 1)
+    reps <- rescaled.bootstrap.sample(survey.data = d, survey.design = ~ psu + strata(strata_boot),
+                                      num.reps = nb)
+    sw_mat <- sapply(reps, function(r) {
+      sw <- numeric(nrow(d))
+      sw[r$index] <- d$wt_v005[r$index] * r$weight.scale
+      sw
+    })
+    res_chunk <- parallel::parLapply(cl, seq_len(nb), function(j, sw_mat, start) {
+      out <- tryCatch(fit_once(sw_mat[, j])$est, error = function(e) NULL)
+      if (!is.null(out)) out$rep <- start + j - 1
+      out
+    }, sw_mat = sw_mat, start = start)
+    boot <- c(boot, res_chunk)
+    message("bootstrap: ", start + nb - 1, "/", B_REPS, " (",
+            round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 1), " min)")
+  }
+  parallel::stopCluster(cl)
+  boot_time <- as.numeric(difftime(Sys.time(), t0, units = "mins"))
+  boot <- bind_rows(boot)
+  n_ok <- n_distinct(boot$rep)
+  saveRDS(boot, file.path(DATA_DIR, "bootstrap_replicates.rds"))
+
+  ci <- boot %>% group_by(time) %>%
+    summarise(across(c(risk0, risk1, logrr, rd),
+                     list(lo = ~ quantile(.x, 0.025, na.rm = TRUE), hi = ~ quantile(.x, 0.975, na.rm = TRUE),
+                          se = ~ sd(.x, na.rm = TRUE))))
+
+  res <- point$est %>% left_join(ci, by = "time") %>%
+    mutate(rr = exp(logrr), rr_lo = exp(logrr_lo), rr_hi = exp(logrr_hi))
+  write_csv(res, file.path(RES_DIR, "effects_v2_full.csv"))
+  write_csv(tibble(B = B_REPS, successful = n_ok, minutes = round(boot_time, 1), cores = N_CORES,
+                   type = "Rao-Wu rescaled, surveybootstrap::rescaled.bootstrap.sample",
+                   strata = "year x department x area", psu = "year-V001", seed = SEED),
+            file.path(RES_DIR, "bootstrap_info.csv"))
+
 }
-parallel::stopCluster(cl)
-boot_time <- as.numeric(difftime(Sys.time(), t0, units = "mins"))
-boot <- bind_rows(boot)
-n_ok <- n_distinct(boot$rep)
-saveRDS(boot, file.path(DATA_DIR, "bootstrap_replicates.rds"))
-
-ci <- boot %>% group_by(time) %>%
-  summarise(across(c(risk0, risk1, logrr, rd),
-                   list(lo = ~ quantile(.x, 0.025, na.rm = TRUE), hi = ~ quantile(.x, 0.975, na.rm = TRUE),
-                        se = ~ sd(.x, na.rm = TRUE))))
-
-res <- point$est %>% left_join(ci, by = "time") %>%
-  mutate(rr = exp(logrr), rr_lo = exp(logrr_lo), rr_hi = exp(logrr_hi))
-write_csv(res, file.path(RES_DIR, "effects_v2_full.csv"))
-write_csv(tibble(B = B_REPS, successful = n_ok, minutes = round(boot_time, 1), cores = N_CORES,
-                 type = "Rao-Wu rescaled, surveybootstrap::rescaled.bootstrap.sample",
-                 strata = "year x department x area", psu = "year-V001", seed = SEED),
-          file.path(RES_DIR, "bootstrap_info.csv"))
 
 # ---- M-estimation, reported only as a comparison in the supplement ------------------------
 X <- model.matrix(PS_FORMULA, data = d)
@@ -169,4 +175,4 @@ km <- pm %>% mutate(w = (d$wt_v005 * w_att)[id]) %>% group_by(tto, t) %>%
   mutate(risk = 1 - cumprod(1 - h), time = t + 1) %>% ungroup() %>%
   select(tto, time, risk) %>% pivot_wider(names_from = tto, values_from = risk, names_prefix = "km_risk")
 write_csv(km, file.path(RES_DIR, "km_weighted_v2.csv"))
-message("Done: B = ", B_REPS, " (", n_ok, " ok) in ", round(boot_time, 1), " min")
+message("Done: B = ", B_REPS, if (B_REPS > 0) paste0(" (", n_ok, " ok) in ", round(boot_time, 1), " min") else " (point estimate only)")
