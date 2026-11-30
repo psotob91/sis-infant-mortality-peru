@@ -16,13 +16,14 @@ execute:
 ---
 
 ```{r setup}
+here::i_am("analysis_v2/supplement_methods.qmd")   # repo root (analysis_v2/renv.lock would otherwise be taken as root)
 source(here::here("analysis_v2", "R", "00_setup.R"))
 suppressPackageStartupMessages({ library(knitr); library(WeightIt); library(cobalt) })
 rd <- function(f) read_csv(file.path(RES_DIR, f), show_col_types = FALSE)
 flow <- rd("flow.csv"); miss <- rd("missing_by_year.csv"); pms <- rd("person_month_summary.csv")
 ev <- rd("events_by_month_pooled.csv"); eff <- rd("effects_v2_full.csv"); mest <- rd("effects_v2_mestimation.csv")
 km <- rd("km_weighted_v2.csv"); bi <- rd("bootstrap_info.csv"); vm <- rd("validation_mest.csv")
-va <- rd("validation_aggregation.csv"); dec <- rd("decomposition_v1_to_v2.csv")
+va <- rd("validation_aggregation.csv"); dec <- rd("decomposition_v1_to_v2.csv"); sc <- rd("bootstrap_strata_collapse.csv")
 d <- readRDS(file.path(DATA_DIR, "analytic_v2.rds")); W <- readRDS(file.path(DATA_DIR, "weightit_v2.rds"))
 fmt <- function(x, k = 0) formatC(x, format = "f", digits = k, big.mark = ",")
 n_total <- flow$n[flow$version == "v2" & flow$year == "Total" & flow$step_no == max(flow$step_no[flow$version == "v2"])]
@@ -50,8 +51,10 @@ the INEI technical sheets (*Ficha Técnica ENDES*, one per year), are the cluste
   only 3–4 values and is not the sampling stratum; as in the 2024 analysis we used
   year × department × area there. For the bootstrap (Section 7) the strata are year ×
   department × area in all rounds: every 2018–2022 `V022` stratum lies inside a single
-  department-area, so this is an exact grouping that removes the 70 strata with a single
-  sampled PSU in the analytic sample. PSUs are year-specific (`year-V001`).
+  department-area, so this is an exact grouping that removes most strata with a single sampled
+  PSU (with `V022`, 141 of 1,141 strata had a single PSU in the analytic sample). The
+  `r fmt(sc$singleton_strata_merged)` remaining stratum with a single PSU (`r fmt(sc$children_affected)` child) was merged with
+  the other-area stratum of the same year and department. PSUs are year-specific (`year-V001`).
 * **Weights.** We used `V005`/10^6 of each round as published (decision F2-12), without
   de-normalising or re-normalising across rounds. Each round therefore contributes in
   proportion to its sample of women (34,000–39,700 per year).

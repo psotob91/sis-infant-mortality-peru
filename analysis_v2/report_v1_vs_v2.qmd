@@ -14,6 +14,7 @@ execute:
 ---
 
 ```{r setup}
+here::i_am("analysis_v2/report_v1_vs_v2.qmd")   # repo root (analysis_v2/renv.lock would otherwise be taken as root)
 source(here::here("analysis_v2", "R", "00_setup.R"))
 suppressPackageStartupMessages(library(knitr))
 rv1 <- function(f) read_csv(here("results", f), col_types = cols(.default = "c"), locale = locale(encoding = "UTF-8"))
@@ -111,7 +112,7 @@ Lectura, por hallazgo:
   se censura a los 12 meses y el modelo gana un término para el mes 0. Las muertes en el modelo pasan de
   `r g("S0a", 1, "deaths_in_model")` a `r g("S1", 1, "deaths_in_model")`. El RR a 1 mes pasa de
   `r f(g("S0a", 1, "rr"), 3)` a `r f(g("S1", 1, "rr"), 3)`, y a 12 meses de `r f(g("S0a", 12, "rr"), 3)` a
-  `r f(g("S1", 12, "rr"), 3)`. Es el cambio que invierte la conclusión: en el mes 0 la mortalidad del grupo SIS es mayor.
+  `r f(g("S1", 12, "rr"), 3)`. Con la ventana de 0-59 meses, este cambio invierte la dirección: la mortalidad del mes 0 en el grupo SIS sale mayor. S5 la devuelve.
 * **S2: H3 y H12 (F2-14).** La lengua materna bien codificada y la paridad real apenas mueven el RR a 12 meses
   (`r f(g("S2", 12, "rr"), 3)`). Incluye la exclusión de 129 madres con lengua extranjera.
 * **S3: H9 (F2-13).** Riqueza como percentil dentro de cada ronda: RR a 12 meses `r f(g("S3", 12, "rr"), 3)`.
