@@ -1,0 +1,129 @@
+version,step_no,step,year,n
+v2,1,1 Births in the 5 years before the interview (REC41),2016,21175
+v2,1,1 Births in the 5 years before the interview (REC41),2017,21528
+v2,1,1 Births in the 5 years before the interview (REC41),2018,23089
+v2,1,1 Births in the 5 years before the interview (REC41),2019,21154
+v2,1,1 Births in the 5 years before the interview (REC41),2020,17242
+v2,1,1 Births in the 5 years before the interview (REC41),2021,22100
+v2,1,1 Births in the 5 years before the interview (REC41),2022,21611
+v2,1,1 Births in the 5 years before the interview (REC41),Total,147899
+v2,2,2 Last live birth (midx = 1),2016,18087
+v2,2,2 Last live birth (midx = 1),2017,18513
+v2,2,2 Last live birth (midx = 1),2018,19824
+v2,2,2 Last live birth (midx = 1),2019,18401
+v2,2,2 Last live birth (midx = 1),2020,15122
+v2,2,2 Last live birth (midx = 1),2021,19181
+v2,2,2 Last live birth (midx = 1),2022,18899
+v2,2,2 Last live birth (midx = 1),Total,128027
+v2,3,3 Completed women's interview (v015 = 1),2016,18087
+v2,3,3 Completed women's interview (v015 = 1),2017,18513
+v2,3,3 Completed women's interview (v015 = 1),2018,19824
+v2,3,3 Completed women's interview (v015 = 1),2019,18401
+v2,3,3 Completed women's interview (v015 = 1),2020,15122
+v2,3,3 Completed women's interview (v015 = 1),2021,19181
+v2,3,3 Completed women's interview (v015 = 1),2022,18899
+v2,3,3 Completed women's interview (v015 = 1),Total,128027
+v2,4,4 Mother aged 15 or older (v012 >= 15),2016,18087
+v2,4,4 Mother aged 15 or older (v012 >= 15),2017,18513
+v2,4,4 Mother aged 15 or older (v012 >= 15),2018,19813
+v2,4,4 Mother aged 15 or older (v012 >= 15),2019,18386
+v2,4,4 Mother aged 15 or older (v012 >= 15),2020,15112
+v2,4,4 Mother aged 15 or older (v012 >= 15),2021,19168
+v2,4,4 Mother aged 15 or older (v012 >= 15),2022,18889
+v2,4,4 Mother aged 15 or older (v012 >= 15),Total,127968
+v2,5,5 Mother tongue not foreign (missing kept),2016,18079
+v2,5,5 Mother tongue not foreign (missing kept),2017,18487
+v2,5,5 Mother tongue not foreign (missing kept),2018,19779
+v2,5,5 Mother tongue not foreign (missing kept),2019,18365
+v2,5,5 Mother tongue not foreign (missing kept),2020,15102
+v2,5,5 Mother tongue not foreign (missing kept),2021,19134
+v2,5,5 Mother tongue not foreign (missing kept),2022,18854
+v2,5,5 Mother tongue not foreign (missing kept),Total,127800
+v2,6,6 SIS only or no insurance,2016,13950
+v2,6,6 SIS only or no insurance,2017,14332
+v2,6,6 SIS only or no insurance,2018,15251
+v2,6,6 SIS only or no insurance,2019,14390
+v2,6,6 SIS only or no insurance,2020,12276
+v2,6,6 SIS only or no insurance,2021,15817
+v2,6,6 SIS only or no insurance,2022,15707
+v2,6,6 SIS only or no insurance,Total,101723
+v2,7,"7 Complete design variables (PSU, stratum, weight)",2016,13950
+v2,7,"7 Complete design variables (PSU, stratum, weight)",2017,14332
+v2,7,"7 Complete design variables (PSU, stratum, weight)",2018,15251
+v2,7,"7 Complete design variables (PSU, stratum, weight)",2019,14390
+v2,7,"7 Complete design variables (PSU, stratum, weight)",2020,12276
+v2,7,"7 Complete design variables (PSU, stratum, weight)",2021,15817
+v2,7,"7 Complete design variables (PSU, stratum, weight)",2022,15707
+v2,7,"7 Complete design variables (PSU, stratum, weight)",Total,101723
+v2,8,8 Complete outcome and follow-up time,2016,13950
+v2,8,8 Complete outcome and follow-up time,2017,14332
+v2,8,8 Complete outcome and follow-up time,2018,15251
+v2,8,8 Complete outcome and follow-up time,2019,14390
+v2,8,8 Complete outcome and follow-up time,2020,12276
+v2,8,8 Complete outcome and follow-up time,2021,15817
+v2,8,8 Complete outcome and follow-up time,2022,15707
+v2,8,8 Complete outcome and follow-up time,Total,101723
+v2,9,9 Complete propensity-score covariates (F2-02),2016,13950
+v2,9,9 Complete propensity-score covariates (F2-02),2017,14332
+v2,9,9 Complete propensity-score covariates (F2-02),2018,15251
+v2,9,9 Complete propensity-score covariates (F2-02),2019,14390
+v2,9,9 Complete propensity-score covariates (F2-02),2020,7215
+v2,9,9 Complete propensity-score covariates (F2-02),2021,14670
+v2,9,9 Complete propensity-score covariates (F2-02),2022,15707
+v2,9,9 Complete propensity-score covariates (F2-02),Total,95515
+v1 replication,1,1 Births in the 5 years before the interview (REC41),2016,21175
+v1 replication,1,1 Births in the 5 years before the interview (REC41),2017,21528
+v1 replication,1,1 Births in the 5 years before the interview (REC41),2018,23089
+v1 replication,1,1 Births in the 5 years before the interview (REC41),2019,21154
+v1 replication,1,1 Births in the 5 years before the interview (REC41),2020,17242
+v1 replication,1,1 Births in the 5 years before the interview (REC41),2021,22100
+v1 replication,1,1 Births in the 5 years before the interview (REC41),2022,21611
+v1 replication,1,1 Births in the 5 years before the interview (REC41),Total,147899
+v1 replication,2,2 v1: drop missing weight (drop_na(wgdn)),2016,21175
+v1 replication,2,2 v1: drop missing weight (drop_na(wgdn)),2017,21528
+v1 replication,2,2 v1: drop missing weight (drop_na(wgdn)),2018,23089
+v1 replication,2,2 v1: drop missing weight (drop_na(wgdn)),2019,21154
+v1 replication,2,2 v1: drop missing weight (drop_na(wgdn)),2020,17242
+v1 replication,2,2 v1: drop missing weight (drop_na(wgdn)),2021,22100
+v1 replication,2,2 v1: drop missing weight (drop_na(wgdn)),2022,21611
+v1 replication,2,2 v1: drop missing weight (drop_na(wgdn)),Total,147899
+v1 replication,3,3 v1: SIS only or no insurance (drop_na(seguro_tto)),2016,16479
+v1 replication,3,3 v1: SIS only or no insurance (drop_na(seguro_tto)),2017,16807
+v1 replication,3,3 v1: SIS only or no insurance (drop_na(seguro_tto)),2018,17952
+v1 replication,3,3 v1: SIS only or no insurance (drop_na(seguro_tto)),2019,16699
+v1 replication,3,3 v1: SIS only or no insurance (drop_na(seguro_tto)),2020,14085
+v1 replication,3,3 v1: SIS only or no insurance (drop_na(seguro_tto)),2021,18358
+v1 replication,3,3 v1: SIS only or no insurance (drop_na(seguro_tto)),2022,18133
+v1 replication,3,3 v1: SIS only or no insurance (drop_na(seguro_tto)),Total,118513
+v1 replication,4,4 v1: last birth (midx == 1),2016,13957
+v1 replication,4,4 v1: last birth (midx == 1),2017,14354
+v1 replication,4,4 v1: last birth (midx == 1),2018,15289
+v1 replication,4,4 v1: last birth (midx == 1),2019,14417
+v1 replication,4,4 v1: last birth (midx == 1),2020,12294
+v1 replication,4,4 v1: last birth (midx == 1),2021,15856
+v1 replication,4,4 v1: last birth (midx == 1),2022,15748
+v1 replication,4,4 v1: last birth (midx == 1),Total,101915
+v1 replication,5,5 v1: completed interview (label 'Completed'/'Completa'),2016,13957
+v1 replication,5,5 v1: completed interview (label 'Completed'/'Completa'),2017,14354
+v1 replication,5,5 v1: completed interview (label 'Completed'/'Completa'),2018,15289
+v1 replication,5,5 v1: completed interview (label 'Completed'/'Completa'),2019,14417
+v1 replication,5,5 v1: completed interview (label 'Completed'/'Completa'),2020,12294
+v1 replication,5,5 v1: completed interview (label 'Completed'/'Completa'),2021,15856
+v1 replication,5,5 v1: completed interview (label 'Completed'/'Completa'),2022,15748
+v1 replication,5,5 v1: completed interview (label 'Completed'/'Completa'),Total,101915
+v1 replication,6,6 v1: edadg != '12-14' (missing age-group label also dropped),2016,13957
+v1 replication,6,6 v1: edadg != '12-14' (missing age-group label also dropped),2017,14354
+v1 replication,6,6 v1: edadg != '12-14' (missing age-group label also dropped),2018,15278
+v1 replication,6,6 v1: edadg != '12-14' (missing age-group label also dropped),2019,14403
+v1 replication,6,6 v1: edadg != '12-14' (missing age-group label also dropped),2020,12285
+v1 replication,6,6 v1: edadg != '12-14' (missing age-group label also dropped),2021,15844
+v1 replication,6,6 v1: edadg != '12-14' (missing age-group label also dropped),2022,15738
+v1 replication,6,6 v1: edadg != '12-14' (missing age-group label also dropped),Total,101859
+v1 replication,7,7 v1: etnia != 'Extranjero' (missing mother tongue also dropped),2016,13950
+v1 replication,7,7 v1: etnia != 'Extranjero' (missing mother tongue also dropped),2017,14354
+v1 replication,7,7 v1: etnia != 'Extranjero' (missing mother tongue also dropped),2018,15278
+v1 replication,7,7 v1: etnia != 'Extranjero' (missing mother tongue also dropped),2019,14403
+v1 replication,7,7 v1: etnia != 'Extranjero' (missing mother tongue also dropped),2020,7224
+v1 replication,7,7 v1: etnia != 'Extranjero' (missing mother tongue also dropped),2021,14697
+v1 replication,7,7 v1: etnia != 'Extranjero' (missing mother tongue also dropped),2022,15738
+v1 replication,7,7 v1: etnia != 'Extranjero' (missing mother tongue also dropped),Total,95644
