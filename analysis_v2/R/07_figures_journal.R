@@ -3,7 +3,8 @@
 # support, the first imputed data set and its weights in analysis_v2/data/, which are local).
 #
 # Style: sober, greyscale, Arial, 7-8 pt text at final size; widths of 84 mm (one column) or
-# 174 mm (two columns); exported as vector PDF, TIFF 600 dpi (LZW) and PNG 300 dpi (for the
+# 174 mm (two columns); exported as vector PDF, TIFF 1200 dpi (LZW; HPP minimum for line drawings, author
+# guidelines 2026) and PNG 300 dpi (for the
 # Word manuscript). Output folder: analysis_v2/figures/journal/.
 #
 #   fig_flow          STROBE flow diagram from results_v2/flow.csv (imputation step, sensitivity samples)
@@ -43,7 +44,7 @@ save_journal <- function(p, name, w_mm, h_mm) {
   message(format(Sys.time(), "%H:%M:%S"), " ", name)
   f <- file.path(JDIR, name)
   ggsave(paste0(f, ".pdf"), p, width = w_mm, height = h_mm, units = "mm", device = cairo_pdf)
-  ggsave(paste0(f, ".tiff"), p, width = w_mm, height = h_mm, units = "mm", dpi = 600,
+  ggsave(paste0(f, ".tiff"), p, width = w_mm, height = h_mm, units = "mm", dpi = 1200,
          device = ragg::agg_tiff, compression = "lzw", bg = "white")
   ggsave(paste0(f, ".png"), p, width = w_mm, height = h_mm, units = "mm", dpi = 300,
          device = ragg::agg_png, bg = "white")
@@ -307,9 +308,9 @@ writeLines(gv, file.path(JDIR, "fig_flow.gv"))
 svg <- export_svg(grViz(gv))
 rsvg_pdf(charToRaw(svg), file.path(JDIR, "fig_flow.pdf"))
 rsvg_png(charToRaw(svg), file.path(JDIR, "fig_flow.png"), width = 2100)    # ~300 dpi at 174 mm
-png_hi <- tempfile(fileext = ".png"); rsvg_png(charToRaw(svg), png_hi, width = 4110)  # 600 dpi at 174 mm
+png_hi <- tempfile(fileext = ".png"); rsvg_png(charToRaw(svg), png_hi, width = 8220)  # 1200 dpi at 174 mm
 img <- png::readPNG(png_hi)
-ragg::agg_tiff(file.path(JDIR, "fig_flow.tiff"), width = dim(img)[2], height = dim(img)[1], res = 600,
+ragg::agg_tiff(file.path(JDIR, "fig_flow.tiff"), width = dim(img)[2], height = dim(img)[1], res = 1200,
                compression = "lzw", background = "white")
 grid::grid.raster(img); invisible(dev.off())
 message("Journal figures written to ", JDIR)
