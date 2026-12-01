@@ -26,6 +26,7 @@ flow <- rd("flow.csv"); miss <- rd("missing_by_year.csv")
 cc <- rd("effects_v2_full.csv"); km <- rd("km_weighted_v2.csv"); bi <- rd("bootstrap_info.csv")
 va <- rd("validation_aggregation.csv"); mi <- rd("effects_v2_mi.csv"); mii <- rd("mi_info.csv")
 mpi <- rd("mi_pilot_fmi.csv"); mmi <- rd("mi_missing_info.csv")
+era <- rd("effects_v2_mi_by_era.csv"); vr <- rd("variance_rule_F2-21.csv")
 d <- readRDS(file.path(DATA_DIR, "sample_v2_before_cc.rds")) %>% mutate(year = factor(year))  # analytic sample
 A <- build_analysis(d); pm <- A$pm
 d1 <- readRDS(file.path(DATA_DIR, "analytic_v2_mi1.rds")); W <- readRDS(file.path(DATA_DIR, "weightit_v2_mi1.rds"))
@@ -46,23 +47,25 @@ code. The code is public at <https://github.com/psotob91/sis-infant-mortality-pe
 
 The *Encuesta Demográfica y de Salud Familiar* (ENDES) is the Peruvian Demographic and Health
 Survey run yearly by the Instituto Nacional de Estadística e Informática (INEI). We pooled the
-rounds 2016–2022. Each round is a two-stage, stratified, cluster sample: clusters
+16 rounds 2009–2024 (decision F2-22; Section 4 describes the changes in SIS eligibility over this
+period). Each round is a two-stage, stratified, cluster sample: clusters
 (*conglomerados*, primary sampling units, PSU) are selected within strata defined by department
 and area, and dwellings are selected within each cluster. The design variables, as indicated in
 the INEI technical sheets (*Ficha Técnica ENDES*, one per year), are the cluster (`V001`, equal to
 `V021` in every round of our data), the stratum (`V022`) and the woman's weight
 (`V005`/1,000,000).
 
-* **Strata.** From 2018 `V022` identifies 240–248 strata per round. In 2016 and 2017 `V022` takes
-  only 3–4 values and is not the sampling stratum; as in the 2024 analysis we used
-  year × department × area there. For the bootstrap (Section 7) the strata are year ×
-  department × area in all rounds: every 2018–2022 `V022` stratum lies inside a single
+* **Strata.** In 2009–2014 `V022` has 49 values (department × area); in 2015–2017 it takes only
+  3–4 values and is not the sampling stratum; from 2018 it identifies 240–248 strata per round.
+  Up to 2017 we used year × department × area. For the bootstrap (Section 7) the strata are year ×
+  department × area in all rounds: every 2018–2024 `V022` stratum lies inside a single
   department-area, so this is an exact grouping that removes most strata with a single sampled
   PSU; a stratum that still had a single PSU was merged with the other-area stratum of the same
   year and department. PSUs are year-specific (`year-V001`).
 * **Weights.** We used `V005`/10^6 of each round as published (decision F2-12), without
   de-normalising or re-normalising across rounds. Each round therefore contributes in
-  proportion to its sample of women (34,000–39,700 per year).
+  proportion to its sample of women (about 22,500–25,000 per year in 2009–2014 and
+  33,000–39,000 from 2015).
 * **2020.** Because of the COVID-19 pandemic most 2020 interviews were done by telephone with a
   shortened questionnaire (Ficha Técnica 2020, section V). The women's weight is still `V005`;
   `V005A` is the weight for anthropometric measurements and was not used. The shortened
@@ -75,9 +78,15 @@ the INEI technical sheets (*Ficha Técnica ENDES*, one per year), are the cluste
   independent; if outcomes are correlated within the same physical cluster across years, the
   confidence intervals are slightly too narrow.
 
-Microdata: the files used are byte-identical to the official INEI downloads (checked by sha256
-for the modules RECH0, RECH1, RECH4, REC0111, REC91, REC21, REC41 and REC42; RE516171 could not
-be checked against an independent copy).
+Microdata: the official INEI zips of each module and round (REC0111, REC21, REC41, REC42,
+RE516171), kept with their sha256 in a private vault; the 2016–2022 files used are byte-identical
+to the INEI downloads. In the 2010 zip the RE516171 file is named `REC516171.SAV`.
+
+**Wealth score in 2012.** In the ENDES 2012 files the wealth score `V191` (and `HV271` in the
+household file) is stored rounded to thousands and is missing for every score below −99,999,
+i.e. for the poorest households (all of them have `V190` = 1, the INEI poorest quintile, which
+is complete). These households were placed at the bottom of the 2012 wealth ranking, tied at the
+mid-point of their block (`r fmt(sum(d$wealth_trunc, na.rm = TRUE))` children; decision F2-23).
 
 ```{r tab-design}
 d %>% group_by(Year = year) %>%
@@ -99,11 +108,11 @@ tribble(
   "Region", "Department of residence", "REC0111: V024", "25 categories",
   "Area", "Urban/rural", "REC0111: V025", "1 urban, 2 rural",
   "Education", "Highest level", "REC0111: V106", "0 none, 1 primary, 2 secondary, 3 higher",
-  "Employment", "Mother worked in the last 12 months", "RE516171: V731", "0 no; 1-3 yes. Not asked in the 2020-2021 telephone questionnaire",
+  "Employment", "Mother worked in the last 12 months", "RE516171: V731", "0 no; 1-3 yes. Not asked in the 2020-2021 telephone questionnaire (missing values imputed)",
   "Mother tongue", "Language learned in childhood", "REC0111: V131",
-  "2016: 1 Spanish, 2 Quechua, 3 Aymara, 4 other native, 5 foreign. 2017-2022: 1 Quechua, 2 Aymara, 3-9 Amazonian/other native, 10 Spanish, 11 Portuguese, 12 other foreign. Grouped: Spanish / Quechua / Aymara or other native; foreign excluded (decision F2-14)",
+  "2009-2016: 1 Spanish, 2 Quechua, 3 Aymara, 4 other native, 5 foreign. 2017-2024: 1 Quechua, 2 Aymara, 3-9 Amazonian/other native, 10 Spanish, 11 Portuguese, 12 other foreign. Grouped: Spanish / Quechua / Aymara or other native; foreign excluded (decision F2-14)",
   "Wealth", "Household wealth index", "REC0111: V191 (score), V190 (quintile)",
-  "V191 is on a x100,000 scale in 2016-2017 and a unit scale from 2018 and is re-estimated in each round; we used the weighted percentile rank of V191 within each round (spline, 5 knots) in the propensity score and the INEI quintile V190 in Table 1 (F2-13)",
+  "V191 is on a x100,000 scale in 2009-2017 and a unit scale from 2018 and is re-estimated in each round (2012: see Section 1); we used the weighted percentile rank of V191 within each round (spline, 5 knots) in the propensity score and the INEI quintile V190 in Table 1 (F2-13)",
   "Marital status", "Current union status", "RE516171: V502", "1 in union, 2 formerly, 0 never",
   "Survey year", "Round", "file", "Categorical",
   "Multiple birth", "Twin or higher order", "REC21: B0", "0 singleton, >0 multiple",
@@ -144,6 +153,23 @@ The analytic sample has `r fmt(n_total)` children, `r fmt(nrow(pm))` person-mont
 pm %>% group_by(Month = t) %>% summarise(`At risk` = n(), Deaths = sum(y)) %>%
   kable(caption = "Person-months at risk and deaths by month of age (both groups pooled)", format.args = list(big.mark = ","))
 ```
+
+# SIS eligibility over 2009–2024
+
+The SIS subsidised regime changed during the study period. Until 2014, affiliation depended on
+poverty targeting (household classification by the SISFOH). Legislative Decree 1164 (El Peruano,
+7 December 2013) extended the subsidised regime to pregnant women up to the puerperium and to
+children aged 0–5 years without other insurance; Supreme Decree 305-2014-EF phased the children in
+(under 3 years from January 2015, under 5 years from 2016). In November 2019 affiliation was
+extended to the whole uninsured population. The proportion of SIS-only mothers in the analytic
+sample rose from `r sprintf("%.0f", 100 * weighted.mean(d$tto[d$year == "2009"], d$wt_v005[d$year == "2009"]))` % in 2009 to
+`r sprintf("%.0f", 100 * weighted.mean(d$tto[d$year == "2024"], d$wt_v005[d$year == "2024"]))` % in 2024 (survey-weighted).
+
+The primary analysis pools 2009–2024 with the survey year in the propensity score (decision
+F2-22). Because the meaning of "SIS only" versus "no insurance" may differ between regimes, the
+same estimator was also fitted separately in 2009–2014 and 2015–2024 (equivalent to interacting
+the era with every term of the propensity-score and hazard models), with the same bootstrap
+replicates.
 
 # Estimand and identification
 
@@ -245,34 +271,46 @@ coefficient of variation of the standard error 5 %) requires `r max(mpi$m_needed
 rule of White, Royston and Wood (m at least the percentage of incomplete cases) about 5; we used
 m = `r mii$m` (decision F2-18).
 
-**Variance.** Within each imputed data set the point estimate and its variance were obtained as
-in the complete-case analysis: a design bootstrap with `r fmt(mii$B_per_imputation)` replicates
-(decision F2-16), the Rao–Wu rescaled bootstrap (`surveybootstrap::rescaled.bootstrap.sample`,
-version `r pv("surveybootstrap")`), which draws *n*~h~ − 1 PSUs with replacement within each
-stratum *h* and multiplies the weight of every child by *n*~h~/(*n*~h~ − 1) × (number of times its
-PSU was drawn). In every replicate the propensity score, the weights and the hazard model were
-re-estimated, so the variance includes the uncertainty of the estimated propensity score. The
-point estimate is the mean of the `r mii$m` per-imputation estimates (Rubin's rules). The 95 %
-confidence intervals are the 2.5th and 97.5th percentiles of the bootstrap replicates of all
-imputations pooled (`r fmt(mii$m * mii$B_per_imputation)` replicates; "MI Boot pooled", Schomaker
-and Heumann 2018, decision F2-19), on the log scale for the RR. This interval was preferred to
-Rubin's *t* interval because the bootstrap distribution of the log RR is right-skewed
-(skewness `r sprintf("%.2f", mi$skew_logrr_boot[mi$time == 1])` at 1 month) with so few deaths in the comparison
-group, and because almost all the uncertainty is sampling, not imputation, uncertainty (fraction
-of missing information below 0.001). Rubin's intervals (bootstrap variance within each
-imputation, Barnard-Rubin degrees of freedom, complete-data degrees of freedom = number of PSUs −
-number of strata = `r fmt(mii$df_complete)`) are shown for comparison. Replicates converged per
-imputation: `r mii$successful`.
+**Variance (rule fixed in advance, decision F2-21).** Within each imputed data set we ran a
+design bootstrap with `r fmt(mii$B_per_imputation)` replicates (decision F2-16): the Rao–Wu rescaled
+bootstrap (`surveybootstrap::rescaled.bootstrap.sample`, version `r pv("surveybootstrap")`), which
+draws *n*~h~ − 1 PSUs with replacement within each stratum *h* and multiplies the weight of every
+child by *n*~h~/(*n*~h~ − 1) × (number of times its PSU was drawn); in every replicate the propensity
+score, the weights and the hazard model were re-estimated. We also computed sandwich
+(M-estimation) variances that account for the estimation of the propensity score, clustered by
+PSU. Before the extended results were seen, the investigator fixed the following rule: use
+M-estimation (with Rubin's rules) only if (1) there are at least 50 neonatal deaths in the
+uninsured group, (2) the absolute skewness of the bootstrap log RR at 1 month is below 0.3, and
+(3) the sandwich and bootstrap standard errors of the log RR (months 1 and 12) differ by less than
+10 %; otherwise, use the design bootstrap with pooled-percentile intervals (decision F2-19). The
+threshold of 50 is a rule of thumb, not the result of a simulation. Result: (1) `r vr$c1_neonatal_deaths_uninsured`
+neonatal deaths (`r ifelse(vr$c1_ok, "met", "not met")`); (2) skewness `r sprintf("%.2f", vr$c2_skewness_logrr_m1)`
+(`r ifelse(vr$c2_ok, "met", "not met")`); (3) ratio of standard errors `r sprintf("%.3f", vr$c3_se_ratio_m1)` at 1 month
+and `r sprintf("%.3f", vr$c3_se_ratio_m12)` at 12 months (`r ifelse(vr$c3_ok, "met", "not met")`). The intervals
+reported are therefore: **`r vr$method`**. The point estimate is the mean of the `r mii$m`
+per-imputation estimates (Rubin's rules). Both types of interval are shown below. Replicates
+converged per imputation: `r mii$successful`; complete-data degrees of freedom (PSUs − strata)
+`r fmt(mii$df_complete)`.
 
 ```{r tab-mi}
 mi %>% filter(time %in% c(1, 6, 12)) %>%
   transmute(Month = time,
             `Risk none /1000` = sprintf("%.2f", 1000 * risk0), `Risk SIS /1000` = sprintf("%.2f", 1000 * risk1),
-            `RR (95% CI, pooled percentile)` = sprintf("%.3f (%.3f to %.3f)", rr, rr_lo, rr_hi),
-            `RR (Rubin 95% CI)` = sprintf("%.3f to %.3f", rubin_rr_lo, rubin_rr_hi),
-            `RD /1000 (95% CI, pooled percentile)` = sprintf("%.2f (%.2f to %.2f)", 1000 * rd, 1000 * rd_lo, 1000 * rd_hi),
+            `RR (95% CI, reported)` = sprintf("%.3f (%.3f to %.3f)", rr, rr_lo, rr_hi),
+            `RR, M-estimation + Rubin` = sprintf("%.3f to %.3f", mest_rr_lo, mest_rr_hi),
+            `RR, bootstrap pooled percentile` = sprintf("%.3f to %.3f", boot_rr_lo, boot_rr_hi),
+            `RD /1000 (95% CI, reported)` = sprintf("%.2f (%.2f to %.2f)", 1000 * rd, 1000 * rd_lo, 1000 * rd_hi),
             `FMI (log RR)` = sprintf("%.4f", logrr_fmi)) %>%
-  kable(caption = "Primary analysis (multiple imputation): estimates, pooled-percentile and Rubin intervals, fraction of missing information")
+  kable(caption = paste0("Primary analysis (multiple imputation, 2009-2024). Reported intervals: ", vr$method))
+```
+
+```{r tab-era}
+era %>% filter(time %in% c(1, 6, 12)) %>%
+  transmute(Era = era, Month = time,
+            `Risk none /1000` = sprintf("%.2f", 1000 * risk0), `Risk SIS /1000` = sprintf("%.2f", 1000 * risk1),
+            `RR (95% CI)` = sprintf("%.3f (%.3f to %.3f)", rr, rr_lo, rr_hi),
+            `RD /1000 (95% CI)` = sprintf("%.2f (%.2f to %.2f)", 1000 * rd, 1000 * rd_lo, 1000 * rd_hi)) %>%
+  kable(caption = "Secondary analysis: estimates by SIS eligibility era (multiple imputation; bootstrap pooled-percentile intervals)")
 ```
 
 Events are few in the comparison group: `r fmt(sum(d$tto == 0))` children of uninsured mothers,
@@ -317,7 +355,7 @@ tongue recoded from the numeric codes of each round (H3); point estimate and con
 from the same sample (H4); a design bootstrap that resamples PSUs within strata (H6, H7); wealth
 as a within-round rank (H9); survey weights `V005` of each round (H10); parity as birth order
 (H12); propensity score with survey weights and without SAEM (H18); population restricted to
-children aged 12 months or less at the interview (H2, F2-17); and multiple imputation of the
-missing covariates. The effect of each correction on the estimates is documented in the
+children aged 12 months or less at the interview (H2, F2-17); multiple imputation of the missing
+covariates; and the period extended from 2016–2022 to 2009–2024 (F2-22). The effect of each correction on the estimates is documented in the
 repository (`analysis_v2/report_v1_vs_v2.qmd`). Decision records: `docs/decisions/` of the
 manuscript repository (gate `fase2-analisis`).
