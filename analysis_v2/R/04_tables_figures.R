@@ -60,6 +60,18 @@ s2 <- res_cc %>% transmute(
   `DR (IC95%) (por 1000 nacidos vivos)` = ci_txt(1000 * rd, 1000 * rd_lo, 1000 * rd_hi, 2))
 write.csv(s2, file.path(RES_DIR, "tableS2_effects_complete_cases.csv"), row.names = FALSE, na = "", fileEncoding = "UTF-8")
 
+# Table S3: era-specific ATT (F2-22 secondary analysis), months 1, 6 and 12
+f_era <- file.path(RES_DIR, "effects_v2_mi_by_era.csv")
+if (file.exists(f_era)) {
+  s3 <- read_csv(f_era, show_col_types = FALSE) %>% filter(time %in% c(1, 6, 12)) %>%
+    transmute(`Época` = era, `Tiempo (meses)` = as.character(time),
+              `Riesgo (Tto = 0) (por 1000 nacidos vivos)` = r2(1000 * risk0),
+              `Riesgo (Tto = 1) (por 1000 nacidos vivos)` = r2(1000 * risk1),
+              `RR (IC95%)` = ci_txt(rr, rr_lo, rr_hi, 3),
+              `DR (IC95%) (por 1000 nacidos vivos)` = ci_txt(1000 * rd, 1000 * rd_lo, 1000 * rd_hi, 2))
+  write.csv(s3, file.path(RES_DIR, "tableS3_effects_by_era.csv"), row.names = FALSE, na = "", fileEncoding = "UTF-8")
+}
+
 # ---- Table 1 and crude outcomes (survey-weighted, by exposure) -----------------------------
 d <- d %>% mutate(
   group = factor(tto, levels = 0:1, labels = c("Ningún seguro", "Solo Seguro SIS")),
