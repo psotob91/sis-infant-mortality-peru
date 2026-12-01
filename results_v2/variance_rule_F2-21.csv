@@ -1,0 +1,2 @@
+c1_neonatal_deaths_uninsured,c1_ok,c2_skewness_logrr_m1,c2_ok,c3_se_ratio_m1,c3_se_ratio_m12,c3_ok,method
+53,TRUE,0.34913490089677485,FALSE,0.9386239376799844,0.9659333862512733,TRUE,"design bootstrap, pooled-percentile intervals"

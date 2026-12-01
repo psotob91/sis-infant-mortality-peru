@@ -1,8 +1,8 @@
 "Characteristic","Ningún seguro
-n = 3526 (17.9%)","Solo Seguro SIS
-n = 19742 (82.1%)"
-"Fallecido antes de los 12 meses (b7 <= 11)","26 (1.46)","171 (1.84)"
+n = 7236 (21.3%)","Solo Seguro SIS
+n = 36139 (78.7%)"
+"Fallecido antes de los 12 meses (b7 <= 11)","78 (1.32)","371 (1.76)"
 "Tiempo de observación (meses, censurado a 12)","",""
-"Mean ± SD","6.9 ± 3.4","6.5 ± 3.5"
+"Mean ± SD","6.9 ± 3.5","6.5 ± 3.5"
 "Median (IQR)","7.0 (4.0, 10.0)","7.0 (4.0, 10.0)"
 "Range","0.0, 12.0","0.0, 12.0"
