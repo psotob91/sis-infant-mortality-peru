@@ -1,33 +1,33 @@
 item,section,topic,what_the_item_asks (paraphrased; STROBE cross-sectional checklist),location_in_manuscript_v2,supporting_material_in_analysis_v2
-1a,Title and abstract,Design in title or abstract,State the study design with a commonly used term,PENDING (manuscript v2 text not yet stable),
-1b,Title and abstract,Informative abstract,Balanced summary of what was done and found,PENDING,
-2,Introduction,Background/rationale,Scientific background and rationale,PENDING,
-3,Introduction,Objectives,Specific objectives and any prespecified hypotheses,PENDING,
-4,Methods,Study design,Key elements of the design early in the paper,PENDING,supplement_methods.qmd section 1
-5,Methods,Setting,"Setting, locations, relevant dates (recruitment, exposure, data collection)",PENDING,supplement_methods.qmd section 1
-6a,Methods,Participants,Eligibility criteria and sources and methods of selection,PENDING,results_v2/flow.csv; figures/figure1_flow.png
-7,Methods,Variables,"Define outcomes, exposures, confounders and effect modifiers; diagnostic criteria",PENDING,supplement_methods.qmd sections 2-3
-8,Methods,Data sources/measurement,Sources of data and measurement methods for each variable; comparability across groups,PENDING,supplement_methods.qmd section 2 (codes by round)
-9,Methods,Bias,Efforts to address potential sources of bias,PENDING,supplement_methods.qmd sections 4-5
-10,Methods,Study size,How the study size was arrived at,PENDING,results_v2/flow.csv
-11,Methods,Quantitative variables,How quantitative variables were handled and grouped,PENDING,supplement_methods.qmd sections 2 and 5
-12a,Methods,Statistical methods,All statistical methods including control of confounding,PENDING,supplement_methods.qmd sections 5-6
-12b,Methods,Statistical methods,Methods used to examine subgroups and interactions,PENDING,
-12c,Methods,Statistical methods,How missing data were addressed,PENDING,supplement_methods.qmd section 7; results_v2/missing_ps_covariates.csv
-12d,Methods,Statistical methods,Analytical methods taking account of the sampling strategy,PENDING,supplement_methods.qmd sections 1 and 7
-12e,Methods,Statistical methods,Sensitivity analyses,PENDING,supplement_methods.qmd sections 6-7 (life table; M-estimation)
-13a,Results,Participants,Numbers at each stage of the study,PENDING,results_v2/flow.csv; figures/figure1_flow.png
-13b,Results,Participants,Reasons for non-participation at each stage,PENDING,figures/figure1_flow.png
-13c,Results,Participants,Consider use of a flow diagram,PENDING,figures/figure1_flow.png (decision F2-05)
-14a,Results,Descriptive data,Characteristics of participants and information on exposures and confounders,PENDING,results_v2/table1.csv
-14b,Results,Descriptive data,Number of participants with missing data for each variable,PENDING,results_v2/missing_ps_covariates.csv
-15,Results,Outcome data,Numbers of outcome events or summary measures,PENDING,results_v2/crude_outcomes.csv; results_v2/events_by_month_pooled.csv
-16a,Results,Main results,Unadjusted and adjusted estimates with precision; which confounders and why,PENDING,results_v2/table2_effects.csv; results_v2/tableS1_effects.csv
-16b,Results,Main results,Category boundaries when continuous variables were categorised,PENDING,supplement_methods.qmd section 2
-16c,Results,Main results,Translate relative risk into absolute risk when relevant,PENDING,results_v2/tableS1_effects.csv (risk differences)
-17,Results,Other analyses,"Other analyses (subgroups, interactions, sensitivity)",PENDING,supplement_methods.qmd sections 6-7 and 9
-18,Discussion,Key results,Summarise key results with reference to objectives,PENDING,
-19,Discussion,Limitations,"Limitations, sources of bias or imprecision, direction and magnitude",PENDING,supplement_methods.qmd sections 1 and 4
-20,Discussion,Interpretation,"Cautious overall interpretation considering objectives, limitations, multiplicity, other evidence",PENDING,
-21,Discussion,Generalisability,External validity of the results,PENDING,
-22,Other information,Funding,Source of funding and role of funders,PENDING,
+1a,Title and abstract,Design in title or abstract,State the study design with a commonly used term,Title; Abstract,
+1b,Title and abstract,Informative abstract,Balanced summary of what was done and found,Abstract,
+2,Introduction,Background/rationale,Scientific background and rationale,"Introduction, paragraphs 1–5",
+3,Introduction,Objectives,Specific objectives and any prespecified hypotheses,"Introduction, last paragraph",
+4,Methods,Study design,Key elements of the design early in the paper,"Methods, Study design",supplement_methods.qmd section 1
+5,Methods,Setting,"Setting, locations, relevant dates (recruitment, exposure, data collection)","Methods, Data source and study population; Sampling design and sample; Supplementary Methods S1",supplement_methods.qmd section 1
+6a,Methods,Participants,Eligibility criteria and sources and methods of selection,"Methods, Data source and study population; Sampling design and sample; Figure 1",results_v2/flow.csv; figures/figure1_flow.png
+7,Methods,Variables,"Define outcomes, exposures, confounders and effect modifiers; diagnostic criteria","Methods, Variables (Exposure, Outcome, Covariates), Estimand; Supplementary Table 4",supplement_methods.qmd sections 2-3
+8,Methods,Data sources/measurement,Sources of data and measurement methods for each variable; comparability across groups,"Methods, Variables; Supplementary Methods S2 and Supplementary Table 4",supplement_methods.qmd section 2 (codes by round)
+9,Methods,Bias,Efforts to address potential sources of bias,"Methods, Propensity score and weighting, Missing data, Sensitivity analyses; Discussion, Strengths and limitations",supplement_methods.qmd sections 4-5
+10,Methods,Study size,How the study size was arrived at,"Methods, Sampling design and sample; Figure 1",results_v2/flow.csv
+11,Methods,Quantitative variables,How quantitative variables were handled and grouped,"Methods, Covariates (splines for age and wealth); Supplementary Table 4",supplement_methods.qmd sections 2 and 5
+12a,Methods,Statistical methods,All statistical methods including control of confounding,"Methods, Statistical analysis (Estimand, Propensity score and weighting, Outcome model)",supplement_methods.qmd sections 5-6
+12b,Methods,Statistical methods,Methods used to examine subgroups and interactions,"Not applicable: no subgroup analyses; interaction of treatment with time in the outcome model (Methods, Outcome model)",
+12c,Methods,Statistical methods,How missing data were addressed,"Methods, Missing data; Supplementary Methods S4; Supplementary Table 3",supplement_methods.qmd section 7; results_v2/missing_ps_covariates.csv
+12d,Methods,Statistical methods,Analytical methods taking account of the sampling strategy,"Methods, Sampling design and sample, Propensity score and weighting, Variance estimation; Supplementary Methods S1",supplement_methods.qmd sections 1 and 7
+12e,Methods,Statistical methods,Sensitivity analyses,"Methods, Sensitivity analyses; Supplementary Tables 5 and 6",supplement_methods.qmd sections 6-7 (life table; M-estimation)
+13a,Results,Participants,Numbers at each stage of the study,"Results, Study population; Figure 1",results_v2/flow.csv; figures/figure1_flow.png
+13b,Results,Participants,Reasons for non-participation at each stage,Figure 1,figures/figure1_flow.png
+13c,Results,Participants,Consider use of a flow diagram,Figure 1,figures/figure1_flow.png (decision F2-05)
+14a,Results,Descriptive data,Characteristics of participants and information on exposures and confounders,"Results, Study population; Table 1",results_v2/table1.csv
+14b,Results,Descriptive data,Number of participants with missing data for each variable,"Methods, Missing data; Table 1; Supplementary Table 3",results_v2/missing_ps_covariates.csv
+15,Results,Outcome data,Numbers of outcome events or summary measures,"Results, Study population (deaths by group); Figure 2",results_v2/crude_outcomes.csv; results_v2/events_by_month_pooled.csv
+16a,Results,Main results,Unadjusted and adjusted estimates with precision; which confounders and why,"Results, Effect of SIS affiliation on infant mortality; Figures 2 and 3; Supplementary Tables 1 and 2 (weighted estimates; confounders in Methods, Covariates)",results_v2/table2_effects.csv; results_v2/tableS1_effects.csv
+16b,Results,Main results,Category boundaries when continuous variables were categorised,"Methods, Covariates; Supplementary Table 4",supplement_methods.qmd section 2
+16c,Results,Main results,Translate relative risk into absolute risk when relevant,Results; Figures 2 and 3 (risks and risk differences per 1000),results_v2/tableS1_effects.csv (risk differences)
+17,Results,Other analyses,"Other analyses (subgroups, interactions, sensitivity)","Results, second paragraph of Effect of SIS affiliation; Figure 2; Supplementary Tables 2, 5 and 6",supplement_methods.qmd sections 6-7 and 9
+18,Discussion,Key results,Summarise key results with reference to objectives,"Discussion, Main findings",
+19,Discussion,Limitations,"Limitations, sources of bias or imprecision, direction and magnitude","Discussion, Strengths and limitations",supplement_methods.qmd sections 1 and 4
+20,Discussion,Interpretation,"Cautious overall interpretation considering objectives, limitations, multiplicity, other evidence","Discussion, Changes in eligibility, Comparison with previous studies, Implications for policy and research; Conclusion",
+21,Discussion,Generalisability,External validity of the results,"Discussion, Strengths and limitations (eighth point); Implications for policy and research",
+22,Other information,Funding,Source of funding and role of funders,"Title page, Funding",
