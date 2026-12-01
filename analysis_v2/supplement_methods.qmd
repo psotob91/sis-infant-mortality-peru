@@ -252,20 +252,27 @@ version `r pv("surveybootstrap")`), which draws *n*~h~ − 1 PSUs with replaceme
 stratum *h* and multiplies the weight of every child by *n*~h~/(*n*~h~ − 1) × (number of times its
 PSU was drawn). In every replicate the propensity score, the weights and the hazard model were
 re-estimated, so the variance includes the uncertainty of the estimated propensity score. The
-estimates were combined with Rubin's rules (log RR, RD and risks), using the bootstrap variance
-as the within-imputation variance and Barnard-Rubin degrees of freedom (complete-data degrees
-of freedom = number of PSUs − number of strata = `r fmt(mii$df_complete)`); 95 % intervals are
-*t* intervals (for the RR, on the log scale). Replicates converged per imputation:
-`r mii$successful`.
+point estimate is the mean of the `r mii$m` per-imputation estimates (Rubin's rules). The 95 %
+confidence intervals are the 2.5th and 97.5th percentiles of the bootstrap replicates of all
+imputations pooled (`r fmt(mii$m * mii$B_per_imputation)` replicates; "MI Boot pooled", Schomaker
+and Heumann 2018, decision F2-19), on the log scale for the RR. This interval was preferred to
+Rubin's *t* interval because the bootstrap distribution of the log RR is right-skewed
+(skewness `r sprintf("%.2f", mi$skew_logrr_boot[mi$time == 1])` at 1 month) with so few deaths in the comparison
+group, and because almost all the uncertainty is sampling, not imputation, uncertainty (fraction
+of missing information below 0.001). Rubin's intervals (bootstrap variance within each
+imputation, Barnard-Rubin degrees of freedom, complete-data degrees of freedom = number of PSUs −
+number of strata = `r fmt(mii$df_complete)`) are shown for comparison. Replicates converged per
+imputation: `r mii$successful`.
 
 ```{r tab-mi}
 mi %>% filter(time %in% c(1, 6, 12)) %>%
   transmute(Month = time,
             `Risk none /1000` = sprintf("%.2f", 1000 * risk0), `Risk SIS /1000` = sprintf("%.2f", 1000 * risk1),
-            `RR (95% CI)` = sprintf("%.3f (%.3f to %.3f)", rr, rr_lo, rr_hi),
-            `RD /1000 (95% CI)` = sprintf("%.2f (%.2f to %.2f)", 1000 * rd, 1000 * rd_lo, 1000 * rd_hi),
+            `RR (95% CI, pooled percentile)` = sprintf("%.3f (%.3f to %.3f)", rr, rr_lo, rr_hi),
+            `RR (Rubin 95% CI)` = sprintf("%.3f to %.3f", rubin_rr_lo, rubin_rr_hi),
+            `RD /1000 (95% CI, pooled percentile)` = sprintf("%.2f (%.2f to %.2f)", 1000 * rd, 1000 * rd_lo, 1000 * rd_hi),
             `FMI (log RR)` = sprintf("%.4f", logrr_fmi)) %>%
-  kable(caption = "Primary analysis (multiple imputation): estimates and fraction of missing information")
+  kable(caption = "Primary analysis (multiple imputation): estimates, pooled-percentile and Rubin intervals, fraction of missing information")
 ```
 
 Events are few in the comparison group: `r fmt(sum(d$tto == 0))` children of uninsured mothers,

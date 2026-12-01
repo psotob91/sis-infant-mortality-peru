@@ -81,6 +81,56 @@ if (STAGE == "pilot") {
   message("Pilot done.")
 }
 
+# Pooling (F2-19): point estimate = mean of the per-imputation estimates (Rubin); 95% CI =
+# percentiles of the bootstrap replicates of all imputations pooled ("MI Boot pooled",
+# Schomaker & Heumann 2018, Stat Med 37:2252-66), the RR on the log scale. Rubin's t intervals
+# (bootstrap variance within each imputation, Barnard-Rubin df) are kept as a comparison and give
+# the fraction of missing information.
+pool_mi <- function(per_point, per_boot, dfcom) {
+  wv <- per_boot %>% group_by(imp, time) %>%
+    summarise(across(c(risk0, risk1, logrr, rd), ~ sd(.x, na.rm = TRUE), .names = "se_{.col}"),
+              n_ok = n(), .groups = "drop")
+  per <- per_point %>% left_join(wv, by = c("imp", "time"))
+  rub <- per %>% group_by(time) %>% group_modify(function(x, k) {
+    bind_rows(lapply(c("logrr", "rd", "risk0", "risk1"), function(v) {
+      r <- rubin(x[[v]], x[[paste0("se_", v)]], df_com = dfcom)
+      q <- qt(0.975, r[["df"]])
+      tibble(measure = v, est = r[["est"]], se = r[["se"]], df = r[["df"]], fmi = r[["fmi"]],
+             lo = r[["est"]] - q * r[["se"]], hi = r[["est"]] + q * r[["se"]])
+    }))
+  }) %>% ungroup()
+  pct <- per_boot %>% group_by(time) %>%
+    summarise(across(c(risk0, risk1, logrr, rd),
+                     list(plo = ~ quantile(.x, 0.025, na.rm = TRUE), phi = ~ quantile(.x, 0.975, na.rm = TRUE))),
+              skew_logrr = mean((logrr - mean(logrr))^3) / sd(logrr)^3, .groups = "drop")
+  wide <- rub %>% select(time, measure, est, lo, hi, se, df, fmi) %>%
+    pivot_wider(names_from = measure, values_from = c(est, lo, hi, se, df, fmi), names_glue = "{measure}_{.value}") %>%
+    left_join(pct, by = "time") %>%
+    transmute(time,
+              rubin_rr_lo = exp(logrr_lo), rubin_rr_hi = exp(logrr_hi),
+              rubin_rd_lo = rd_lo, rubin_rd_hi = rd_hi,
+              logrr_se_rubin = logrr_se, logrr_df, logrr_fmi, rd_fmi,
+              risk0 = risk0_est, risk0_lo = risk0_plo, risk0_hi = risk0_phi,
+              risk1 = risk1_est, risk1_lo = risk1_plo, risk1_hi = risk1_phi,
+              logrr = logrr_est, logrr_lo = logrr_plo, logrr_hi = logrr_phi,
+              rd = rd_est, rd_lo = rd_plo, rd_hi = rd_phi,
+              rr = exp(logrr), rr_lo = exp(logrr_lo), rr_hi = exp(logrr_hi),
+              skew_logrr_boot = skew_logrr)
+  write_csv(per, file.path(RES_DIR, "mi_per_imputation.csv"))
+  write_csv(wide, file.path(RES_DIR, "effects_v2_mi.csv"))
+  invisible(wide)
+}
+
+if (STAGE == "pool") {   # re-pool from the saved replicates without refitting
+  f_pt <- file.path(DATA_DIR, "mi_point_estimates.rds")
+  per_point <- if (file.exists(f_pt)) readRDS(f_pt) else
+    read_csv(file.path(RES_DIR, "mi_per_imputation.csv"), show_col_types = FALSE) %>%
+      select(time, risk0, risk1, logrr, rd, imp)
+  per_boot <- readRDS(file.path(DATA_DIR, "mi_bootstrap_replicates.rds"))
+  pool_mi(per_point, per_boot, read_csv(file.path(RES_DIR, "mi_info.csv"), show_col_types = FALSE)$df_complete)
+  message("MI re-pooled from saved replicates.")
+}
+
 if (STAGE == "main") {
   imp <- impute(MI_M, SEED)
   stopifnot(is.null(imp$loggedEvents))
@@ -100,29 +150,8 @@ if (STAGE == "main") {
   parallel::stopCluster(cl)
   per_point <- bind_rows(per_point); per_boot <- bind_rows(per_boot)
   saveRDS(per_boot, file.path(DATA_DIR, "mi_bootstrap_replicates.rds"))
-  # within-imputation variance = bootstrap variance of each measure in that imputation
-  wv <- per_boot %>% group_by(imp, time) %>%
-    summarise(across(c(risk0, risk1, logrr, rd), ~ sd(.x, na.rm = TRUE), .names = "se_{.col}"),
-              n_ok = n(), .groups = "drop")
-  per <- per_point %>% left_join(wv, by = c("imp", "time"))
-  pool <- per %>% group_by(time) %>% group_modify(function(x, k) {
-    bind_rows(lapply(c("logrr", "rd", "risk0", "risk1"), function(v) {
-      r <- rubin(x[[v]], x[[paste0("se_", v)]], df_com = dfcom)
-      q <- qt(0.975, r[["df"]])
-      tibble(measure = v, est = r[["est"]], se = r[["se"]], df = r[["df"]], fmi = r[["fmi"]],
-             lo = r[["est"]] - q * r[["se"]], hi = r[["est"]] + q * r[["se"]])
-    }))
-  }) %>% ungroup()
-  wide <- pool %>% select(time, measure, est, lo, hi, se, df, fmi) %>%
-    pivot_wider(names_from = measure, values_from = c(est, lo, hi, se, df, fmi), names_glue = "{measure}_{.value}") %>%
-    transmute(time, risk0 = risk0_est, risk0_lo = risk0_lo, risk0_hi = risk0_hi,
-              risk1 = risk1_est, risk1_lo = risk1_lo, risk1_hi = risk1_hi,
-              logrr = logrr_est, logrr_lo = logrr_lo, logrr_hi = logrr_hi, logrr_se = logrr_se,
-              logrr_df = logrr_df, logrr_fmi = logrr_fmi,
-              rd = rd_est, rd_lo = rd_lo, rd_hi = rd_hi, rd_se = rd_se, rd_df = rd_df, rd_fmi = rd_fmi,
-              rr = exp(logrr), rr_lo = exp(logrr_lo), rr_hi = exp(logrr_hi))
-  write_csv(per, file.path(RES_DIR, "mi_per_imputation.csv"))
-  write_csv(wide, file.path(RES_DIR, "effects_v2_mi.csv"))
+  saveRDS(per_point, file.path(DATA_DIR, "mi_point_estimates.rds"))
+  pool_mi(per_point, per_boot, dfcom)
   write_csv(missing_info %>% mutate(m = MI_M, B_per_imputation = B_REPS,
                                     successful = paste(tapply(per_boot$rep, per_boot$imp, function(x) length(unique(x))), collapse = ";"),
                                     minutes_total = round(sum(minutes), 1), df_complete = dfcom, seed = SEED),

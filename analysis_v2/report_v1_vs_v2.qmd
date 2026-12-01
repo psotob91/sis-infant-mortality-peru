@@ -59,7 +59,7 @@ principal es el modelo corregido completo con imputación múltiple de las covar
 * **Precisión.** El grupo sin seguro aporta muy pocos eventos (Sección 5), así que los IC son anchos.
 * **IC.** Cambian por H4 y H6. v1 los calculaba en otra submuestra (quintiles 1-2) y con un bootstrap
   que ignoraba conglomerados y estratos. v2 usa un bootstrap de diseño Rao-Wu dentro de cada
-  imputación, combinado con las reglas de Rubin.
+  imputación; el IC es el percentil de las réplicas agrupadas (F2-19).
 * **Réplica exacta.** El flujo v1 se reconstruyó hasta n = 95 644 y su estimación puntual se reprodujo
   al tercer decimal, así que las diferencias se deben a las correcciones y no a los datos.
 
@@ -139,8 +139,12 @@ Lectura, por hallazgo:
 * **v2.** En cada una de las `r mii$m` imputaciones se aplica un bootstrap de diseño Rao-Wu reescalado
   (`surveybootstrap::rescaled.bootstrap.sample`, F2-16) con `r f(mii$B_per_imputation, 0)` réplicas
   (convergieron `r mii$successful`). Los conglomerados son año-V001 dentro de estratos año × departamento ×
-  área. En cada réplica se reestiman el puntaje y el modelo. Las imputaciones se combinan con las reglas
-  de Rubin y los grados de libertad de Barnard-Rubin (F2-18; tiempo total `r mii$minutes_total` min).
+  área. En cada réplica se reestiman el puntaje y el modelo. La estimación puntual es el promedio de las
+  imputaciones (Rubin). El IC 95 % es el percentil de las réplicas de todas las imputaciones agrupadas
+  (F2-19), porque la distribución del log RR es asimétrica con tan pocos eventos. Tiempo total:
+  `r mii$minutes_total` min.
+* **Comparación con Rubin** (IC *t* simétrico en escala log): RR a 1 mes `r f(rv2("effects_v2_mi.csv")$rubin_rr_lo[1], 3)` a
+  `r f(rv2("effects_v2_mi.csv")$rubin_rr_hi[1], 3)`; a 12 meses `r f(rv2("effects_v2_mi.csv")$rubin_rr_lo[12], 3)` a `r f(rv2("effects_v2_mi.csv")$rubin_rr_hi[12], 3)`.
 * **H7, resuelto al leer el código del paquete.** `bootstrap.estimates` sí pasa al estimador los pesos de cada
   réplica en el argumento `weights`.
 * **Pocos eventos en el grupo sin seguro.** Muertes antes de los 12 meses, n sin ponderar (% ponderado): sin seguro
