@@ -108,7 +108,7 @@ steps[["D + wealth within-round rank (H9)"]] <-
   fit_point(d1, F_V2, d1$wgn_fin, TRUE, n_v2f(d1), ev_v2f(d1), quad_m0, 12)
 steps[["E + weights V005 per round (H10) = v2 complete cases"]] <-
   fit_point(d1, F_V2, d1$wt_v005, TRUE, n_v2f(d1), ev_v2f(d1), quad_m0, 12)
-d2 <- readRDS(file.path(DATA_DIR, "analytic_v2.rds")) %>% filter(year %in% V1_YEARS) %>% droplevels()   # 2016-2022 part
+d2 <- readRDS(file.path(DATA_DIR, "analytic_v2.rds"))
 check <- fit_point(d2, F_V2, d2$wt_v005, TRUE, n_v2f(d2), ev_v2f(d2), quad_m0, 12)
 stopifnot(max(abs(check$rr - steps[[length(steps)]]$rr)) < 1e-8)   # E reproduces v2 complete cases
 

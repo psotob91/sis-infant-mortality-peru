@@ -1,11 +1,4 @@
 version,step_no,step,year,n
-v2,1,1 Births in the 5 years before the interview (REC41),2009,10289
-v2,1,1 Births in the 5 years before the interview (REC41),2010,9281
-v2,1,1 Births in the 5 years before the interview (REC41),2011,9146
-v2,1,1 Births in the 5 years before the interview (REC41),2012,9620
-v2,1,1 Births in the 5 years before the interview (REC41),2013,8983
-v2,1,1 Births in the 5 years before the interview (REC41),2014,9610
-v2,1,1 Births in the 5 years before the interview (REC41),2015,23821
 v2,1,1 Births in the 5 years before the interview (REC41),2016,21175
 v2,1,1 Births in the 5 years before the interview (REC41),2017,21528
 v2,1,1 Births in the 5 years before the interview (REC41),2018,23089
@@ -13,16 +6,7 @@ v2,1,1 Births in the 5 years before the interview (REC41),2019,21154
 v2,1,1 Births in the 5 years before the interview (REC41),2020,17242
 v2,1,1 Births in the 5 years before the interview (REC41),2021,22100
 v2,1,1 Births in the 5 years before the interview (REC41),2022,21611
-v2,1,1 Births in the 5 years before the interview (REC41),2023,20840
-v2,1,1 Births in the 5 years before the interview (REC41),2024,19751
-v2,1,1 Births in the 5 years before the interview (REC41),Total,269240
-v2,2,2 Last live birth (midx = 1),2009,8446
-v2,2,2 Last live birth (midx = 1),2010,7665
-v2,2,2 Last live birth (midx = 1),2011,7561
-v2,2,2 Last live birth (midx = 1),2012,8000
-v2,2,2 Last live birth (midx = 1),2013,7539
-v2,2,2 Last live birth (midx = 1),2014,8135
-v2,2,2 Last live birth (midx = 1),2015,20215
+v2,1,1 Births in the 5 years before the interview (REC41),Total,147899
 v2,2,2 Last live birth (midx = 1),2016,18087
 v2,2,2 Last live birth (midx = 1),2017,18513
 v2,2,2 Last live birth (midx = 1),2018,19824
@@ -30,16 +14,7 @@ v2,2,2 Last live birth (midx = 1),2019,18401
 v2,2,2 Last live birth (midx = 1),2020,15122
 v2,2,2 Last live birth (midx = 1),2021,19181
 v2,2,2 Last live birth (midx = 1),2022,18899
-v2,2,2 Last live birth (midx = 1),2023,18435
-v2,2,2 Last live birth (midx = 1),2024,17608
-v2,2,2 Last live birth (midx = 1),Total,231631
-v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2009,2222
-v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2010,1855
-v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2011,1809
-v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2012,1945
-v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2013,1790
-v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2014,1992
-v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2015,4578
+v2,2,2 Last live birth (midx = 1),Total,128027
 v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2016,3945
 v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2017,4393
 v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2018,4303
@@ -47,16 +22,7 @@ v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2019,4142
 v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2020,2902
 v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2021,4371
 v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2022,4333
-v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2023,4258
-v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2024,3916
-v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),Total,52754
-v2,4,4 Completed women's interview (v015 = 1),2009,2222
-v2,4,4 Completed women's interview (v015 = 1),2010,1855
-v2,4,4 Completed women's interview (v015 = 1),2011,1809
-v2,4,4 Completed women's interview (v015 = 1),2012,1945
-v2,4,4 Completed women's interview (v015 = 1),2013,1790
-v2,4,4 Completed women's interview (v015 = 1),2014,1992
-v2,4,4 Completed women's interview (v015 = 1),2015,4578
+v2,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),Total,28389
 v2,4,4 Completed women's interview (v015 = 1),2016,3945
 v2,4,4 Completed women's interview (v015 = 1),2017,4393
 v2,4,4 Completed women's interview (v015 = 1),2018,4303
@@ -64,16 +30,7 @@ v2,4,4 Completed women's interview (v015 = 1),2019,4142
 v2,4,4 Completed women's interview (v015 = 1),2020,2902
 v2,4,4 Completed women's interview (v015 = 1),2021,4371
 v2,4,4 Completed women's interview (v015 = 1),2022,4333
-v2,4,4 Completed women's interview (v015 = 1),2023,4258
-v2,4,4 Completed women's interview (v015 = 1),2024,3916
-v2,4,4 Completed women's interview (v015 = 1),Total,52754
-v2,5,5 Mother aged 15 or older (v012 >= 15),2009,2222
-v2,5,5 Mother aged 15 or older (v012 >= 15),2010,1855
-v2,5,5 Mother aged 15 or older (v012 >= 15),2011,1809
-v2,5,5 Mother aged 15 or older (v012 >= 15),2012,1945
-v2,5,5 Mother aged 15 or older (v012 >= 15),2013,1790
-v2,5,5 Mother aged 15 or older (v012 >= 15),2014,1992
-v2,5,5 Mother aged 15 or older (v012 >= 15),2015,4578
+v2,4,4 Completed women's interview (v015 = 1),Total,28389
 v2,5,5 Mother aged 15 or older (v012 >= 15),2016,3945
 v2,5,5 Mother aged 15 or older (v012 >= 15),2017,4393
 v2,5,5 Mother aged 15 or older (v012 >= 15),2018,4294
@@ -81,16 +38,7 @@ v2,5,5 Mother aged 15 or older (v012 >= 15),2019,4130
 v2,5,5 Mother aged 15 or older (v012 >= 15),2020,2894
 v2,5,5 Mother aged 15 or older (v012 >= 15),2021,4360
 v2,5,5 Mother aged 15 or older (v012 >= 15),2022,4324
-v2,5,5 Mother aged 15 or older (v012 >= 15),2023,4244
-v2,5,5 Mother aged 15 or older (v012 >= 15),2024,3903
-v2,5,5 Mother aged 15 or older (v012 >= 15),Total,52678
-v2,6,6 Mother tongue not foreign (missing kept),2009,2219
-v2,6,6 Mother tongue not foreign (missing kept),2010,1852
-v2,6,6 Mother tongue not foreign (missing kept),2011,1808
-v2,6,6 Mother tongue not foreign (missing kept),2012,1943
-v2,6,6 Mother tongue not foreign (missing kept),2013,1790
-v2,6,6 Mother tongue not foreign (missing kept),2014,1992
-v2,6,6 Mother tongue not foreign (missing kept),2015,4576
+v2,5,5 Mother aged 15 or older (v012 >= 15),Total,28340
 v2,6,6 Mother tongue not foreign (missing kept),2016,3942
 v2,6,6 Mother tongue not foreign (missing kept),2017,4387
 v2,6,6 Mother tongue not foreign (missing kept),2018,4285
@@ -98,16 +46,7 @@ v2,6,6 Mother tongue not foreign (missing kept),2019,4122
 v2,6,6 Mother tongue not foreign (missing kept),2020,2891
 v2,6,6 Mother tongue not foreign (missing kept),2021,4352
 v2,6,6 Mother tongue not foreign (missing kept),2022,4317
-v2,6,6 Mother tongue not foreign (missing kept),2023,4237
-v2,6,6 Mother tongue not foreign (missing kept),2024,3901
-v2,6,6 Mother tongue not foreign (missing kept),Total,52614
-v2,7,7 SIS only or no insurance,2009,1927
-v2,7,7 SIS only or no insurance,2010,1581
-v2,7,7 SIS only or no insurance,2011,1537
-v2,7,7 SIS only or no insurance,2012,1619
-v2,7,7 SIS only or no insurance,2013,1438
-v2,7,7 SIS only or no insurance,2014,1614
-v2,7,7 SIS only or no insurance,2015,3553
+v2,6,6 Mother tongue not foreign (missing kept),Total,28296
 v2,7,7 SIS only or no insurance,2016,3144
 v2,7,7 SIS only or no insurance,2017,3533
 v2,7,7 SIS only or no insurance,2018,3414
@@ -115,16 +54,7 @@ v2,7,7 SIS only or no insurance,2019,3322
 v2,7,7 SIS only or no insurance,2020,2455
 v2,7,7 SIS only or no insurance,2021,3684
 v2,7,7 SIS only or no insurance,2022,3716
-v2,7,7 SIS only or no insurance,2023,3544
-v2,7,7 SIS only or no insurance,2024,3294
-v2,7,7 SIS only or no insurance,Total,43375
-v2,8,"8 Complete design variables (PSU, stratum, weight)",2009,1927
-v2,8,"8 Complete design variables (PSU, stratum, weight)",2010,1581
-v2,8,"8 Complete design variables (PSU, stratum, weight)",2011,1537
-v2,8,"8 Complete design variables (PSU, stratum, weight)",2012,1619
-v2,8,"8 Complete design variables (PSU, stratum, weight)",2013,1438
-v2,8,"8 Complete design variables (PSU, stratum, weight)",2014,1614
-v2,8,"8 Complete design variables (PSU, stratum, weight)",2015,3553
+v2,7,7 SIS only or no insurance,Total,23268
 v2,8,"8 Complete design variables (PSU, stratum, weight)",2016,3144
 v2,8,"8 Complete design variables (PSU, stratum, weight)",2017,3533
 v2,8,"8 Complete design variables (PSU, stratum, weight)",2018,3414
@@ -132,16 +62,7 @@ v2,8,"8 Complete design variables (PSU, stratum, weight)",2019,3322
 v2,8,"8 Complete design variables (PSU, stratum, weight)",2020,2455
 v2,8,"8 Complete design variables (PSU, stratum, weight)",2021,3684
 v2,8,"8 Complete design variables (PSU, stratum, weight)",2022,3716
-v2,8,"8 Complete design variables (PSU, stratum, weight)",2023,3544
-v2,8,"8 Complete design variables (PSU, stratum, weight)",2024,3294
-v2,8,"8 Complete design variables (PSU, stratum, weight)",Total,43375
-v2,9,9 Complete outcome and follow-up time,2009,1927
-v2,9,9 Complete outcome and follow-up time,2010,1581
-v2,9,9 Complete outcome and follow-up time,2011,1537
-v2,9,9 Complete outcome and follow-up time,2012,1619
-v2,9,9 Complete outcome and follow-up time,2013,1438
-v2,9,9 Complete outcome and follow-up time,2014,1614
-v2,9,9 Complete outcome and follow-up time,2015,3553
+v2,8,"8 Complete design variables (PSU, stratum, weight)",Total,23268
 v2,9,9 Complete outcome and follow-up time,2016,3144
 v2,9,9 Complete outcome and follow-up time,2017,3533
 v2,9,9 Complete outcome and follow-up time,2018,3414
@@ -149,16 +70,7 @@ v2,9,9 Complete outcome and follow-up time,2019,3322
 v2,9,9 Complete outcome and follow-up time,2020,2455
 v2,9,9 Complete outcome and follow-up time,2021,3684
 v2,9,9 Complete outcome and follow-up time,2022,3716
-v2,9,9 Complete outcome and follow-up time,2023,3544
-v2,9,9 Complete outcome and follow-up time,2024,3294
-v2,9,9 Complete outcome and follow-up time,Total,43375
-v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2009,1927
-v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2010,1581
-v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2011,1537
-v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2012,1619
-v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2013,1438
-v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2014,1614
-v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2015,3553
+v2,9,9 Complete outcome and follow-up time,Total,23268
 v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2016,3144
 v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2017,3533
 v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2018,3414
@@ -166,16 +78,7 @@ v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed)
 v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2020,2455
 v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2021,3684
 v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2022,3716
-v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2023,3544
-v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),2024,3294
-v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),Total,43375
-v2,11,11 Sensitivity analysis: complete propensity-score covariates,2009,1927
-v2,11,11 Sensitivity analysis: complete propensity-score covariates,2010,1581
-v2,11,11 Sensitivity analysis: complete propensity-score covariates,2011,1537
-v2,11,11 Sensitivity analysis: complete propensity-score covariates,2012,1619
-v2,11,11 Sensitivity analysis: complete propensity-score covariates,2013,1438
-v2,11,11 Sensitivity analysis: complete propensity-score covariates,2014,1614
-v2,11,11 Sensitivity analysis: complete propensity-score covariates,2015,3553
+v2,10,10 Analytic sample (missing mother tongue or work status multiply imputed),Total,23268
 v2,11,11 Sensitivity analysis: complete propensity-score covariates,2016,3144
 v2,11,11 Sensitivity analysis: complete propensity-score covariates,2017,3533
 v2,11,11 Sensitivity analysis: complete propensity-score covariates,2018,3414
@@ -183,9 +86,7 @@ v2,11,11 Sensitivity analysis: complete propensity-score covariates,2019,3322
 v2,11,11 Sensitivity analysis: complete propensity-score covariates,2020,1658
 v2,11,11 Sensitivity analysis: complete propensity-score covariates,2021,3446
 v2,11,11 Sensitivity analysis: complete propensity-score covariates,2022,3716
-v2,11,11 Sensitivity analysis: complete propensity-score covariates,2023,3544
-v2,11,11 Sensitivity analysis: complete propensity-score covariates,2024,3294
-v2,11,11 Sensitivity analysis: complete propensity-score covariates,Total,42340
+v2,11,11 Sensitivity analysis: complete propensity-score covariates,Total,22233
 v1 replication,1,1 Births in the 5 years before the interview (REC41),2016,21175
 v1 replication,1,1 Births in the 5 years before the interview (REC41),2017,21528
 v1 replication,1,1 Births in the 5 years before the interview (REC41),2018,23089

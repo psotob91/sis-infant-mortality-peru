@@ -1,5 +1,5 @@
 check,value
-(a) coefficients vs glm_weightit (max abs diff),9.63208401927318e-9
-(a) vcov ratio glm_weightit/mest (min),0.9999999349086801
-(a) vcov ratio glm_weightit/mest (max),0.9999999415832344
-(b) bread vs numDeriv (max rel diff),1.2171649247534051e-10
+(a) coefficients vs glm_weightit (max abs diff),3.519043278998879e-9
+(a) vcov ratio glm_weightit/mest (min),1.0000000023251803
+(a) vcov ratio glm_weightit/mest (max),1.0000000029027574
+(b) bread vs numDeriv (max rel diff),1.3227042981075973e-11

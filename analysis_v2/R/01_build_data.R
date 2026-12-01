@@ -1,4 +1,4 @@
-# analysis_v2 — step 1: read ENDES 2009-2024 modules (F2-22; 2016-2022 until 30 Nov 2026), build the analytic file, and record
+# analysis_v2 — step 1: read ENDES 2016-2022 modules, build the analytic file, and record
 # the selection flow (F2-05) together with a replication of the v1 flow (n = 95 644).
 #
 # Corrections implemented here:
@@ -52,11 +52,11 @@ yes <- function(x) !is.na(x) & x == 1
 tongue4 <- function(year, code) {
   case_when(
     is.na(code) ~ NA_character_,
-    year <= 2016 & code == 1 ~ "Spanish",
-    year <= 2016 & code == 2 ~ "Quechua",
-    year <= 2016 & code == 3 ~ "Aymara",
-    year <= 2016 & code == 4 ~ "Other native",
-    year <= 2016 & code == 5 ~ "Foreign",
+    year == 2016 & code == 1 ~ "Spanish",
+    year == 2016 & code == 2 ~ "Quechua",
+    year == 2016 & code == 3 ~ "Aymara",
+    year == 2016 & code == 4 ~ "Other native",
+    year == 2016 & code == 5 ~ "Foreign",
     year >= 2017 & code == 10 ~ "Spanish",
     year >= 2017 & code == 1 ~ "Quechua",
     year >= 2017 & code == 2 ~ "Aymara",
@@ -99,7 +99,7 @@ births <- births %>%
       tongue_detail %in% c("Spanish", "Quechua") ~ tongue_detail
     ), levels = c("Spanish", "Quechua", "Aymara/other native")),
     wealth_q = factor(v190, levels = 1:5, labels = c("Q1 (poorest)", "Q2", "Q3", "Q4", "Q5 (richest)")),
-    wealth_score = if_else(year <= 2017, v191 / 1e5, v191),   # harmonised scale (x1e5 in 2009-2017)
+    wealth_score = if_else(year %in% 2016:2017, v191 / 1e5, v191),   # harmonised scale
     multiple = case_when(b0 == 0 ~ 0, b0 > 0 ~ 1),
     male = case_when(b4 == 1 ~ 1, b4 == 2 ~ 0),
     parity = bord,
@@ -112,30 +112,18 @@ births <- births %>%
     # survey design (pooled): PSU = year-v021; strata = year-department-area for 2016-2017
     # (v022 is not the sampling stratum in those rounds) and year-v022 from 2018, as in v1.
     psu = paste0(year, "-", v021),
-    strata = if_else(year <= 2017,
+    strata = if_else(year %in% 2016:2017,
                      paste0(year, "-", region, "-", urban),
                      paste0(year, "-", v022)),
-    wt_v005 = v005 / 1e6,
-    # SIS eligibility regime (F2-20/F2-22): SISFOH poverty targeting until 2014; pregnant women and
-    # children under 5 without other insurance from DL 1164 (Dec 2013; DS 305-2014-EF from 2015)
-    era = if_else(year <= 2014, "2009-2014", "2015-2024")
+    wt_v005 = v005 / 1e6
   ) %>%
-  # 2012: V191 (and HV271 in RECH23) is truncated by INEI: scores below -99,999 are stored as
-  # missing, i.e. the whole poorest part of the distribution (all have V190 = 1, the INEI poorest
-  # quintile, which is complete). They are the lowest scores, so they are placed at the bottom of
-  # the 2012 ranking, tied at the mid-point of their block (proposal F2-23).
-  mutate(wealth_trunc = year == 2012 & is.na(wealth_score) & !is.na(v190) & v190 == 1) %>%
   group_by(year) %>%
   # within-round weighted percentile rank of the wealth score (comparable across rounds)
   mutate(wealth_rank = {
-    s <- if_else(wealth_trunc, -Inf, wealth_score)
-    o <- order(s); r <- rep(NA_real_, n())
-    ok <- !is.na(s) & !is.na(wt_v005)
+    o <- order(wealth_score); r <- rep(NA_real_, n())
+    ok <- !is.na(wealth_score) & !is.na(wt_v005)
     cw <- cumsum(ifelse(ok[o], wt_v005[o], 0)) / sum(wt_v005[ok])
-    r[o] <- cw
-    blk <- ok & wealth_trunc
-    if (any(blk)) r[blk] <- 0.5 * sum(wt_v005[blk]) / sum(wt_v005[ok])   # tied mid-rank of the block
-    r[!ok] <- NA; r
+    r[o] <- cw; r[!ok] <- NA; r
   }) %>%
   ungroup()
 
@@ -184,7 +172,7 @@ sample_v2_all <- reduce(steps_v2[1:9], function(d, f) f(d), .init = births)   # 
 
 # ---- 4. Replication of the v1 flow (target n = 95 644) ----------------------------------
 v1_yes <- c("Si", "Sí", "Yes")
-births_v1 <- births %>% filter(year %in% V1_YEARS) %>%   # v1 used 2016-2022 only
+births_v1 <- births %>%
   mutate(
     v1_edadg = case_when(
       v013_lab %in% c("De 15 a 19 años de edad", "15-19", "De 20 a 24 años de edad", "20-24",

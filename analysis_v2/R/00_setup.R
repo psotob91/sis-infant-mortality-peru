@@ -22,8 +22,7 @@ FIG_DIR <- here("analysis_v2", "figures")
 TAB_DIR <- here("analysis_v2", "tables")
 for (d in c(DATA_DIR, RES_DIR, FIG_DIR, TAB_DIR)) dir.create(d, showWarnings = FALSE, recursive = TRUE)
 
-YEARS <- 2009:2024        # F2-22 (2026-11-30): pooled 2009-2024; v1 used 2016-2022
-V1_YEARS <- 2016:2022
+YEARS <- 2016:2022
 SEED <- 20261130
 set.seed(SEED)
 
