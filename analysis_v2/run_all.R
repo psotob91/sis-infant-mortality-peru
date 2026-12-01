@@ -20,7 +20,8 @@ steps <- list(
   list(s = "analysis_v2/R/06_mi.R", env = c(MI_STAGE = "main")),   # PRIMARY: MI x design bootstrap
   list(s = "analysis_v2/R/06_mi.R", env = c(MI_STAGE = "preDU")),  # sensitivity: before DU 017-2019
   list(s = "analysis_v2/R/04_tables_figures.R"),  # results_v2/*.csv, analysis_v2/figures/*.png
-  list(s = "analysis_v2/R/05_decomposition.R")    # v1 -> v2, one correction at a time
+  list(s = "analysis_v2/R/05_decomposition.R"),   # v1 -> v2, one correction at a time
+  list(s = "analysis_v2/R/07_figures_journal.R")  # journal figures (forest, risks, balance, flow) + CSV
 )
 reports <- c("analysis_v2/supplement_methods.qmd", "analysis_v2/report_v1_vs_v2.qmd")
 

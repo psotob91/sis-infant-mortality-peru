@@ -34,6 +34,7 @@ and 1000 within each of the 5 imputations; `B_REPS`, `MI_M`, `N_CORES`).
 | `R/06_mi.R` | **primary analysis** (`MI_STAGE=main`): multiple imputation of mother tongue and work status (mice, m = 5), design bootstrap within each imputation, pooled-percentile intervals; `MI_STAGE=preDU`: sensitivity analysis with interviews before Emergency Decree 017-2019 (up to October 2019); `MI_STAGE=pilot` / `pool`: fraction of missing information / re-pool saved replicates | chat decisions 10 and 12, F2-18, F2-19 |
 | `R/04_tables_figures.R` | `results_v2/*.csv` (same layout as `results/`), English figures, Figure 1 flow diagram | R1-10, H16, F2-05 |
 | `R/05_decomposition.R` | from v1 to v2 one correction at a time, within the ≤ 12-month population | report |
+| `R/07_figures_journal.R` | journal figures in `figures/journal/` (PDF, TIFF 600 dpi, PNG 300 dpi): STROBE flow from `results_v2/flow.csv`, forest plot of RR and RD (primary and sensitivity analyses), cumulative risk, love plot, common support, weighted eCDF; CSV `forest_effects.csv`, `events_by_group.csv`, `balance_mi1.csv`, `positivity_balance.csv` | manuscript HPP version |
 | `supplement_methods.qmd` | supplementary methods (English) | F2-06 |
 | `report_v1_vs_v2.qmd` | v1 vs v2, number by number (Spanish) | |
 | `strobe_checklist.csv` | STROBE cross-sectional checklist; manuscript locations pending | F2-07 |

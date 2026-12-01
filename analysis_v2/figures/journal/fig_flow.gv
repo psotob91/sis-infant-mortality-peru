@@ -1,0 +1,19 @@
+digraph flow { graph [rankdir = TB, nodesep = 0.3, ranksep = 0.22, fontname = Arial, splines = ortho]
+node [shape = box, style = filled, fontname = Arial, fontsize = 9, width = 3.3, margin = "0.12,0.06", penwidth = 0.8]
+edge [arrowsize = 0.6, penwidth = 0.8]
+a [label = "Births in the 5 years before the interview,\nENDES 2016–2022\nn = 147,899", fillcolor = "white"]
+b [label = "Last live birth of each woman\nn = 128,027", fillcolor = "white"]
+c [label = "Last live birth aged 12 months or less\nat the interview (mother–child dyads)\nn = 28,389", fillcolor = "white"]
+d [label = "Eligible dyads, mother with SIS only\nor no health insurance\nn = 23,268", fillcolor = "white"]
+e [label = "Analytic sample (primary analysis)\nn = 23,268: SIS only 19,742; uninsured 3,526\nMother tongue or employment missing\n(2020–2021 telephone questionnaire),\nmultiply imputed: n = 1,035", fillcolor = "white"]
+x1 [label = "Not the last birth: n = 19,872", fillcolor = "#EEEEEE"]
+x2 [label = "Older than 12 months at the interview: n = 99,638", fillcolor = "#EEEEEE"]
+x3 [label = "Excluded: n = 5,121\l  Mother aged 12–14 years: 49\l  Foreign mother tongue: 44\l  Other or missing insurance: 5,028\l", fillcolor = "#EEEEEE"]
+s1 [label = "Sensitivity analysis:\ncomplete cases\nn = 22,233", fillcolor = "white"]
+s2 [label = "Sensitivity analysis: interviews\nbefore Emergency Decree 017-2019\n(up to October 2019), n = 12,845", fillcolor = "white"]
+x1 [width = 2.6] x2 [width = 2.6] x3 [width = 2.6] s1 [width = 1.9, style = "filled,dashed"] s2 [width = 2.6, style = "filled,dashed"]
+a -> b -> c -> d -> e
+a -> x1 b -> x2 c -> x3
+e -> s1 [style = dashed] e -> s2 [style = dashed]
+{rank = same; a; x1} {rank = same; b; x2} {rank = same; c; x3} {rank = same; s1; s2}
+}

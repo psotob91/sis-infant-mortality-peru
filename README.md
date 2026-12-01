@@ -47,6 +47,13 @@ The analysis uses the public microdata of the *Encuesta Demográfica y de Salud 
 [`v1.0.0`](https://github.com/psotob91/sis-infant-mortality-peru/releases/tag/v1.0.0) contains the
 code used for the submitted manuscript. Any later corrections will be published as new versions.
 
+[`v2.0.0`](https://github.com/psotob91/sis-infant-mortality-peru/releases/tag/v2.0.0) contains the
+corrected analysis in [`analysis_v2/`](analysis_v2/) (results in [`results_v2/`](results_v2/)): children aged
+12 months or less at the interview, ENDES 2016–2022, multiple imputation of the missing covariates with a
+design-based bootstrap, and sensitivity analyses (complete cases; interviews before Emergency Decree
+017-2019). The code of `v1.0.0` is kept unchanged in the repository root; every difference is explained in
+`analysis_v2/report_v1_vs_v2.qmd`.
+
 ## Contributions
 
 | Name | Affiliation | Role |
