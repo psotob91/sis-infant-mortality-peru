@@ -1,0 +1,10 @@
+year,survey_code,module_code,sav,url,status_in_catalog,module_code_source
+2009,238,71,RE516171,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/SPSS/238-Modulo71.zip,missing,"[C: supuesto por analogía; portal_modules.csv empieza en 2013]"
+2010,260,71,RE516171,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/SPSS/260-Modulo71.zip,missing,"[C: supuesto por analogía; portal_modules.csv empieza en 2013]"
+2011,290,71,RE516171,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/SPSS/290-Modulo71.zip,missing,"[C: supuesto por analogía; portal_modules.csv empieza en 2013]"
+2012,323,71,RE516171,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/SPSS/323-Modulo71.zip,missing,"[C: supuesto por analogía; portal_modules.csv empieza en 2013]"
+2013,407,71,RE516171,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/SPSS/407-Modulo71.zip,missing,config/portal_modules.csv
+2014,441,71,RE516171,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/SPSS/441-Modulo71.zip,missing,config/portal_modules.csv
+2015,504,71,RE516171,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/SPSS/504-Modulo71.zip,missing,config/portal_modules.csv
+2023,910,1635,RE516171,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/SPSS/910-Modulo1635.zip,missing,config/portal_modules.csv
+2024,968,1635,RE516171,https://proyectos.inei.gob.pe/iinei/srienaho/descarga/SPSS/968-Modulo1635.zip,missing,config/portal_modules.csv
