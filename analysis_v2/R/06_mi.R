@@ -86,7 +86,7 @@ if (STAGE == "pilot") {
 # Schomaker & Heumann 2018, Stat Med 37:2252-66), the RR on the log scale. Rubin's t intervals
 # (bootstrap variance within each imputation, Barnard-Rubin df) are kept as a comparison and give
 # the fraction of missing information.
-pool_mi <- function(per_point, per_boot, dfcom) {
+pool_mi <- function(per_point, per_boot, dfcom, suffix = "") {
   wv <- per_boot %>% group_by(imp, time) %>%
     summarise(across(c(risk0, risk1, logrr, rd), ~ sd(.x, na.rm = TRUE), .names = "se_{.col}"),
               n_ok = n(), .groups = "drop")
@@ -116,8 +116,8 @@ pool_mi <- function(per_point, per_boot, dfcom) {
               rd = rd_est, rd_lo = rd_plo, rd_hi = rd_phi,
               rr = exp(logrr), rr_lo = exp(logrr_lo), rr_hi = exp(logrr_hi),
               skew_logrr_boot = skew_logrr)
-  write_csv(per, file.path(RES_DIR, "mi_per_imputation.csv"))
-  write_csv(wide, file.path(RES_DIR, "effects_v2_mi.csv"))
+  write_csv(per, file.path(RES_DIR, paste0("mi_per_imputation", suffix, ".csv")))
+  write_csv(wide, file.path(RES_DIR, paste0("effects_v2_mi", suffix, ".csv")))
   invisible(wide)
 }
 
@@ -158,4 +158,41 @@ if (STAGE == "main") {
             file.path(RES_DIR, "mi_info.csv"))
   saveRDS(build_analysis(completed(imp, 1))$d, file.path(DATA_DIR, "analytic_v2_mi1.rds"))
   message("MI main done: m = ", MI_M, ", B = ", B_REPS, ", ", round(sum(minutes), 1), " min")
+}
+
+# ---- Sensitivity analysis before DU 017-2019 (investigator's chat decision 12) -----------------
+# Emergency Decree 017-2019 (28 November 2019) extended SIS affiliation to the whole uninsured
+# population. Same specification as the primary analysis, restricted to interviews before it.
+# The exact interview day (v016) is not in the 2018-2022 files, only the month (v008, CMC), so the
+# cut-off is conservative: interviews up to October 2019 (CMC 1438); November 2019 is excluded.
+# Before the DU there are no missing PS covariates (they come from the 2020-2021 telephone
+# questionnaire), so no imputation is needed and the analysis is the complete-data one with the
+# same design bootstrap and percentile intervals.
+PRE_DU_CMC <- 1438
+if (STAGE == "preDU") {
+  ds <- d0 %>% filter(v008 <= PRE_DU_CMC) %>% droplevels()
+  n_incomplete <- sum(is.na(ds$working) | is.na(ds$tongue))
+  if (n_incomplete > 0) stop("Missing PS covariates before the DU: impute as in the primary analysis")
+  A <- build_analysis(ds)
+  cl <- make_cluster(N_CORES)
+  per_point <- fit_once(A, A$d$wt_v005)$est %>% mutate(imp = 1)
+  bb <- run_boot(A, B_REPS, SEED, cl, label = "pre-DU bootstrap")
+  parallel::stopCluster(cl)
+  per_boot <- bb$boot %>% mutate(imp = 1)
+  pool_mi(per_point, per_boot, NA, suffix = "_preDU")
+  d12 <- with(ds, dead == 1 & !is.na(age_death_m) & age_death_m <= 11)
+  neo <- with(ds, dead == 1 & !is.na(age_death_m) & age_death_m == 0)
+  write_csv(tibble(cutoff = "interviews up to October 2019 (v008 <= 1438)", n = nrow(ds),
+                   n_excluded_nov2019_or_later = nrow(d0) - nrow(ds),
+                   years = paste(range(as.character(ds$year)), collapse = "-"),
+                   n_none = sum(ds$tto == 0), n_sis = sum(ds$tto == 1),
+                   neo_none = sum(neo & ds$tto == 0), neo_sis = sum(neo & ds$tto == 1),
+                   d12_none = sum(d12 & ds$tto == 0), d12_sis = sum(d12 & ds$tto == 1),
+                   n_incomplete_covariates = n_incomplete,
+                   B = B_REPS, successful = n_distinct(per_boot$rep),
+                   nonfinite_logrr_m1 = sum(!is.finite(per_boot$logrr[per_boot$time == 1])),
+                   nonfinite_logrr_m12 = sum(!is.finite(per_boot$logrr[per_boot$time == 12])),
+                   minutes = round(bb$minutes, 1)),
+            file.path(RES_DIR, "sensitivity_preDU_info.csv"))
+  message("pre-DU sensitivity done: n = ", nrow(ds), ", ", n_distinct(per_boot$rep), "/", B_REPS, " replicates")
 }

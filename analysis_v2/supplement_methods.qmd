@@ -26,6 +26,7 @@ flow <- rd("flow.csv"); miss <- rd("missing_by_year.csv")
 cc <- rd("effects_v2_full.csv"); km <- rd("km_weighted_v2.csv"); bi <- rd("bootstrap_info.csv")
 va <- rd("validation_aggregation.csv"); mi <- rd("effects_v2_mi.csv"); mii <- rd("mi_info.csv")
 mpi <- rd("mi_pilot_fmi.csv"); mmi <- rd("mi_missing_info.csv")
+du <- rd("effects_v2_mi_preDU.csv"); dui <- rd("sensitivity_preDU_info.csv")
 d <- readRDS(file.path(DATA_DIR, "sample_v2_before_cc.rds")) %>% mutate(year = factor(year))  # analytic sample
 A <- build_analysis(d); pm <- A$pm
 d1 <- readRDS(file.path(DATA_DIR, "analytic_v2_mi1.rds")); W <- readRDS(file.path(DATA_DIR, "weightit_v2_mi1.rds"))
@@ -143,6 +144,47 @@ The analytic sample has `r fmt(n_total)` children, `r fmt(nrow(pm))` person-mont
 ```{r tab-events}
 pm %>% group_by(Month = t) %>% summarise(`At risk` = n(), Deaths = sum(y)) %>%
   kable(caption = "Person-months at risk and deaths by month of age (both groups pooled)", format.args = list(big.mark = ","))
+```
+
+# SIS eligibility during 2016–2022 and the pre-DU sensitivity analysis
+
+Three norms define who could be affiliated to the SIS subsidised regime during the study period:
+
+* **Legislative Decree 1164** (published in El Peruano on 7 December 2013) extended the subsidised
+  regime to pregnant women up to the puerperium and to children aged 0–5 years without other
+  health insurance, beyond the poverty targeting of the household targeting system (SISFOH).
+* **Supreme Decree 305-2014-EF** set the calendar for the children: under 3 years from 1 January
+  2015 and under 5 years from 1 January 2016. Pregnant women were affiliated directly. All study
+  births (2016–2022) therefore fall under this regime.
+* **Emergency Decree 017-2019** (published on 28 November 2019) extended SIS affiliation to every
+  resident without health insurance, regardless of poverty classification.
+
+What "no health insurance" means therefore changes within the period. Before the Emergency
+Decree, an uninsured mother of a young child was eligible for SIS through her pregnancy or her
+child but had not enrolled (or was not reached by targeting). After it, anyone without insurance
+could enrol at any contact with the health system, so the mothers who remained uninsured at the
+interview are a more selected group (for example, informal workers who do not seek care, or
+people with private coverage they did not report). Because these selection mechanisms may
+differ, the primary specification was repeated in the interviews before the Emergency Decree
+(investigator's decision 12). The 2018–2022 files give only the month of the interview (`V008`,
+century-month code), not the day, so the cut-off is conservative: interviews up to October 2019;
+the `r fmt(dui$n_excluded_nov2019_or_later)` children interviewed from November 2019 were excluded.
+Before the Decree there are no missing propensity-score covariates (they come from the 2020–2021
+telephone questionnaire), so no imputation was needed; the model, the design bootstrap
+(`r fmt(dui$B)` replicates, `r fmt(dui$successful)` converged) and the percentile intervals are those of the
+primary analysis. The pre-DU sample has `r fmt(dui$n)` children (`r dui$years`): `r fmt(dui$n_none)` uninsured, with
+`r dui$neo_none` neonatal deaths and `r dui$d12_none` deaths before 12 months, and `r fmt(dui$n_sis)` SIS-only, with
+`r dui$neo_sis` and `r dui$d12_sis`. With so few deaths among the uninsured, `r dui$nonfinite_logrr_m1` bootstrap replicates
+at 1 month and `r dui$nonfinite_logrr_m12` at 12 months had a non-finite log RR (no death in that group in the
+replicate); they enter the percentiles as infinite values.
+
+```{r tab-du}
+du %>% filter(time %in% c(1, 6, 12)) %>%
+  transmute(Month = time,
+            `Risk none /1000` = sprintf("%.2f", 1000 * risk0), `Risk SIS /1000` = sprintf("%.2f", 1000 * risk1),
+            `RR (95% CI)` = sprintf("%.3f (%.3f to %.3f)", rr, rr_lo, rr_hi),
+            `RD /1000 (95% CI)` = sprintf("%.2f (%.2f to %.2f)", 1000 * rd, 1000 * rd_lo, 1000 * rd_hi)) %>%
+  kable(caption = "Sensitivity analysis: interviews before Emergency Decree 017-2019 (up to October 2019)")
 ```
 
 # Estimand and identification

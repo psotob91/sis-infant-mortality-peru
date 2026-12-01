@@ -60,6 +60,21 @@ s2 <- res_cc %>% transmute(
   `DR (IC95%) (por 1000 nacidos vivos)` = ci_txt(1000 * rd, 1000 * rd_lo, 1000 * rd_hi, 2))
 write.csv(s2, file.path(RES_DIR, "tableS2_effects_complete_cases.csv"), row.names = FALSE, na = "", fileEncoding = "UTF-8")
 
+# Table S4: sensitivity analysis before DU 017-2019 (interviews up to October 2019; decision 12)
+f_du <- file.path(RES_DIR, "effects_v2_mi_preDU.csv")
+if (file.exists(f_du)) {
+  inf_du <- read_csv(file.path(RES_DIR, "sensitivity_preDU_info.csv"), show_col_types = FALSE)
+  s4 <- read_csv(f_du, show_col_types = FALSE) %>% filter(time %in% c(1, 6, 12)) %>%
+    transmute(`Tiempo (meses)` = as.character(time),
+              `Riesgo (Tto = 0) (por 1000 nacidos vivos)` = r2(1000 * risk0),
+              `Riesgo (Tto = 1) (por 1000 nacidos vivos)` = r2(1000 * risk1),
+              `RR (IC95%)` = ci_txt(rr, rr_lo, rr_hi, 3),
+              `DR (IC95%) (por 1000 nacidos vivos)` = ci_txt(1000 * rd, 1000 * rd_lo, 1000 * rd_hi, 2),
+              n = inf_du$n, `Muertes neonatales sin seguro / SIS` = paste0(inf_du$neo_none, " / ", inf_du$neo_sis),
+              `Muertes < 12 m sin seguro / SIS` = paste0(inf_du$d12_none, " / ", inf_du$d12_sis))
+  write.csv(s4, file.path(RES_DIR, "tableS4_effects_preDU.csv"), row.names = FALSE, na = "", fileEncoding = "UTF-8")
+}
+
 # ---- Table 1 and crude outcomes (survey-weighted, by exposure) -----------------------------
 d <- d %>% mutate(
   group = factor(tto, levels = 0:1, labels = c("Ningún seguro", "Solo Seguro SIS")),

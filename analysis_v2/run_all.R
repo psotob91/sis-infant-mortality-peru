@@ -6,28 +6,33 @@
 #   ENDES_RAW  folder with the ENDES .SAV files, one sub-folder per year (default: boveda/datos/raw)
 #   B_REPS     bootstrap replicates (default 1000; per imputation in 06_mi.R)
 #   MI_M       number of imputations (06_mi.R, primary analysis)
-#   MI_STAGE   "main" (default) or "pilot" (fraction of missing information, von Hippel rule)
 #   N_CORES    parallel workers (default: cores - 1)
+# 06_mi.R also has MI_STAGE = "pilot" (fraction of missing information) and "pool" (re-pool saved
+# replicates); they are not part of the standard run.
 #
 # Each step runs in a fresh R session so that no object leaks from one step to the next.
 
-steps <- c(
-  "analysis_v2/R/01_build_data.R",     # analytic file, selection flow, v1 flow replication
-  "analysis_v2/R/02_missing.R",        # missing PS covariates (F2-02 figure; F2-09 complete cases)
-  "analysis_v2/R/validate_mest.R",     # M-estimation code vs glm_weightit (simulated outcomes)
-  "analysis_v2/R/03_estimate.R",       # complete cases (sensitivity): PS, IPW pooled logistic, bootstrap
-  "analysis_v2/R/06_mi.R",             # PRIMARY: multiple imputation x design bootstrap, Rubin's rules
-  "analysis_v2/R/04_tables_figures.R", # results_v2/*.csv, analysis_v2/figures/*.png
-  "analysis_v2/R/05_decomposition.R"   # v1 -> v2, one correction at a time
+steps <- list(
+  list(s = "analysis_v2/R/01_build_data.R"),      # analytic file, selection flow, v1 flow replication
+  list(s = "analysis_v2/R/02_missing.R"),         # missing PS covariates (reported before any effect)
+  list(s = "analysis_v2/R/validate_mest.R"),      # M-estimation code vs glm_weightit (simulated outcomes)
+  list(s = "analysis_v2/R/03_estimate.R"),        # complete cases (sensitivity)
+  list(s = "analysis_v2/R/06_mi.R", env = c(MI_STAGE = "main")),   # PRIMARY: MI x design bootstrap
+  list(s = "analysis_v2/R/06_mi.R", env = c(MI_STAGE = "preDU")),  # sensitivity: before DU 017-2019
+  list(s = "analysis_v2/R/04_tables_figures.R"),  # results_v2/*.csv, analysis_v2/figures/*.png
+  list(s = "analysis_v2/R/05_decomposition.R")    # v1 -> v2, one correction at a time
 )
 reports <- c("analysis_v2/supplement_methods.qmd", "analysis_v2/report_v1_vs_v2.qmd")
 
 rscript <- file.path(R.home("bin"), "Rscript")
-for (s in steps) {
-  message("\n=== ", s, " ===")
+for (st in steps) {
+  label <- paste(st$s, if (!is.null(st$env)) paste(names(st$env), st$env, sep = "=", collapse = " "))
+  message("\n=== ", label, " ===")
   t0 <- Sys.time()
-  status <- system2(rscript, s)
-  if (status != 0) stop("Step failed: ", s)
+  if (!is.null(st$env)) do.call(Sys.setenv, as.list(st$env))
+  status <- system2(rscript, st$s)
+  if (!is.null(st$env)) Sys.unsetenv(names(st$env))
+  if (status != 0) stop("Step failed: ", label)
   message("    done in ", round(as.numeric(difftime(Sys.time(), t0, units = "mins")), 1), " min")
 }
 for (r in reports) {

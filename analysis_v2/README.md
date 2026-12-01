@@ -31,7 +31,7 @@ and 1000 within each of the 5 imputations; `B_REPS`, `MI_M`, `N_CORES`).
 | `R/mest.R`, `R/validate_mest.R` | M-estimation (sandwich) for the IPW pooled logistic model, validated against `WeightIt::glm_weightit` | F2-01, F2-08 (comparison only) |
 | `R/estimate_fns.R` | shared estimation functions: person-month data, PS and ATT weights, pooled logistic hazard model, risks/RR/RD at 1–12 months, Rao–Wu design bootstrap | H1, H4, H6, H7, H8, H10, H11, H13, R1-07, F2-10–F2-16 |
 | `R/03_estimate.R` | complete-case analysis (sensitivity) with design bootstrap; M-estimation and weighted life table | F2-09 |
-| `R/06_mi.R` | **primary analysis**: multiple imputation of mother tongue and work status (mice, m = 5), design bootstrap within each imputation, Rubin's rules; `MI_STAGE=pilot` estimates the fraction of missing information | chat decision 10, F2-18 |
+| `R/06_mi.R` | **primary analysis** (`MI_STAGE=main`): multiple imputation of mother tongue and work status (mice, m = 5), design bootstrap within each imputation, pooled-percentile intervals; `MI_STAGE=preDU`: sensitivity analysis with interviews before Emergency Decree 017-2019 (up to October 2019); `MI_STAGE=pilot` / `pool`: fraction of missing information / re-pool saved replicates | chat decisions 10 and 12, F2-18, F2-19 |
 | `R/04_tables_figures.R` | `results_v2/*.csv` (same layout as `results/`), English figures, Figure 1 flow diagram | R1-10, H16, F2-05 |
 | `R/05_decomposition.R` | from v1 to v2 one correction at a time, within the ≤ 12-month population | report |
 | `supplement_methods.qmd` | supplementary methods (English) | F2-06 |
