@@ -43,6 +43,8 @@ Este informe documenta, para trazabilidad, cómo se pasa de las cifras de 2024 (
 forma parte del manuscrito. Por decisión del investigador (30 de noviembre de 2026), todo se
 reporta para la población de v2: niños con 12 meses cumplidos o menos en la entrevista. El análisis
 principal es el modelo corregido completo con imputación múltiple de las covariables perdidas.
+También se exploró ampliar el periodo a 2009-2024; se descartó por decisión del investigador
+(decisión 11 del chat, 1 de diciembre de 2026) y el periodo sigue siendo 2016-2022.
 
 # Resumen
 
