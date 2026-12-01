@@ -83,14 +83,14 @@ if (STAGE == "pilot") {
 
 # Pooling (F2-19): point estimate = mean of the per-imputation estimates (Rubin); 95% CI =
 # percentiles of the bootstrap replicates of all imputations pooled ("MI Boot pooled",
-# Schomaker & Heumann 2018, Stat Med 37:2252-66), the RR on the log scale. Rubin's t intervals
+# Schomaker & Heumann 2018, Stat Med 37:2252-66), the RR on the log scale. Rubin t intervals
 # (bootstrap variance within each imputation, Barnard-Rubin df) are kept as a comparison and give
-# the fraction of missing information.
-pool_mi <- function(per_point, per_boot, dfcom) {
-  wv <- per_boot %>% group_by(imp, time) %>%
+# the fraction of missing information. Done for the pooled analysis and for each era (F2-22).
+pool_one <- function(pp, pb, dfcom) {
+  wv <- pb %>% group_by(imp, time) %>%
     summarise(across(c(risk0, risk1, logrr, rd), ~ sd(.x, na.rm = TRUE), .names = "se_{.col}"),
               n_ok = n(), .groups = "drop")
-  per <- per_point %>% left_join(wv, by = c("imp", "time"))
+  per <- pp %>% left_join(wv, by = c("imp", "time"))
   rub <- per %>% group_by(time) %>% group_modify(function(x, k) {
     bind_rows(lapply(c("logrr", "rd", "risk0", "risk1"), function(v) {
       r <- rubin(x[[v]], x[[paste0("se_", v)]], df_com = dfcom)
@@ -99,7 +99,7 @@ pool_mi <- function(per_point, per_boot, dfcom) {
              lo = r[["est"]] - q * r[["se"]], hi = r[["est"]] + q * r[["se"]])
     }))
   }) %>% ungroup()
-  pct <- per_boot %>% group_by(time) %>%
+  pct <- pb %>% group_by(time) %>%
     summarise(across(c(risk0, risk1, logrr, rd),
                      list(plo = ~ quantile(.x, 0.025, na.rm = TRUE), phi = ~ quantile(.x, 0.975, na.rm = TRUE))),
               skew_logrr = mean((logrr - mean(logrr))^3) / sd(logrr)^3, .groups = "drop")
@@ -116,18 +116,66 @@ pool_mi <- function(per_point, per_boot, dfcom) {
               rd = rd_est, rd_lo = rd_plo, rd_hi = rd_phi,
               rr = exp(logrr), rr_lo = exp(logrr_lo), rr_hi = exp(logrr_hi),
               skew_logrr_boot = skew_logrr)
-  write_csv(per, file.path(RES_DIR, "mi_per_imputation.csv"))
-  write_csv(wide, file.path(RES_DIR, "effects_v2_mi.csv"))
-  invisible(wide)
+  list(per = per, wide = wide)
 }
 
+# Variance rule F2-21 (fixed before seeing the extended results): M-estimation (sandwich, Rubin)
+# only if (1) >= 50 neonatal deaths among the uninsured, (2) |skewness| of the bootstrap log RR at
+# 1 month < 0.3, and (3) sandwich and bootstrap SEs of the log RR (Rubin-combined, months 1 and 12)
+# differ by < 10 %; otherwise the design bootstrap with pooled-percentile intervals (F2-16, F2-19).
+apply_rule <- function(wide_boot, mest_per, n_neo_none, dfcom) {
+  mrub <- mest_per %>% group_by(time) %>% group_modify(function(x, k) {
+    rl <- rubin(x$logrr, x$se_logrr, df_com = dfcom); rd <- rubin(x$rd, x$se_rd, df_com = dfcom)
+    tibble(mest_logrr = rl[["est"]], mest_logrr_se = rl[["se"]], mest_logrr_df = rl[["df"]],
+           mest_rd = rd[["est"]], mest_rd_se = rd[["se"]], mest_rd_df = rd[["df"]])
+  }) %>% ungroup()
+  w <- wide_boot %>% left_join(mrub, by = "time") %>%
+    mutate(boot_rr_lo = rr_lo, boot_rr_hi = rr_hi, boot_rd_lo = rd_lo, boot_rd_hi = rd_hi,
+           mest_rr_lo = exp(mest_logrr - qt(0.975, mest_logrr_df) * mest_logrr_se),
+           mest_rr_hi = exp(mest_logrr + qt(0.975, mest_logrr_df) * mest_logrr_se),
+           mest_rd_lo = mest_rd - qt(0.975, mest_rd_df) * mest_rd_se,
+           mest_rd_hi = mest_rd + qt(0.975, mest_rd_df) * mest_rd_se)
+  se_ratio <- with(w[w$time %in% c(1, 12), ], mest_logrr_se / logrr_se_rubin)
+  cond <- tibble(
+    c1_neonatal_deaths_uninsured = n_neo_none, c1_ok = isTRUE(n_neo_none >= 50),
+    c2_skewness_logrr_m1 = w$skew_logrr_boot[w$time == 1], c2_ok = isTRUE(abs(w$skew_logrr_boot[w$time == 1]) < 0.3),
+    c3_se_ratio_m1 = se_ratio[1], c3_se_ratio_m12 = se_ratio[2], c3_ok = isTRUE(all(abs(se_ratio - 1) < 0.10)))
+  cond$method <- if (cond$c1_ok && cond$c2_ok && cond$c3_ok) "M-estimation (sandwich) + Rubin" else
+    "design bootstrap, pooled-percentile intervals"
+  if (startsWith(cond$method, "M-est")) {
+    w <- w %>% mutate(rr_lo = mest_rr_lo, rr_hi = mest_rr_hi, rd_lo = mest_rd_lo, rd_hi = mest_rd_hi,
+                      logrr_lo = log(rr_lo), logrr_hi = log(rr_hi))
+  }
+  list(wide = w %>% mutate(ci_method = cond$method), cond = cond)
+}
+
+pool_mi <- function(per_point, per_boot, dfcom, mest_per = NULL, n_neo_none = NA) {
+  res <- lapply(split(seq_len(nrow(per_point)), per_point$analysis), function(ix) {
+    a <- per_point$analysis[ix[1]]
+    pool_one(per_point[ix, ], per_boot[per_boot$analysis == a, ], dfcom)
+  })
+  per <- bind_rows(lapply(names(res), function(a) res[[a]]$per %>% mutate(analysis = a)))
+  write_csv(per, file.path(RES_DIR, "mi_per_imputation.csv"))
+  main <- res[["pooled"]]$wide
+  if (!is.null(mest_per)) {
+    r <- apply_rule(main, mest_per, n_neo_none, dfcom)
+    main <- r$wide
+    write_csv(r$cond, file.path(RES_DIR, "variance_rule_F2-21.csv"))
+  }
+  write_csv(main, file.path(RES_DIR, "effects_v2_mi.csv"))
+  eras <- bind_rows(lapply(setdiff(names(res), "pooled"), function(a) res[[a]]$wide %>% mutate(era = a)))
+  if (nrow(eras)) write_csv(eras, file.path(RES_DIR, "effects_v2_mi_by_era.csv"))
+  invisible(main)
+}
+
+n_neo_none <- sum(d0$tto == 0 & d0$dead == 1 & !is.na(d0$age_death_m) & d0$age_death_m == 0)
+
 if (STAGE == "pool") {   # re-pool from the saved replicates without refitting
-  f_pt <- file.path(DATA_DIR, "mi_point_estimates.rds")
-  per_point <- if (file.exists(f_pt)) readRDS(f_pt) else
-    read_csv(file.path(RES_DIR, "mi_per_imputation.csv"), show_col_types = FALSE) %>%
-      select(time, risk0, risk1, logrr, rd, imp)
+  per_point <- readRDS(file.path(DATA_DIR, "mi_point_estimates.rds"))
   per_boot <- readRDS(file.path(DATA_DIR, "mi_bootstrap_replicates.rds"))
-  pool_mi(per_point, per_boot, read_csv(file.path(RES_DIR, "mi_info.csv"), show_col_types = FALSE)$df_complete)
+  mest_per <- readRDS(file.path(DATA_DIR, "mi_mest_per_imputation.rds"))
+  pool_mi(per_point, per_boot, read_csv(file.path(RES_DIR, "mi_info.csv"), show_col_types = FALSE)$df_complete,
+          mest_per, n_neo_none)
   message("MI re-pooled from saved replicates.")
 }
 
@@ -136,26 +184,28 @@ if (STAGE == "main") {
   stopifnot(is.null(imp$loggedEvents))
   saveRDS(imp, file.path(DATA_DIR, "mice_main.rds"))
   cl <- make_cluster(N_CORES)
-  per_point <- list(); per_boot <- list(); minutes <- numeric(MI_M); dfcom <- NA
+  per_point <- list(); per_boot <- list(); mest_per <- list(); minutes <- numeric(MI_M); dfcom <- NA
   for (i in seq_len(MI_M)) {
-    A <- build_analysis(completed(imp, i))
-    pt <- fit_once(A, A$d$wt_v005)
-    per_point[[i]] <- pt$est %>% mutate(imp = i)
-    if (i == 1) saveRDS(pt$W, file.path(DATA_DIR, "weightit_v2_mi1.rds"))
-    bb <- run_boot(A, B_REPS, SEED + i, cl, label = paste0("imputation ", i, " bootstrap"))
+    A <- build_analysis(completed(imp, i)); E <- build_eras(A$d)
+    per_point[[i]] <- fit_all(A, E, A$d$wt_v005) %>% mutate(imp = i)
+    if (i == 1) saveRDS(fit_once(A, A$d$wt_v005)$W, file.path(DATA_DIR, "weightit_v2_mi1.rds"))
+    mest_per[[i]] <- mest_risks(A) %>% mutate(imp = i)
+    bb <- run_boot(A, B_REPS, SEED + i, cl, label = paste0("imputation ", i, " bootstrap"), E = E)
     per_boot[[i]] <- bb$boot %>% mutate(imp = i)
     minutes[i] <- bb$minutes
     dfcom <- length(unique(A$d$psu)) - length(unique(bb$strata$strata))
   }
   parallel::stopCluster(cl)
-  per_point <- bind_rows(per_point); per_boot <- bind_rows(per_boot)
+  per_point <- bind_rows(per_point); per_boot <- bind_rows(per_boot); mest_per <- bind_rows(mest_per)
   saveRDS(per_boot, file.path(DATA_DIR, "mi_bootstrap_replicates.rds"))
   saveRDS(per_point, file.path(DATA_DIR, "mi_point_estimates.rds"))
-  pool_mi(per_point, per_boot, dfcom)
+  saveRDS(mest_per, file.path(DATA_DIR, "mi_mest_per_imputation.rds"))
+  pb <- per_boot[per_boot$analysis == "pooled", ]
   write_csv(missing_info %>% mutate(m = MI_M, B_per_imputation = B_REPS,
-                                    successful = paste(tapply(per_boot$rep, per_boot$imp, function(x) length(unique(x))), collapse = ";"),
+                                    successful = paste(tapply(pb$rep, pb$imp, function(x) length(unique(x))), collapse = ";"),
                                     minutes_total = round(sum(minutes), 1), df_complete = dfcom, seed = SEED),
             file.path(RES_DIR, "mi_info.csv"))
+  pool_mi(per_point, per_boot, dfcom, mest_per, n_neo_none)
   saveRDS(build_analysis(completed(imp, 1))$d, file.path(DATA_DIR, "analytic_v2_mi1.rds"))
   message("MI main done: m = ", MI_M, ", B = ", B_REPS, ", ", round(sum(minutes), 1), " min")
 }

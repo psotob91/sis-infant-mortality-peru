@@ -22,6 +22,7 @@ Zc <- pm_design(rep(0:1, each = K), rep(0:(K - 1), 2))      # the 24 arm x month
 
 # Person-month structure for an analytic data set (one row per child).
 build_analysis <- function(d) {
+  d <- droplevels(d)                      # e.g. year levels absent from an era subset
   d$id <- seq_len(nrow(d))
   n_months <- with(d, case_when(dead == 1 & age_death_m <= 11 ~ age_death_m + 1,
                                 dead == 1 ~ 12, TRUE ~ pmin(age_m, 12)))
@@ -59,6 +60,17 @@ fit_once <- function(A, sw) {
        converged = f$converged)
 }
 
+# Era-specific analyses (F2-22, secondary): the same estimator fitted separately within each SIS
+# eligibility era (equivalent to interacting the era with every term of the PS and hazard models).
+build_eras <- function(d) {
+  lapply(split(seq_len(nrow(d)), d$era), function(idx) list(idx = idx, A = build_analysis(d[idx, ])))
+}
+fit_all <- function(A, E, sw) {
+  out <- fit_once(A, sw)$est %>% mutate(analysis = "pooled")
+  for (e in names(E)) out <- bind_rows(out, fit_once(E[[e]]$A, sw[E[[e]]$idx])$est %>% mutate(analysis = e))
+  out
+}
+
 # M-estimation (sandwich, clustered by PSU) risks, log RR and RD with delta-method SEs.
 mest_risks <- function(A) {
   d <- A$d
@@ -83,12 +95,14 @@ boot_strata <- function(d) {
 
 # Design bootstrap (F2-16): replicate weights built as surveybootstrap::bootstrap.estimates()
 # does (weights[index] * weight.scale); the estimator runs in parallel on a PSOCK cluster `cl`
-# where estimate_fns.R has been sourced. Returns replicate estimates.
-run_boot <- function(A, B, seed, cl, chunk = 50, label = "bootstrap") {
+# where estimate_fns.R has been sourced. With E (build_eras()), each replicate also re-fits the
+# era-specific analyses on the same replicate weights. Returns replicate estimates with a column
+# `analysis` ("pooled" or the era).
+run_boot <- function(A, B, seed, cl, chunk = 50, label = "bootstrap", E = NULL) {
   suppressPackageStartupMessages(library(surveybootstrap))
   bs <- boot_strata(A$d)
   dd <- A$d; dd$strata_boot <- bs$strata
-  parallel::clusterExport(cl, "A", envir = environment())
+  parallel::clusterExport(cl, c("A", "E"), envir = environment())
   set.seed(seed)
   t0 <- Sys.time(); out <- list()
   for (start in seq(1, B, by = chunk)) {
@@ -99,7 +113,7 @@ run_boot <- function(A, B, seed, cl, chunk = 50, label = "bootstrap") {
       sw <- numeric(nrow(dd)); sw[r$index] <- dd$wt_v005[r$index] * r$weight.scale; sw
     })
     worker <- function(j, sw_mat, start) {          # uses the A exported to each worker
-      o <- tryCatch(fit_once(A, sw_mat[, j])$est, error = function(e) NULL)
+      o <- tryCatch(fit_all(A, E, sw_mat[, j]), error = function(e) NULL)
       if (!is.null(o)) o$rep <- start + j - 1
       o
     }
