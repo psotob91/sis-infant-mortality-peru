@@ -29,8 +29,10 @@ authors:
   - family-names: Ugarte Ubilluz
     given-names: Oscar
     affiliation: "Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú"
-  - family-names: Rimache
+  - family-names: "Racchumí-Vela"
     given-names: Augusto
+    affiliation: "Instituto Nacional de Oftalmología Dr. Francisco Contreras Campos"
+    orcid: "https://orcid.org/0000-0001-7695-1978"
 repository-code: "https://github.com/psotob91/sis-infant-mortality-peru"
 license: MIT
 keywords:
