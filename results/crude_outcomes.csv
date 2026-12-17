@@ -1,8 +1,8 @@
 Characteristic,"Not affiliated to SIS during pregnancy
 n = 4497 (14.3%)","Affiliated to SIS during pregnancy
 n = 35916 (85.7%)"
-Died in the first month (b7 = 0),36 (1.0),228 (1.0)
-Died before 12 months (b7 <= 11),50 (1.5),347 (1.6)
+Died in the first month (b7 = 0),36 (1.04),228 (0.95)
+Died before 12 months (b7 <= 11),50 (1.49),347 (1.62)
 "Observation time (months, censored at 12)",,
 Mean ± SD,6.8 ± 3.5,6.5 ± 3.5
 Median (IQR),"7.0 (4.0, 10.0)","7.0 (4.0, 10.0)"

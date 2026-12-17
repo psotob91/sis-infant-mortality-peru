@@ -72,7 +72,7 @@ table1_and_outcomes <- function(d) {
     tab_p <- prop.table(survey::svytable(as.formula(paste0("~", var, "+group")), des), 2) * 100
     lv <- rownames(tab_n)
     lv <- lv[lv %in% rownames(tab_p)]
-    cell <- function(g) paste0(format(tab_n[lv, g], big.mark = ",", trim = TRUE), " (", fx(tab_p[lv, g], 1), ")")
+    cell <- function(g) paste0(format(tab_n[lv, g], big.mark = ",", trim = TRUE), " (", fx(tab_p[lv, g]), ")")
     bind_rows(tibble(Characteristic = label, a = "", b = ""), tibble(Characteristic = lv, a = cell(1), b = cell(2)))
   }
   cont_row <- function(var, label, k = 1) {
