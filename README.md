@@ -2,6 +2,7 @@
 
 [![check](https://github.com/psotob91/sis-infant-mortality-peru/actions/workflows/check.yaml/badge.svg)](https://github.com/psotob91/sis-infant-mortality-peru/actions/workflows/check.yaml)
 [![docker](https://github.com/psotob91/sis-infant-mortality-peru/actions/workflows/docker.yaml/badge.svg)](https://github.com/psotob91/sis-infant-mortality-peru/actions/workflows/docker.yaml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25330584.svg)](https://doi.org/10.5281/zenodo.25330584)
 [![Code licence: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 [![Results licence: CC BY 4.0](https://img.shields.io/badge/results-CC%20BY%204.0-blue.svg)](results/LICENSE.md)
 
@@ -167,8 +168,13 @@ Rscript tests/test_pipeline.R     # whole pipeline
 
 ## Cite
 
-Please cite the article and this code. The reference of the code is in [`CITATION.cff`](CITATION.cff) ("Cite this repository"
-on GitHub). Cite INEI as the source of the ENDES microdata.
+Please cite the article and this code. Each release of the code is archived in Zenodo:
+
+- Version 1.0.0, the one used in the article: <https://doi.org/10.5281/zenodo.25330585>
+- All versions (always resolves to the latest): <https://doi.org/10.5281/zenodo.25330584>
+
+The full reference is in [`CITATION.cff`](CITATION.cff) ("Cite this repository" on GitHub). Cite INEI as the source of
+the ENDES microdata.
 
 ## Contributions
 

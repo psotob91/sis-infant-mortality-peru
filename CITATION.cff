@@ -10,6 +10,14 @@ abstract: >-
 type: software
 version: 1.0.0
 date-released: 2026-12-17
+doi: 10.5281/zenodo.25330585
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25330585
+    description: "Version 1.0.0, archived in Zenodo"
+  - type: doi
+    value: 10.5281/zenodo.25330584
+    description: "All versions (concept DOI)"
 authors:
   - family-names: Soto-Becerra
     given-names: Percy
