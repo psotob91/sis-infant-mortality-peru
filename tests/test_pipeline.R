@@ -13,10 +13,16 @@ targets::tar_make(store = "_test/_targets")
 expected <- c(sub("\\.csv$", "", list.files("results", pattern = "\\.csv$")))
 made <- sub("\\.csv$", "", list.files("_test/results", pattern = "\\.csv$"))
 stopifnot(length(made) > 30, !length(setdiff(expected, made)),
-          length(list.files("_test/figures", pattern = "\\.(pdf|tiff|png)$")) == 18,
-          !length(targets::tar_outdated(store = "_test/_targets", callr_function = NULL)))
+          length(list.files("_test/figures", pattern = "\\.(pdf|tiff|png)$")) == 18)
 for (f in list.files("_test/results", pattern = "\\.csv$")) {
   ref <- file.path("results", f)
   if (file.exists(ref)) stopifnot(ncol(read.csv(ref)) == ncol(read.csv(file.path("_test/results", f))))
 }
+
+# A second run repeats nothing except `engine`, which always checks the versions of the packages.
+targets::tar_make(store = "_test/_targets")
+second <- targets::tar_progress(store = "_test/_targets")
+repeated <- setdiff(second$name[second$progress %in% c("completed", "dispatched", "errored")], "engine")
+if (length(repeated)) stop("Steps repeated without changes: ", paste(repeated, collapse = ", "))
+
 message("Pipeline test passed: ", length(made), " result files")
