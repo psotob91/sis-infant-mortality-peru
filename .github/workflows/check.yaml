@@ -23,7 +23,7 @@ jobs:
       - name: System libraries
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libcairo2-dev libcurl4-openssl-dev libfontconfig1-dev \
+          sudo apt-get install -y --no-install-recommends cmake libglpk-dev pandoc libcairo2-dev libcurl4-openssl-dev libfontconfig1-dev \
             libfreetype6-dev libfribidi-dev libharfbuzz-dev libjpeg-dev libnode-dev libpng-dev librsvg2-dev \
             libssl-dev libtiff-dev libwebp-dev libxml2-dev fonts-liberation
       - uses: r-lib/actions/setup-renv@v2

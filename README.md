@@ -36,6 +36,8 @@ Rscript data_acquisition/get_endes.R --download           # 2. source files from
 Rscript run.R --saved                                     # 3. analysis with the stored bootstrap replicates (minutes)
 ```
 
+On Linux, the packages also need the system libraries listed in the `Dockerfile`.
+
 Step 3 recomputes everything from the source files except the bootstrap, whose replicates are read from `results/replicates/`.
 To draw the replicates as well (about 2 hours on 7 cores; the same seed gives the same replicates with any number of cores):
 

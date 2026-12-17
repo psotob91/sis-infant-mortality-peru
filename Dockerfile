@@ -2,7 +2,7 @@
 FROM rocker/r-ver:4.6.0
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    cmake git pandoc libcairo2-dev libcurl4-openssl-dev libfontconfig1-dev libfreetype6-dev libfribidi-dev \
+    cmake git libglpk-dev pandoc libcairo2-dev libcurl4-openssl-dev libfontconfig1-dev libfreetype6-dev libfribidi-dev \
     libharfbuzz-dev libjpeg-dev libnode-dev libpng-dev librsvg2-dev libssl-dev libtiff-dev libwebp-dev \
     libxml2-dev zlib1g-dev fonts-liberation \
     && rm -rf /var/lib/apt/lists/*
