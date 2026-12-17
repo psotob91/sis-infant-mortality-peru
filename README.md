@@ -7,7 +7,7 @@
 
 R code, aggregated results and figures of the study:
 
-> Soto Becerra P, Espinola Sánchez M, Jumpa Santamaría M, Maguiña Quispe JL, Segundo Paredes J, Ugarte Ubilluz O.
+> Soto-Becerra P, Espinola Sánchez M, Jumpa Santamaría M, Maguiña Quispe JL, Segundo Paredes J, Ugarte Ubilluz O.
 > *Affiliation to Peru's subsidized Comprehensive Health Insurance (SIS) during pregnancy and neonatal and infant
 > mortality: a propensity score-weighted analysis of national surveys, 2010–2024.* Manuscript, 2026.
 
@@ -176,7 +176,7 @@ People who worked on the code:
 
 | Name | Contribution |
 |---|---|
-| [Percy Soto Becerra](https://orcid.org/0000-0001-5332-9254) | Author and maintainer of the R code |
+| [Percy Soto-Becerra](https://orcid.org/0000-0001-5332-9254) | Author and maintainer of the R code |
 | [Augusto Racchumí-Vela](https://orcid.org/0000-0001-7695-1978) | Data preparation |
 
 The code was written with the assistance of Claude Code (Anthropic), and was reviewed and validated by the authors.
@@ -184,7 +184,7 @@ The code was written with the assistance of Claude Code (Anthropic), and was rev
 ## Questions and errors
 
 If a result cannot be reproduced, [open an issue](https://github.com/psotob91/sis-infant-mortality-peru/issues) with the step
-that failed, the message and the output of `sessionInfo()`. Maintainer: [Percy Soto Becerra](https://github.com/psotob91),
+that failed, the message and the output of `sessionInfo()`. Maintainer: [Percy Soto-Becerra](https://github.com/psotob91),
 Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú.
 
 ## Licence

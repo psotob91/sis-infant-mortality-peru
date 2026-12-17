@@ -11,7 +11,7 @@ type: software
 version: 1.0.0
 date-released: 2026-12-17
 authors:
-  - family-names: Soto Becerra
+  - family-names: Soto-Becerra
     given-names: Percy
     affiliation: "Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú"
     orcid: "https://orcid.org/0000-0001-5332-9254"
