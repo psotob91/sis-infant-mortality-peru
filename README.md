@@ -8,7 +8,8 @@
 
 R code, aggregated results and figures of the study:
 
-> Soto-Becerra P, Espinola Sánchez M, Jumpa Santamaría M, Maguiña Quispe JL, Segundo Paredes J, Ugarte Ubilluz O.
+> Soto-Becerra P, Espinola Sánchez M, Racchumí-Vela A, Jumpa Santamaría M, Maguiña Quispe JL, Segundo Paredes J,
+> Ugarte Ubilluz O.
 > *Affiliation to Peru's subsidized Comprehensive Health Insurance (SIS) during pregnancy and neonatal and infant
 > mortality: a propensity score-weighted analysis of national surveys, 2010–2024.* Manuscript, 2026.
 
