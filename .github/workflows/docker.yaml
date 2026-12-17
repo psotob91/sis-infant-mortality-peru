@@ -1,0 +1,18 @@
+# Build the Docker image and run the unit tests in it, when the environment changes.
+name: docker
+on:
+  push:
+    branches: [main]
+    paths: [Dockerfile, .dockerignore, renv.lock, .github/workflows/docker.yaml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t sis-infant-mortality .
+      - run: docker run --rm sis-infant-mortality
+      - run: docker run --rm -e SIS_WORKERS=2 sis-infant-mortality Rscript tests/test_pipeline.R
