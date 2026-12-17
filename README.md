@@ -65,6 +65,7 @@ the list, because INEI sometimes replaces its files; see [`data_acquisition/READ
 - **Internet** for steps 1 and 2 only.
 
 The analysis with the survey files was run on Windows 10 (4 cores, 32 GB of memory). The tests run on Ubuntu 24.04 and in Docker.
+Not tested: macOS, and the analysis with the survey files on Linux or in Docker.
 
 ## Reproduce the analysis
 

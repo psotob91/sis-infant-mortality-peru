@@ -45,6 +45,10 @@ Every file in `results/` is written by the pipeline. In the files, `0` and `1` a
 with SIS during pregnancy. Suffixes of the limits: `_bc` bias-corrected percentile (the interval of the article), `_pct`
 percentile, `_mest` M-estimation (sandwich).
 
+**Units of the risks and risk differences.** They are per 1000 live births in `by_round.csv`, `risks_crude_design_att.csv`,
+`forest_effects.csv`, `table2_effects.csv` and `tableS1_effects.csv`. They are proportions in all the other files, including
+`effects.csv` and `replicates/`.
+
 | File | Content |
 |---|---|
 | `table1.csv`, `crude_outcomes.csv` | Characteristics, unadjusted outcomes and observation time by group |
