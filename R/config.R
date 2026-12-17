@@ -37,6 +37,7 @@ ENGINE_PACKAGES <- c("WeightIt", "rms", "survey", "surveybootstrap", "cobalt")
 #   SIS_OUT        folder that receives results/ and figures/              (default the repository)
 #   SIS_BOOTSTRAP  "run": draw the replicates (about 2 hours on 7 cores)
 #                  "saved": use the replicates stored in results/replicates (minutes)   (default run)
+#   SIS_REPLICATES folder with the stored replicates, for "saved"        (default results/replicates)
 #   SIS_B_MAIN     replicates of the primary window                        (default 2000)
 #   SIS_B_SENS     replicates of the windows of 23 and 35 months           (default 1000)
 #   SIS_WORKERS    parallel R processes                                    (default cores - 1)
@@ -46,6 +47,7 @@ run_settings <- function() {
   s <- list(raw_dir = env("SIS_RAW", file.path("data", "raw")),
             out_dir = env("SIS_OUT", "."),
             bootstrap = env("SIS_BOOTSTRAP", "run"),
+            replicates = env("SIS_REPLICATES", file.path("results", "replicates")),
             B_main = as.integer(env("SIS_B_MAIN", "2000")),
             B_sens = as.integer(env("SIS_B_SENS", "1000")),
             workers = as.integer(env("SIS_WORKERS", max(1, parallel::detectCores() - 1))),

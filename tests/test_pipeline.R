@@ -25,4 +25,10 @@ second <- targets::tar_progress(store = "_test/_targets")
 repeated <- setdiff(second$name[second$progress %in% c("completed", "dispatched", "errored")], "engine")
 if (length(repeated)) stop("Steps repeated without changes: ", paste(repeated, collapse = ", "))
 
+# With the stored replicates the results are the same.
+drawn <- tools::md5sum(list.files("_test/results", pattern = "\\.csv$", full.names = TRUE))
+Sys.setenv(SIS_BOOTSTRAP = "saved", SIS_REPLICATES = "_test/results/replicates")
+targets::tar_make(store = "_test/_targets")
+stopifnot(identical(drawn, tools::md5sum(names(drawn))))
+
 message("Pipeline test passed: ", length(made), " result files")

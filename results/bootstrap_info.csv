@@ -1,0 +1,4 @@
+window,B,successful,singleton_strata_merged,children_affected,type,strata,psu,seed,interval
+12,2000,2000,2,2,"Rao-Wu rescaled, surveybootstrap::rescaled.bootstrap.sample",year x department x area,year-V021,20261130,bias-corrected percentile (primary); percentile
+23,1000,1000,0,0,"Rao-Wu rescaled, surveybootstrap::rescaled.bootstrap.sample",year x department x area,year-V021,20261153,bias-corrected percentile (primary); percentile
+35,1000,1000,0,0,"Rao-Wu rescaled, surveybootstrap::rescaled.bootstrap.sample",year x department x area,year-V021,20261165,bias-corrected percentile (primary); percentile

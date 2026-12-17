@@ -1,0 +1,14 @@
+{
+  "window": 12,
+  "B": 2000,
+  "seed": 20261130,
+  "sample_sha256": "e79c630316b9ebe9e5fbf99d2fae23ca0f963e99d44f76ce1056beee41da9268",
+  "engine": {
+    "R": "4.6.0",
+    "WeightIt": "2.1.0",
+    "rms": "8.2.1",
+    "survey": "4.5",
+    "surveybootstrap": "0.0.3",
+    "cobalt": "5.0.0"
+  }
+}

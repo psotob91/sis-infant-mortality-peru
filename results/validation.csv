@@ -1,0 +1,6 @@
+check,value
+(a) coefficients vs glm_weightit (max abs diff),1.1013827627692763e-9
+(a) vcov ratio glm_weightit/mest (min),1.0000000008852925
+(a) vcov ratio glm_weightit/mest (max),1.00000000165894
+(b) bread vs numDeriv (max rel diff),1.3593121974212055e-10
+hazard model: 24-cell aggregated vs person-month fit (max abs coef diff),1.1425527191022411e-11

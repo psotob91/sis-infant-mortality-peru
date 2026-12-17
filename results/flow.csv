@@ -1,0 +1,529 @@
+version,step_no,step,year,n
+window 12,1,1 Births in the 5 years before the interview (REC41),2010,9281
+window 12,1,1 Births in the 5 years before the interview (REC41),2011,9146
+window 12,1,1 Births in the 5 years before the interview (REC41),2012,9620
+window 12,1,1 Births in the 5 years before the interview (REC41),2013,8983
+window 12,1,1 Births in the 5 years before the interview (REC41),2014,9610
+window 12,1,1 Births in the 5 years before the interview (REC41),2015,23821
+window 12,1,1 Births in the 5 years before the interview (REC41),2016,21175
+window 12,1,1 Births in the 5 years before the interview (REC41),2017,21528
+window 12,1,1 Births in the 5 years before the interview (REC41),2018,23089
+window 12,1,1 Births in the 5 years before the interview (REC41),2019,21154
+window 12,1,1 Births in the 5 years before the interview (REC41),2020,17242
+window 12,1,1 Births in the 5 years before the interview (REC41),2021,22100
+window 12,1,1 Births in the 5 years before the interview (REC41),2022,21611
+window 12,1,1 Births in the 5 years before the interview (REC41),2023,20840
+window 12,1,1 Births in the 5 years before the interview (REC41),2024,19751
+window 12,1,1 Births in the 5 years before the interview (REC41),Total,258951
+window 12,2,2 Last live birth (midx = 1),2010,7665
+window 12,2,2 Last live birth (midx = 1),2011,7561
+window 12,2,2 Last live birth (midx = 1),2012,8000
+window 12,2,2 Last live birth (midx = 1),2013,7539
+window 12,2,2 Last live birth (midx = 1),2014,8135
+window 12,2,2 Last live birth (midx = 1),2015,20215
+window 12,2,2 Last live birth (midx = 1),2016,18087
+window 12,2,2 Last live birth (midx = 1),2017,18513
+window 12,2,2 Last live birth (midx = 1),2018,19824
+window 12,2,2 Last live birth (midx = 1),2019,18401
+window 12,2,2 Last live birth (midx = 1),2020,15122
+window 12,2,2 Last live birth (midx = 1),2021,19181
+window 12,2,2 Last live birth (midx = 1),2022,18899
+window 12,2,2 Last live birth (midx = 1),2023,18435
+window 12,2,2 Last live birth (midx = 1),2024,17608
+window 12,2,2 Last live birth (midx = 1),Total,223185
+window 12,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2010,1855
+window 12,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2011,1809
+window 12,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2012,1945
+window 12,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2013,1790
+window 12,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2014,1992
+window 12,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2015,4578
+window 12,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2016,3945
+window 12,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2017,4393
+window 12,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2018,4303
+window 12,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2019,4142
+window 12,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2020,2902
+window 12,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2021,4371
+window 12,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2022,4333
+window 12,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2023,4258
+window 12,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),2024,3916
+window 12,3,3 Child aged 12 months or less at the interview (v008 - b3 <= 12),Total,50532
+window 12,4,4 Completed women's interview (v015 = 1),2010,1855
+window 12,4,4 Completed women's interview (v015 = 1),2011,1809
+window 12,4,4 Completed women's interview (v015 = 1),2012,1945
+window 12,4,4 Completed women's interview (v015 = 1),2013,1790
+window 12,4,4 Completed women's interview (v015 = 1),2014,1992
+window 12,4,4 Completed women's interview (v015 = 1),2015,4578
+window 12,4,4 Completed women's interview (v015 = 1),2016,3945
+window 12,4,4 Completed women's interview (v015 = 1),2017,4393
+window 12,4,4 Completed women's interview (v015 = 1),2018,4303
+window 12,4,4 Completed women's interview (v015 = 1),2019,4142
+window 12,4,4 Completed women's interview (v015 = 1),2020,2902
+window 12,4,4 Completed women's interview (v015 = 1),2021,4371
+window 12,4,4 Completed women's interview (v015 = 1),2022,4333
+window 12,4,4 Completed women's interview (v015 = 1),2023,4258
+window 12,4,4 Completed women's interview (v015 = 1),2024,3916
+window 12,4,4 Completed women's interview (v015 = 1),Total,50532
+window 12,5,5 Mother aged 15 or older (v012 >= 15),2010,1855
+window 12,5,5 Mother aged 15 or older (v012 >= 15),2011,1809
+window 12,5,5 Mother aged 15 or older (v012 >= 15),2012,1945
+window 12,5,5 Mother aged 15 or older (v012 >= 15),2013,1790
+window 12,5,5 Mother aged 15 or older (v012 >= 15),2014,1992
+window 12,5,5 Mother aged 15 or older (v012 >= 15),2015,4578
+window 12,5,5 Mother aged 15 or older (v012 >= 15),2016,3945
+window 12,5,5 Mother aged 15 or older (v012 >= 15),2017,4393
+window 12,5,5 Mother aged 15 or older (v012 >= 15),2018,4294
+window 12,5,5 Mother aged 15 or older (v012 >= 15),2019,4130
+window 12,5,5 Mother aged 15 or older (v012 >= 15),2020,2894
+window 12,5,5 Mother aged 15 or older (v012 >= 15),2021,4360
+window 12,5,5 Mother aged 15 or older (v012 >= 15),2022,4324
+window 12,5,5 Mother aged 15 or older (v012 >= 15),2023,4244
+window 12,5,5 Mother aged 15 or older (v012 >= 15),2024,3903
+window 12,5,5 Mother aged 15 or older (v012 >= 15),Total,50456
+window 12,6,6 Mother tongue not foreign (missing kept),2010,1852
+window 12,6,6 Mother tongue not foreign (missing kept),2011,1808
+window 12,6,6 Mother tongue not foreign (missing kept),2012,1943
+window 12,6,6 Mother tongue not foreign (missing kept),2013,1790
+window 12,6,6 Mother tongue not foreign (missing kept),2014,1992
+window 12,6,6 Mother tongue not foreign (missing kept),2015,4576
+window 12,6,6 Mother tongue not foreign (missing kept),2016,3942
+window 12,6,6 Mother tongue not foreign (missing kept),2017,4387
+window 12,6,6 Mother tongue not foreign (missing kept),2018,4285
+window 12,6,6 Mother tongue not foreign (missing kept),2019,4122
+window 12,6,6 Mother tongue not foreign (missing kept),2020,2891
+window 12,6,6 Mother tongue not foreign (missing kept),2021,4352
+window 12,6,6 Mother tongue not foreign (missing kept),2022,4317
+window 12,6,6 Mother tongue not foreign (missing kept),2023,4237
+window 12,6,6 Mother tongue not foreign (missing kept),2024,3901
+window 12,6,6 Mother tongue not foreign (missing kept),Total,50395
+window 12,7,7 SIS only or no insurance at the interview,2010,1581
+window 12,7,7 SIS only or no insurance at the interview,2011,1537
+window 12,7,7 SIS only or no insurance at the interview,2012,1619
+window 12,7,7 SIS only or no insurance at the interview,2013,1438
+window 12,7,7 SIS only or no insurance at the interview,2014,1614
+window 12,7,7 SIS only or no insurance at the interview,2015,3553
+window 12,7,7 SIS only or no insurance at the interview,2016,3144
+window 12,7,7 SIS only or no insurance at the interview,2017,3533
+window 12,7,7 SIS only or no insurance at the interview,2018,3414
+window 12,7,7 SIS only or no insurance at the interview,2019,3322
+window 12,7,7 SIS only or no insurance at the interview,2020,2455
+window 12,7,7 SIS only or no insurance at the interview,2021,3684
+window 12,7,7 SIS only or no insurance at the interview,2022,3716
+window 12,7,7 SIS only or no insurance at the interview,2023,3544
+window 12,7,7 SIS only or no insurance at the interview,2024,3294
+window 12,7,7 SIS only or no insurance at the interview,Total,41448
+window 12,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2010,1581
+window 12,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2011,1537
+window 12,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2012,1619
+window 12,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2013,1438
+window 12,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2014,1614
+window 12,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2015,3553
+window 12,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2016,3144
+window 12,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2017,3533
+window 12,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2018,3414
+window 12,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2019,3322
+window 12,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2020,1658
+window 12,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2021,3446
+window 12,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2022,3716
+window 12,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2023,3544
+window 12,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2024,3294
+window 12,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),Total,40413
+window 12,9,"9 Complete design variables (PSU, stratum, weight)",2010,1581
+window 12,9,"9 Complete design variables (PSU, stratum, weight)",2011,1537
+window 12,9,"9 Complete design variables (PSU, stratum, weight)",2012,1619
+window 12,9,"9 Complete design variables (PSU, stratum, weight)",2013,1438
+window 12,9,"9 Complete design variables (PSU, stratum, weight)",2014,1614
+window 12,9,"9 Complete design variables (PSU, stratum, weight)",2015,3553
+window 12,9,"9 Complete design variables (PSU, stratum, weight)",2016,3144
+window 12,9,"9 Complete design variables (PSU, stratum, weight)",2017,3533
+window 12,9,"9 Complete design variables (PSU, stratum, weight)",2018,3414
+window 12,9,"9 Complete design variables (PSU, stratum, weight)",2019,3322
+window 12,9,"9 Complete design variables (PSU, stratum, weight)",2020,1658
+window 12,9,"9 Complete design variables (PSU, stratum, weight)",2021,3446
+window 12,9,"9 Complete design variables (PSU, stratum, weight)",2022,3716
+window 12,9,"9 Complete design variables (PSU, stratum, weight)",2023,3544
+window 12,9,"9 Complete design variables (PSU, stratum, weight)",2024,3294
+window 12,9,"9 Complete design variables (PSU, stratum, weight)",Total,40413
+window 12,10,10 Complete outcome and follow-up time,2010,1581
+window 12,10,10 Complete outcome and follow-up time,2011,1537
+window 12,10,10 Complete outcome and follow-up time,2012,1619
+window 12,10,10 Complete outcome and follow-up time,2013,1438
+window 12,10,10 Complete outcome and follow-up time,2014,1614
+window 12,10,10 Complete outcome and follow-up time,2015,3553
+window 12,10,10 Complete outcome and follow-up time,2016,3144
+window 12,10,10 Complete outcome and follow-up time,2017,3533
+window 12,10,10 Complete outcome and follow-up time,2018,3414
+window 12,10,10 Complete outcome and follow-up time,2019,3322
+window 12,10,10 Complete outcome and follow-up time,2020,1658
+window 12,10,10 Complete outcome and follow-up time,2021,3446
+window 12,10,10 Complete outcome and follow-up time,2022,3716
+window 12,10,10 Complete outcome and follow-up time,2023,3544
+window 12,10,10 Complete outcome and follow-up time,2024,3294
+window 12,10,10 Complete outcome and follow-up time,Total,40413
+window 12,11,11 Complete propensity-score covariates (analytic sample),2010,1581
+window 12,11,11 Complete propensity-score covariates (analytic sample),2011,1537
+window 12,11,11 Complete propensity-score covariates (analytic sample),2012,1619
+window 12,11,11 Complete propensity-score covariates (analytic sample),2013,1438
+window 12,11,11 Complete propensity-score covariates (analytic sample),2014,1614
+window 12,11,11 Complete propensity-score covariates (analytic sample),2015,3553
+window 12,11,11 Complete propensity-score covariates (analytic sample),2016,3144
+window 12,11,11 Complete propensity-score covariates (analytic sample),2017,3533
+window 12,11,11 Complete propensity-score covariates (analytic sample),2018,3414
+window 12,11,11 Complete propensity-score covariates (analytic sample),2019,3322
+window 12,11,11 Complete propensity-score covariates (analytic sample),2020,1658
+window 12,11,11 Complete propensity-score covariates (analytic sample),2021,3446
+window 12,11,11 Complete propensity-score covariates (analytic sample),2022,3716
+window 12,11,11 Complete propensity-score covariates (analytic sample),2023,3544
+window 12,11,11 Complete propensity-score covariates (analytic sample),2024,3294
+window 12,11,11 Complete propensity-score covariates (analytic sample),Total,40413
+window 23,1,1 Births in the 5 years before the interview (REC41),2010,9281
+window 23,1,1 Births in the 5 years before the interview (REC41),2011,9146
+window 23,1,1 Births in the 5 years before the interview (REC41),2012,9620
+window 23,1,1 Births in the 5 years before the interview (REC41),2013,8983
+window 23,1,1 Births in the 5 years before the interview (REC41),2014,9610
+window 23,1,1 Births in the 5 years before the interview (REC41),2015,23821
+window 23,1,1 Births in the 5 years before the interview (REC41),2016,21175
+window 23,1,1 Births in the 5 years before the interview (REC41),2017,21528
+window 23,1,1 Births in the 5 years before the interview (REC41),2018,23089
+window 23,1,1 Births in the 5 years before the interview (REC41),2019,21154
+window 23,1,1 Births in the 5 years before the interview (REC41),2020,17242
+window 23,1,1 Births in the 5 years before the interview (REC41),2021,22100
+window 23,1,1 Births in the 5 years before the interview (REC41),2022,21611
+window 23,1,1 Births in the 5 years before the interview (REC41),2023,20840
+window 23,1,1 Births in the 5 years before the interview (REC41),2024,19751
+window 23,1,1 Births in the 5 years before the interview (REC41),Total,258951
+window 23,2,2 Last live birth (midx = 1),2010,7665
+window 23,2,2 Last live birth (midx = 1),2011,7561
+window 23,2,2 Last live birth (midx = 1),2012,8000
+window 23,2,2 Last live birth (midx = 1),2013,7539
+window 23,2,2 Last live birth (midx = 1),2014,8135
+window 23,2,2 Last live birth (midx = 1),2015,20215
+window 23,2,2 Last live birth (midx = 1),2016,18087
+window 23,2,2 Last live birth (midx = 1),2017,18513
+window 23,2,2 Last live birth (midx = 1),2018,19824
+window 23,2,2 Last live birth (midx = 1),2019,18401
+window 23,2,2 Last live birth (midx = 1),2020,15122
+window 23,2,2 Last live birth (midx = 1),2021,19181
+window 23,2,2 Last live birth (midx = 1),2022,18899
+window 23,2,2 Last live birth (midx = 1),2023,18435
+window 23,2,2 Last live birth (midx = 1),2024,17608
+window 23,2,2 Last live birth (midx = 1),Total,223185
+window 23,3,3 Child aged 23 months or less at the interview (v008 - b3 <= 23),2010,3538
+window 23,3,3 Child aged 23 months or less at the interview (v008 - b3 <= 23),2011,3389
+window 23,3,3 Child aged 23 months or less at the interview (v008 - b3 <= 23),2012,3620
+window 23,3,3 Child aged 23 months or less at the interview (v008 - b3 <= 23),2013,3389
+window 23,3,3 Child aged 23 months or less at the interview (v008 - b3 <= 23),2014,3718
+window 23,3,3 Child aged 23 months or less at the interview (v008 - b3 <= 23),2015,8966
+window 23,3,3 Child aged 23 months or less at the interview (v008 - b3 <= 23),2016,7723
+window 23,3,3 Child aged 23 months or less at the interview (v008 - b3 <= 23),2017,8470
+window 23,3,3 Child aged 23 months or less at the interview (v008 - b3 <= 23),2018,8340
+window 23,3,3 Child aged 23 months or less at the interview (v008 - b3 <= 23),2019,7866
+window 23,3,3 Child aged 23 months or less at the interview (v008 - b3 <= 23),2020,5818
+window 23,3,3 Child aged 23 months or less at the interview (v008 - b3 <= 23),2021,8278
+window 23,3,3 Child aged 23 months or less at the interview (v008 - b3 <= 23),2022,8077
+window 23,3,3 Child aged 23 months or less at the interview (v008 - b3 <= 23),2023,7918
+window 23,3,3 Child aged 23 months or less at the interview (v008 - b3 <= 23),2024,7531
+window 23,3,3 Child aged 23 months or less at the interview (v008 - b3 <= 23),Total,96641
+window 23,4,4 Completed women's interview (v015 = 1),2010,3538
+window 23,4,4 Completed women's interview (v015 = 1),2011,3389
+window 23,4,4 Completed women's interview (v015 = 1),2012,3620
+window 23,4,4 Completed women's interview (v015 = 1),2013,3389
+window 23,4,4 Completed women's interview (v015 = 1),2014,3718
+window 23,4,4 Completed women's interview (v015 = 1),2015,8966
+window 23,4,4 Completed women's interview (v015 = 1),2016,7723
+window 23,4,4 Completed women's interview (v015 = 1),2017,8470
+window 23,4,4 Completed women's interview (v015 = 1),2018,8340
+window 23,4,4 Completed women's interview (v015 = 1),2019,7866
+window 23,4,4 Completed women's interview (v015 = 1),2020,5818
+window 23,4,4 Completed women's interview (v015 = 1),2021,8278
+window 23,4,4 Completed women's interview (v015 = 1),2022,8077
+window 23,4,4 Completed women's interview (v015 = 1),2023,7918
+window 23,4,4 Completed women's interview (v015 = 1),2024,7531
+window 23,4,4 Completed women's interview (v015 = 1),Total,96641
+window 23,5,5 Mother aged 15 or older (v012 >= 15),2010,3538
+window 23,5,5 Mother aged 15 or older (v012 >= 15),2011,3389
+window 23,5,5 Mother aged 15 or older (v012 >= 15),2012,3620
+window 23,5,5 Mother aged 15 or older (v012 >= 15),2013,3389
+window 23,5,5 Mother aged 15 or older (v012 >= 15),2014,3718
+window 23,5,5 Mother aged 15 or older (v012 >= 15),2015,8966
+window 23,5,5 Mother aged 15 or older (v012 >= 15),2016,7723
+window 23,5,5 Mother aged 15 or older (v012 >= 15),2017,8470
+window 23,5,5 Mother aged 15 or older (v012 >= 15),2018,8330
+window 23,5,5 Mother aged 15 or older (v012 >= 15),2019,7852
+window 23,5,5 Mother aged 15 or older (v012 >= 15),2020,5808
+window 23,5,5 Mother aged 15 or older (v012 >= 15),2021,8265
+window 23,5,5 Mother aged 15 or older (v012 >= 15),2022,8067
+window 23,5,5 Mother aged 15 or older (v012 >= 15),2023,7900
+window 23,5,5 Mother aged 15 or older (v012 >= 15),2024,7517
+window 23,5,5 Mother aged 15 or older (v012 >= 15),Total,96552
+window 23,6,6 Mother tongue not foreign (missing kept),2010,3535
+window 23,6,6 Mother tongue not foreign (missing kept),2011,3387
+window 23,6,6 Mother tongue not foreign (missing kept),2012,3617
+window 23,6,6 Mother tongue not foreign (missing kept),2013,3389
+window 23,6,6 Mother tongue not foreign (missing kept),2014,3718
+window 23,6,6 Mother tongue not foreign (missing kept),2015,8964
+window 23,6,6 Mother tongue not foreign (missing kept),2016,7719
+window 23,6,6 Mother tongue not foreign (missing kept),2017,8459
+window 23,6,6 Mother tongue not foreign (missing kept),2018,8314
+window 23,6,6 Mother tongue not foreign (missing kept),2019,7839
+window 23,6,6 Mother tongue not foreign (missing kept),2020,5804
+window 23,6,6 Mother tongue not foreign (missing kept),2021,8248
+window 23,6,6 Mother tongue not foreign (missing kept),2022,8053
+window 23,6,6 Mother tongue not foreign (missing kept),2023,7884
+window 23,6,6 Mother tongue not foreign (missing kept),2024,7512
+window 23,6,6 Mother tongue not foreign (missing kept),Total,96442
+window 23,7,7 SIS only or no insurance at the interview,2010,3019
+window 23,7,7 SIS only or no insurance at the interview,2011,2866
+window 23,7,7 SIS only or no insurance at the interview,2012,2991
+window 23,7,7 SIS only or no insurance at the interview,2013,2780
+window 23,7,7 SIS only or no insurance at the interview,2014,2975
+window 23,7,7 SIS only or no insurance at the interview,2015,6940
+window 23,7,7 SIS only or no insurance at the interview,2016,6078
+window 23,7,7 SIS only or no insurance at the interview,2017,6710
+window 23,7,7 SIS only or no insurance at the interview,2018,6587
+window 23,7,7 SIS only or no insurance at the interview,2019,6295
+window 23,7,7 SIS only or no insurance at the interview,2020,4875
+window 23,7,7 SIS only or no insurance at the interview,2021,6978
+window 23,7,7 SIS only or no insurance at the interview,2022,6937
+window 23,7,7 SIS only or no insurance at the interview,2023,6620
+window 23,7,7 SIS only or no insurance at the interview,2024,6343
+window 23,7,7 SIS only or no insurance at the interview,Total,78994
+window 23,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2010,3019
+window 23,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2011,2866
+window 23,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2012,2991
+window 23,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2013,2780
+window 23,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2014,2975
+window 23,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2015,6939
+window 23,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2016,6078
+window 23,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2017,6710
+window 23,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2018,6587
+window 23,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2019,6295
+window 23,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2020,3133
+window 23,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2021,6489
+window 23,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2022,6937
+window 23,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2023,6620
+window 23,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2024,6343
+window 23,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),Total,76762
+window 23,9,"9 Complete design variables (PSU, stratum, weight)",2010,3019
+window 23,9,"9 Complete design variables (PSU, stratum, weight)",2011,2866
+window 23,9,"9 Complete design variables (PSU, stratum, weight)",2012,2991
+window 23,9,"9 Complete design variables (PSU, stratum, weight)",2013,2780
+window 23,9,"9 Complete design variables (PSU, stratum, weight)",2014,2975
+window 23,9,"9 Complete design variables (PSU, stratum, weight)",2015,6939
+window 23,9,"9 Complete design variables (PSU, stratum, weight)",2016,6078
+window 23,9,"9 Complete design variables (PSU, stratum, weight)",2017,6710
+window 23,9,"9 Complete design variables (PSU, stratum, weight)",2018,6587
+window 23,9,"9 Complete design variables (PSU, stratum, weight)",2019,6295
+window 23,9,"9 Complete design variables (PSU, stratum, weight)",2020,3133
+window 23,9,"9 Complete design variables (PSU, stratum, weight)",2021,6489
+window 23,9,"9 Complete design variables (PSU, stratum, weight)",2022,6937
+window 23,9,"9 Complete design variables (PSU, stratum, weight)",2023,6620
+window 23,9,"9 Complete design variables (PSU, stratum, weight)",2024,6343
+window 23,9,"9 Complete design variables (PSU, stratum, weight)",Total,76762
+window 23,10,10 Complete outcome and follow-up time,2010,3019
+window 23,10,10 Complete outcome and follow-up time,2011,2866
+window 23,10,10 Complete outcome and follow-up time,2012,2991
+window 23,10,10 Complete outcome and follow-up time,2013,2780
+window 23,10,10 Complete outcome and follow-up time,2014,2975
+window 23,10,10 Complete outcome and follow-up time,2015,6939
+window 23,10,10 Complete outcome and follow-up time,2016,6078
+window 23,10,10 Complete outcome and follow-up time,2017,6710
+window 23,10,10 Complete outcome and follow-up time,2018,6587
+window 23,10,10 Complete outcome and follow-up time,2019,6295
+window 23,10,10 Complete outcome and follow-up time,2020,3133
+window 23,10,10 Complete outcome and follow-up time,2021,6489
+window 23,10,10 Complete outcome and follow-up time,2022,6937
+window 23,10,10 Complete outcome and follow-up time,2023,6620
+window 23,10,10 Complete outcome and follow-up time,2024,6343
+window 23,10,10 Complete outcome and follow-up time,Total,76762
+window 23,11,11 Complete propensity-score covariates (analytic sample),2010,3019
+window 23,11,11 Complete propensity-score covariates (analytic sample),2011,2866
+window 23,11,11 Complete propensity-score covariates (analytic sample),2012,2991
+window 23,11,11 Complete propensity-score covariates (analytic sample),2013,2780
+window 23,11,11 Complete propensity-score covariates (analytic sample),2014,2975
+window 23,11,11 Complete propensity-score covariates (analytic sample),2015,6939
+window 23,11,11 Complete propensity-score covariates (analytic sample),2016,6078
+window 23,11,11 Complete propensity-score covariates (analytic sample),2017,6710
+window 23,11,11 Complete propensity-score covariates (analytic sample),2018,6587
+window 23,11,11 Complete propensity-score covariates (analytic sample),2019,6295
+window 23,11,11 Complete propensity-score covariates (analytic sample),2020,3133
+window 23,11,11 Complete propensity-score covariates (analytic sample),2021,6489
+window 23,11,11 Complete propensity-score covariates (analytic sample),2022,6937
+window 23,11,11 Complete propensity-score covariates (analytic sample),2023,6620
+window 23,11,11 Complete propensity-score covariates (analytic sample),2024,6343
+window 23,11,11 Complete propensity-score covariates (analytic sample),Total,76762
+window 35,1,1 Births in the 5 years before the interview (REC41),2010,9281
+window 35,1,1 Births in the 5 years before the interview (REC41),2011,9146
+window 35,1,1 Births in the 5 years before the interview (REC41),2012,9620
+window 35,1,1 Births in the 5 years before the interview (REC41),2013,8983
+window 35,1,1 Births in the 5 years before the interview (REC41),2014,9610
+window 35,1,1 Births in the 5 years before the interview (REC41),2015,23821
+window 35,1,1 Births in the 5 years before the interview (REC41),2016,21175
+window 35,1,1 Births in the 5 years before the interview (REC41),2017,21528
+window 35,1,1 Births in the 5 years before the interview (REC41),2018,23089
+window 35,1,1 Births in the 5 years before the interview (REC41),2019,21154
+window 35,1,1 Births in the 5 years before the interview (REC41),2020,17242
+window 35,1,1 Births in the 5 years before the interview (REC41),2021,22100
+window 35,1,1 Births in the 5 years before the interview (REC41),2022,21611
+window 35,1,1 Births in the 5 years before the interview (REC41),2023,20840
+window 35,1,1 Births in the 5 years before the interview (REC41),2024,19751
+window 35,1,1 Births in the 5 years before the interview (REC41),Total,258951
+window 35,2,2 Last live birth (midx = 1),2010,7665
+window 35,2,2 Last live birth (midx = 1),2011,7561
+window 35,2,2 Last live birth (midx = 1),2012,8000
+window 35,2,2 Last live birth (midx = 1),2013,7539
+window 35,2,2 Last live birth (midx = 1),2014,8135
+window 35,2,2 Last live birth (midx = 1),2015,20215
+window 35,2,2 Last live birth (midx = 1),2016,18087
+window 35,2,2 Last live birth (midx = 1),2017,18513
+window 35,2,2 Last live birth (midx = 1),2018,19824
+window 35,2,2 Last live birth (midx = 1),2019,18401
+window 35,2,2 Last live birth (midx = 1),2020,15122
+window 35,2,2 Last live birth (midx = 1),2021,19181
+window 35,2,2 Last live birth (midx = 1),2022,18899
+window 35,2,2 Last live birth (midx = 1),2023,18435
+window 35,2,2 Last live birth (midx = 1),2024,17608
+window 35,2,2 Last live birth (midx = 1),Total,223185
+window 35,3,3 Child aged 35 months or less at the interview (v008 - b3 <= 35),2010,5105
+window 35,3,3 Child aged 35 months or less at the interview (v008 - b3 <= 35),2011,5068
+window 35,3,3 Child aged 35 months or less at the interview (v008 - b3 <= 35),2012,5333
+window 35,3,3 Child aged 35 months or less at the interview (v008 - b3 <= 35),2013,4939
+window 35,3,3 Child aged 35 months or less at the interview (v008 - b3 <= 35),2014,5308
+window 35,3,3 Child aged 35 months or less at the interview (v008 - b3 <= 35),2015,13363
+window 35,3,3 Child aged 35 months or less at the interview (v008 - b3 <= 35),2016,11619
+window 35,3,3 Child aged 35 months or less at the interview (v008 - b3 <= 35),2017,12261
+window 35,3,3 Child aged 35 months or less at the interview (v008 - b3 <= 35),2018,12497
+window 35,3,3 Child aged 35 months or less at the interview (v008 - b3 <= 35),2019,11670
+window 35,3,3 Child aged 35 months or less at the interview (v008 - b3 <= 35),2020,9169
+window 35,3,3 Child aged 35 months or less at the interview (v008 - b3 <= 35),2021,12181
+window 35,3,3 Child aged 35 months or less at the interview (v008 - b3 <= 35),2022,11938
+window 35,3,3 Child aged 35 months or less at the interview (v008 - b3 <= 35),2023,11538
+window 35,3,3 Child aged 35 months or less at the interview (v008 - b3 <= 35),2024,11213
+window 35,3,3 Child aged 35 months or less at the interview (v008 - b3 <= 35),Total,143202
+window 35,4,4 Completed women's interview (v015 = 1),2010,5105
+window 35,4,4 Completed women's interview (v015 = 1),2011,5068
+window 35,4,4 Completed women's interview (v015 = 1),2012,5333
+window 35,4,4 Completed women's interview (v015 = 1),2013,4939
+window 35,4,4 Completed women's interview (v015 = 1),2014,5308
+window 35,4,4 Completed women's interview (v015 = 1),2015,13363
+window 35,4,4 Completed women's interview (v015 = 1),2016,11619
+window 35,4,4 Completed women's interview (v015 = 1),2017,12261
+window 35,4,4 Completed women's interview (v015 = 1),2018,12497
+window 35,4,4 Completed women's interview (v015 = 1),2019,11670
+window 35,4,4 Completed women's interview (v015 = 1),2020,9169
+window 35,4,4 Completed women's interview (v015 = 1),2021,12181
+window 35,4,4 Completed women's interview (v015 = 1),2022,11938
+window 35,4,4 Completed women's interview (v015 = 1),2023,11538
+window 35,4,4 Completed women's interview (v015 = 1),2024,11213
+window 35,4,4 Completed women's interview (v015 = 1),Total,143202
+window 35,5,5 Mother aged 15 or older (v012 >= 15),2010,5105
+window 35,5,5 Mother aged 15 or older (v012 >= 15),2011,5068
+window 35,5,5 Mother aged 15 or older (v012 >= 15),2012,5333
+window 35,5,5 Mother aged 15 or older (v012 >= 15),2013,4939
+window 35,5,5 Mother aged 15 or older (v012 >= 15),2014,5308
+window 35,5,5 Mother aged 15 or older (v012 >= 15),2015,13363
+window 35,5,5 Mother aged 15 or older (v012 >= 15),2016,11619
+window 35,5,5 Mother aged 15 or older (v012 >= 15),2017,12261
+window 35,5,5 Mother aged 15 or older (v012 >= 15),2018,12486
+window 35,5,5 Mother aged 15 or older (v012 >= 15),2019,11655
+window 35,5,5 Mother aged 15 or older (v012 >= 15),2020,9159
+window 35,5,5 Mother aged 15 or older (v012 >= 15),2021,12168
+window 35,5,5 Mother aged 15 or older (v012 >= 15),2022,11928
+window 35,5,5 Mother aged 15 or older (v012 >= 15),2023,11520
+window 35,5,5 Mother aged 15 or older (v012 >= 15),2024,11199
+window 35,5,5 Mother aged 15 or older (v012 >= 15),Total,143111
+window 35,6,6 Mother tongue not foreign (missing kept),2010,5101
+window 35,6,6 Mother tongue not foreign (missing kept),2011,5064
+window 35,6,6 Mother tongue not foreign (missing kept),2012,5330
+window 35,6,6 Mother tongue not foreign (missing kept),2013,4938
+window 35,6,6 Mother tongue not foreign (missing kept),2014,5308
+window 35,6,6 Mother tongue not foreign (missing kept),2015,13360
+window 35,6,6 Mother tongue not foreign (missing kept),2016,11613
+window 35,6,6 Mother tongue not foreign (missing kept),2017,12241
+window 35,6,6 Mother tongue not foreign (missing kept),2018,12462
+window 35,6,6 Mother tongue not foreign (missing kept),2019,11642
+window 35,6,6 Mother tongue not foreign (missing kept),2020,9152
+window 35,6,6 Mother tongue not foreign (missing kept),2021,12146
+window 35,6,6 Mother tongue not foreign (missing kept),2022,11905
+window 35,6,6 Mother tongue not foreign (missing kept),2023,11499
+window 35,6,6 Mother tongue not foreign (missing kept),2024,11190
+window 35,6,6 Mother tongue not foreign (missing kept),Total,142951
+window 35,7,7 SIS only or no insurance at the interview,2010,4337
+window 35,7,7 SIS only or no insurance at the interview,2011,4237
+window 35,7,7 SIS only or no insurance at the interview,2012,4375
+window 35,7,7 SIS only or no insurance at the interview,2013,4065
+window 35,7,7 SIS only or no insurance at the interview,2014,4267
+window 35,7,7 SIS only or no insurance at the interview,2015,10292
+window 35,7,7 SIS only or no insurance at the interview,2016,9046
+window 35,7,7 SIS only or no insurance at the interview,2017,9580
+window 35,7,7 SIS only or no insurance at the interview,2018,9781
+window 35,7,7 SIS only or no insurance at the interview,2019,9263
+window 35,7,7 SIS only or no insurance at the interview,2020,7583
+window 35,7,7 SIS only or no insurance at the interview,2021,10207
+window 35,7,7 SIS only or no insurance at the interview,2022,10116
+window 35,7,7 SIS only or no insurance at the interview,2023,9686
+window 35,7,7 SIS only or no insurance at the interview,2024,9431
+window 35,7,7 SIS only or no insurance at the interview,Total,116266
+window 35,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2010,4337
+window 35,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2011,4237
+window 35,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2012,4375
+window 35,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2013,4065
+window 35,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2014,4267
+window 35,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2015,10291
+window 35,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2016,9046
+window 35,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2017,9580
+window 35,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2018,9781
+window 35,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2019,9263
+window 35,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2020,4677
+window 35,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2021,9487
+window 35,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2022,10116
+window 35,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2023,9686
+window 35,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),2024,9431
+window 35,8,8 SIS affiliation during pregnancy recorded (S413; not asked by telephone in 2020-2021),Total,112639
+window 35,9,"9 Complete design variables (PSU, stratum, weight)",2010,4337
+window 35,9,"9 Complete design variables (PSU, stratum, weight)",2011,4237
+window 35,9,"9 Complete design variables (PSU, stratum, weight)",2012,4375
+window 35,9,"9 Complete design variables (PSU, stratum, weight)",2013,4065
+window 35,9,"9 Complete design variables (PSU, stratum, weight)",2014,4267
+window 35,9,"9 Complete design variables (PSU, stratum, weight)",2015,10291
+window 35,9,"9 Complete design variables (PSU, stratum, weight)",2016,9046
+window 35,9,"9 Complete design variables (PSU, stratum, weight)",2017,9580
+window 35,9,"9 Complete design variables (PSU, stratum, weight)",2018,9781
+window 35,9,"9 Complete design variables (PSU, stratum, weight)",2019,9263
+window 35,9,"9 Complete design variables (PSU, stratum, weight)",2020,4677
+window 35,9,"9 Complete design variables (PSU, stratum, weight)",2021,9487
+window 35,9,"9 Complete design variables (PSU, stratum, weight)",2022,10116
+window 35,9,"9 Complete design variables (PSU, stratum, weight)",2023,9686
+window 35,9,"9 Complete design variables (PSU, stratum, weight)",2024,9431
+window 35,9,"9 Complete design variables (PSU, stratum, weight)",Total,112639
+window 35,10,10 Complete outcome and follow-up time,2010,4337
+window 35,10,10 Complete outcome and follow-up time,2011,4237
+window 35,10,10 Complete outcome and follow-up time,2012,4375
+window 35,10,10 Complete outcome and follow-up time,2013,4065
+window 35,10,10 Complete outcome and follow-up time,2014,4267
+window 35,10,10 Complete outcome and follow-up time,2015,10291
+window 35,10,10 Complete outcome and follow-up time,2016,9046
+window 35,10,10 Complete outcome and follow-up time,2017,9580
+window 35,10,10 Complete outcome and follow-up time,2018,9781
+window 35,10,10 Complete outcome and follow-up time,2019,9263
+window 35,10,10 Complete outcome and follow-up time,2020,4677
+window 35,10,10 Complete outcome and follow-up time,2021,9487
+window 35,10,10 Complete outcome and follow-up time,2022,10116
+window 35,10,10 Complete outcome and follow-up time,2023,9686
+window 35,10,10 Complete outcome and follow-up time,2024,9431
+window 35,10,10 Complete outcome and follow-up time,Total,112639
+window 35,11,11 Complete propensity-score covariates (analytic sample),2010,4337
+window 35,11,11 Complete propensity-score covariates (analytic sample),2011,4237
+window 35,11,11 Complete propensity-score covariates (analytic sample),2012,4375
+window 35,11,11 Complete propensity-score covariates (analytic sample),2013,4065
+window 35,11,11 Complete propensity-score covariates (analytic sample),2014,4267
+window 35,11,11 Complete propensity-score covariates (analytic sample),2015,10291
+window 35,11,11 Complete propensity-score covariates (analytic sample),2016,9046
+window 35,11,11 Complete propensity-score covariates (analytic sample),2017,9580
+window 35,11,11 Complete propensity-score covariates (analytic sample),2018,9781
+window 35,11,11 Complete propensity-score covariates (analytic sample),2019,9263
+window 35,11,11 Complete propensity-score covariates (analytic sample),2020,4677
+window 35,11,11 Complete propensity-score covariates (analytic sample),2021,9487
+window 35,11,11 Complete propensity-score covariates (analytic sample),2022,10116
+window 35,11,11 Complete propensity-score covariates (analytic sample),2023,9686
+window 35,11,11 Complete propensity-score covariates (analytic sample),2024,9431
+window 35,11,11 Complete propensity-score covariates (analytic sample),Total,112639

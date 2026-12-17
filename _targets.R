@@ -33,7 +33,8 @@ bootstrap_targets <- if (cfg$bootstrap == "run") list(
   tar_target(saved23, save_replicates(batch23, 23, B_sens, SEED + 23, sets23[[1]]$d, rep_dir), format = "file"),
   tar_target(saved35, save_replicates(batch35, 35, B_sens, SEED + 35, sets35[[1]]$d, rep_dir), format = "file")
 ) else {
-  stored <- function(w) file.path("results", "replicates", paste0("bootstrap_w", w, c(".csv.gz", ".json")))
+  stored <- function(w) substitute(file.path(DIR, paste0("bootstrap_w", W, c(".csv.gz", ".json"))),
+                                   list(DIR = cfg$replicates, W = w))
   list(
     tar_target_raw("saved12", stored(12), format = "file"),
     tar_target_raw("saved23", stored(23), format = "file"),
