@@ -4,7 +4,7 @@ R code, aggregated results and figures of the study:
 
 > Soto Becerra P, Espinola Sánchez M, Jumpa Santamaría M, Maguiña Quispe JL, Segundo Paredes J, Ugarte Ubilluz O.
 > *Affiliation to Peru's subsidized Comprehensive Health Insurance (SIS) during pregnancy and neonatal and infant
-> mortality: a propensity score-weighted analysis of national surveys, 2010–2024.* Manuscript under review.
+> mortality: a propensity score-weighted analysis of national surveys, 2010–2024.* Manuscript, 2026.
 
 The study estimates the effect of maternal affiliation to the *Seguro Integral de Salud* (SIS) during pregnancy, compared with
 non-affiliation, on the cumulative risk of death in the first 12 months of life, in the affiliated (ATT). It uses the last live
