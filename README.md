@@ -176,7 +176,7 @@ People who worked on the code:
 
 | Name | Contribution |
 |---|---|
-| [Percy Soto Becerra](https://github.com/psotob91) | Author and maintainer of the R code |
+| [Percy Soto Becerra](https://orcid.org/0000-0001-5332-9254) | Author and maintainer of the R code |
 | [Augusto Racchumí-Vela](https://orcid.org/0000-0001-7695-1978) | Data preparation |
 
 The code was written with the assistance of Claude Code (Anthropic), and was reviewed and validated by the authors.
