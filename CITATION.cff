@@ -29,6 +29,8 @@ authors:
   - family-names: Ugarte Ubilluz
     given-names: Oscar
     affiliation: "Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú"
+  - family-names: Rimache
+    given-names: Augusto
 repository-code: "https://github.com/psotob91/sis-infant-mortality-peru"
 license: MIT
 keywords:

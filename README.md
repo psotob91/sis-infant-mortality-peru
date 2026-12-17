@@ -170,12 +170,16 @@ Rscript tests/test_pipeline.R     # whole pipeline
 Please cite the article and this code. The reference of the code is in [`CITATION.cff`](CITATION.cff) ("Cite this repository"
 on GitHub). Cite INEI as the source of the ENDES microdata.
 
-## Related repositories
+## Contributions
 
-Other studies of the SIS with national surveys of Peru:
+People who worked on the code:
 
-- [SIS and use of maternal and perinatal health services (ENDES)](https://github.com/psotob91/sis-maternal-health-services-peru)
-- [SIS and out-of-pocket health spending (ENAHO)](https://github.com/psotob91/sis-out-of-pocket-enaho-peru)
+| Name | Contribution |
+|---|---|
+| [Percy Soto Becerra](https://github.com/psotob91) | Author and maintainer of the R code |
+| Augusto Rimache | Data preparation |
+
+The code was written with the assistance of Claude Code (Anthropic), and was reviewed and validated by the authors.
 
 ## Questions and errors
 
