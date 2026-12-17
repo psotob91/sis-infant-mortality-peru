@@ -1,0 +1,7 @@
+.git
+_targets
+_test
+data
+renv/library
+renv/staging
+*.log

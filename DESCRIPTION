@@ -1,0 +1,39 @@
+Type: Compendium
+Package: sis.infant.mortality.peru
+Title: Analysis code: SIS Affiliation during Pregnancy and Infant Mortality in Peru, ENDES 2010-2024
+Version: 1.0.0
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends:
+    R (>= 4.6.0)
+Imports:
+    cobalt,
+    crew,
+    curl,
+    DiagrammeR,
+    DiagrammeRsvg,
+    digest,
+    dplyr,
+    forcats,
+    ggplot2,
+    haven,
+    jsonlite,
+    numDeriv,
+    openssl,
+    patchwork,
+    png,
+    purrr,
+    ragg,
+    readr,
+    renv,
+    rms,
+    rsvg,
+    stringr,
+    survey,
+    surveybootstrap,
+    targets,
+    testthat,
+    tibble,
+    tidyr,
+    visNetwork,
+    WeightIt

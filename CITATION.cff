@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+title: "Analysis code: affiliation to the Comprehensive Health Insurance (SIS) during pregnancy and neonatal and infant mortality in Peru, ENDES 2010-2024"
+abstract: >-
+  R code, aggregated results and figures of a propensity score-weighted analysis of the Demographic and Family
+  Health Survey of Peru (ENDES), rounds 2010-2024. It estimates the effect of maternal affiliation to the
+  subsidized Comprehensive Health Insurance (Seguro Integral de Salud, SIS) during pregnancy on the risk of death
+  in the first 12 months of life. The survey microdata are public and are not included; the list of source files
+  with their SHA-256 checksums is.
+type: software
+version: 1.0.0
+date-released: 2026-12-17
+authors:
+  - family-names: Soto Becerra
+    given-names: Percy
+    affiliation: "Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú"
+  - family-names: Espinola Sánchez
+    given-names: Marcos
+    affiliation: "Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú"
+  - family-names: Jumpa Santamaría
+    given-names: Manuel
+    affiliation: "Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú"
+  - family-names: Maguiña Quispe
+    given-names: Jorge Luis
+    affiliation: "Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú"
+  - family-names: Segundo Paredes
+    given-names: Jorge
+    affiliation: "Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú"
+  - family-names: Ugarte Ubilluz
+    given-names: Oscar
+    affiliation: "Escuela Nacional de Salud Pública (ENSAP), Ministerio de Salud del Perú"
+repository-code: "https://github.com/psotob91/sis-infant-mortality-peru"
+license: MIT
+keywords:
+  - infant mortality
+  - neonatal mortality
+  - health insurance
+  - Seguro Integral de Salud
+  - Peru
+  - ENDES
+  - propensity score
+  - complex survey design

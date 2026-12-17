@@ -1,0 +1,16 @@
+# survey microdata and individual-level files are never versioned
+/data/
+/_targets/
+/_test/
+*.sav
+*.SAV
+*.zip
+*.rds
+*.RData
+
+# R session files
+.Rproj.user/
+.Rhistory
+.RData
+.Renviron
+Rplots.pdf
