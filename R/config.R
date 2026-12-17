@@ -35,7 +35,7 @@ ENGINE_PACKAGES <- c("WeightIt", "rms", "survey", "surveybootstrap", "cobalt")
 # ---- Run settings (environment variables) -------------------------------------------------
 #   SIS_RAW        folder with the .SAV files, one sub-folder per round    (default data/raw)
 #   SIS_OUT        folder that receives results/ and figures/              (default the repository)
-#   SIS_BOOTSTRAP  "run": draw the replicates (about 2 hours on 7 cores)
+#   SIS_BOOTSTRAP  "run": draw the replicates (about 1.5 hours with 6 processes)
 #                  "saved": use the replicates stored in results/replicates (minutes)   (default run)
 #   SIS_REPLICATES folder with the stored replicates, for "saved"        (default results/replicates)
 #   SIS_B_MAIN     replicates of the primary window                        (default 2000)
